@@ -167,6 +167,24 @@ export const REPETITION_EFFECTS: Record<number, { double: string[]; triple: stri
 };
 
 // ─── Analysis Interfaces ─────────────────────────────────────────────────────
+export interface PointCheck {
+  rule: string;
+  status: "pass" | "warn" | "fail";
+  detail: string;
+}
+
+export interface NumberSuggestion {
+  full: string;
+  prefix: string;
+  lastSix: string;
+  total: number;
+  totalSingle: number;
+  goodPairs: number;
+  neutralPairs: number;
+  pairs: PairReading[];
+  why: string[];
+}
+
 export interface MobileAnalysis {
   mobileNumber: string;
   dob: string;
@@ -174,11 +192,15 @@ export interface MobileAnalysis {
   bhagyank: number;
   grid: LoShuGrid;
   missingNumbers: number[];
+  luckyNumbers: number[];
+  unluckyNumbers: number[];
+  neutralNumbers: number[];
   mobileDigits: number[];
   mobileTotal: number;
   mobileTotalSingle: number;
   digitPairs: string[];
   pairReadings: { pair: string; readings: string[] }[];
+  bookPairReadings: PairReading[];
   repetitions: { digit: number; count: number; effects: string[] }[];
   friendshipAnalysis: {
     moolankFriendly: number[];
@@ -193,7 +215,99 @@ export interface MobileAnalysis {
   recommendations: string[];
   idealTotals: number[];
   warnings: string[];
+  pointsToRemember: PointCheck[];
+  last4: Last4Analysis | null;
+  isNumberSuitable: boolean;
+  suggestions: NumberSuggestion[];
   overallScore: number; // 0-100
+}
+
+// ─── Internal pairs (zeros excluded, as per the notes) ───────────────────────
+export function internalPairs(mobile: string): string[] {
+  const s = mobile.replace(/\D/g, "").replace(/0/g, "");
+  const out: string[] = [];
+  for (let i = 0; i < s.length - 1; i++) out.push(s[i] + s[i + 1]);
+  return out;
+}
+
+// ─── Last-six-digit suggestion engine ────────────────────────────────────────
+// Keeps the operator/series prefix intact and searches for the best possible
+// last six digits that satisfy every "Points to Remember" rule.
+export function suggestLastSix(mobile: string, targets: number[], limit = 2): NumberSuggestion[] {
+  const clean = mobile.replace(/\D/g, "");
+  const prefix = clean.length > 6 ? clean.slice(0, clean.length - 6) : clean.slice(0, Math.max(0, clean.length - 6));
+  const prefixDigits = prefix.split("").map(Number);
+  const prefixSum = prefixDigits.reduce((a, b) => a + b, 0);
+  const prefixNoZero = prefix.replace(/0/g, "");
+
+  const baseCounts: Record<number, number> = {};
+  for (const d of prefixDigits) if (d !== 0) baseCounts[d] = (baseCounts[d] || 0) + 1;
+
+  const maxCount = (d: number) => ([4, 7, 8].includes(d) ? 1 : 2);
+  const results: NumberSuggestion[] = [];
+  const targetSet = targets.length ? targets : [1, 3, 5, 6];
+
+  for (const target of targetSet) {
+    let best: NumberSuggestion | null = null;
+    const counts = { ...baseCounts };
+    const chosen: number[] = [];
+
+    const walk = (idx: number, prev: number, sum: number, goodPairs: number, neutralPairs: number) => {
+      if (best) return; // first (best-ordered) hit per target is enough
+      if (idx === 6) {
+        if (reduce(sum) !== target) return;
+        const lastSix = chosen.join("");
+        const full = prefix + lastSix;
+        const pairs = internalPairs(full).map(readPair);
+        if (pairs.some(p => p.type === "bad")) return;
+        best = {
+          full,
+          prefix,
+          lastSix,
+          total: sum,
+          totalSingle: reduce(sum),
+          goodPairs: pairs.filter(p => p.type === "good").length,
+          neutralPairs: pairs.filter(p => p.type === "neutral").length,
+          pairs,
+          why: [
+            `Mobile total reduces to ${target} — a universal benefic total that is friendly to your Moolank and Bhagyank.`,
+            `No malefic internal pair anywhere in the number.`,
+            `4, 7 and 8 appear at most once; benefic numbers never exceed two occurrences.`,
+            `No zeroes in the last six digits, so nothing is weakened at the centre or the end.`,
+          ],
+        };
+        return;
+      }
+      // digits ordered so benefic numbers are attempted first
+      for (const d of [1, 3, 5, 6, 2, 9, 7, 4, 8]) {
+        if ((counts[d] || 0) >= maxCount(d)) continue;
+        if (idx === 0 && prefixNoZero.length === 0 && false) continue;
+        const prevDigit = idx === 0 ? (prefixNoZero ? Number(prefixNoZero[prefixNoZero.length - 1]) : 0) : prev;
+        if (prevDigit) {
+          const r = readPair(String(prevDigit) + String(d));
+          if (r.type === "bad") continue;
+          counts[d] = (counts[d] || 0) + 1;
+          chosen.push(d);
+          walk(idx + 1, d, sum + d, goodPairs + (r.type === "good" ? 1 : 0), neutralPairs + (r.type === "neutral" ? 1 : 0));
+          chosen.pop();
+          counts[d] -= 1;
+        } else {
+          counts[d] = (counts[d] || 0) + 1;
+          chosen.push(d);
+          walk(idx + 1, d, sum + d, goodPairs, neutralPairs);
+          chosen.pop();
+          counts[d] -= 1;
+        }
+        if (best) return;
+      }
+    };
+
+    walk(0, 0, prefixSum, 0, 0);
+    if (best && !results.find(r => r.full === (best as NumberSuggestion).full)) results.push(best);
+    if (results.length >= limit) break;
+  }
+
+  return results.slice(0, limit);
 }
 
 // ─── Core Analysis Function ──────────────────────────────────────────────────
@@ -210,14 +324,10 @@ export function analyzeMobileNumber(mobileNumber: string, dob: string): MobileAn
   const mobileTotal = mobileDigits.reduce((a, b) => a + b, 0);
   const mobileTotalSingle = reduce(mobileTotal);
 
-  // Extract consecutive digit pairs from mobile
-  const digitPairs: string[] = [];
-  for (let i = 0; i < cleanMobile.length - 1; i++) {
-    const pair = cleanMobile[i] + cleanMobile[i + 1];
-    if (pair[0] !== "0" && pair[1] !== "0") {
-      digitPairs.push(pair);
-    }
-  }
+  // Internal combinations — zeros excluded as per the notes
+  const digitPairs = internalPairs(cleanMobile);
+  const bookPairReadings = Array.from(new Set(digitPairs)).map(readPair);
+
 
   // Pair readings
   const pairReadings = digitPairs
