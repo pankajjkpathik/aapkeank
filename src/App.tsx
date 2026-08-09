@@ -31,6 +31,7 @@ const App = () => (
           <Route path="/name-compatibility" element={<NameCompatibility />} />
           <Route path="/lal-kitab" element={<LalKitab />} />
           <Route path="/crystal-gem" element={<CrystalGem />} />
+          <Route path="/last4-analyzer" element={<Last4Analyzer />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
