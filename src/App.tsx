@@ -10,6 +10,7 @@ import MarriageCompatibility from "./pages/MarriageCompatibility.tsx";
 import NameCompatibility from "./pages/NameCompatibility.tsx";
 import LalKitab from "./pages/LalKitab.tsx";
 import CrystalGem from "./pages/CrystalGem.tsx";
+import Last4Analyzer from "./pages/Last4Analyzer.tsx";
 import Login from "./pages/Login.tsx";
 import Admin from "./pages/Admin.tsx";
 import NotFound from "./pages/NotFound.tsx";
