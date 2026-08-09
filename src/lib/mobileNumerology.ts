@@ -259,7 +259,10 @@ export function suggestLastSix(mobile: string, targets: number[], limit = 2): Nu
         const lastSix = chosen.join("");
         const full = prefix + lastSix;
         const pairs = internalPairs(full).map(readPair);
-        if (pairs.some(p => p.type === "bad")) return;
+        // Only the new (suggested) portion must be free of malefic pairs; the
+        // untouched operator prefix is kept as-is.
+        const newPairStart = Math.max(0, prefixNoZero.length - 1);
+        if (pairs.slice(newPairStart).some(p => p.type === "bad")) return;
         best = {
           full,
           prefix,
