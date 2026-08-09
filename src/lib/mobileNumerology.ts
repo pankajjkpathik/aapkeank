@@ -2,19 +2,35 @@
 // Based on Conceptual / Vedic Mobile Numerology principles
 
 import { reduce, extractDigits, buildGrid, calcMoolank, calcBhagyank, type LoShuGrid } from "./numerology";
+import { readPair, analyzeLast4, type Last4Analysis, type PairReading } from "./last4Analyzer";
 
-// ─── Number Friendship Chart ─────────────────────────────────────────────────
+// ─── Number Friendship Chart (Mobile Numerology Notes — Compatibility Table) ──
+// * marked relations in the notes are temporarily good but permanently enemy,
+//   so they are treated as enemy for long-term mobile-number selection.
 export const FRIENDSHIP_CHART: Record<number, { friendly: number[]; enemy: number[]; neutral: number[] }> = {
-  1: { friendly: [1, 2, 3, 5, 9], enemy: [8], neutral: [4, 6, 7] },
-  2: { friendly: [1, 3, 5], enemy: [4, 8, 9], neutral: [2, 6, 7] },
-  3: { friendly: [1, 2, 3, 5, 7], enemy: [6], neutral: [4, 8, 9] },
-  4: { friendly: [1, 4, 6, 7, 8], enemy: [2, 9], neutral: [3, 5] },
+  1: { friendly: [1, 2, 3, 5, 6, 9], enemy: [8], neutral: [4, 7] },
+  2: { friendly: [1, 2, 3, 5], enemy: [4, 8, 9], neutral: [6, 7] },
+  3: { friendly: [1, 2, 3, 5], enemy: [6], neutral: [4, 7, 8, 9] },
+  4: { friendly: [1, 5, 6, 7], enemy: [2, 4, 8, 9], neutral: [3] },
   5: { friendly: [1, 2, 3, 5, 6], enemy: [], neutral: [4, 7, 8, 9] },
-  6: { friendly: [4, 5, 6, 7], enemy: [3], neutral: [1, 2, 8, 9] },
-  7: { friendly: [1, 4, 5, 6], enemy: [], neutral: [2, 3, 7, 8, 9] },
-  8: { friendly: [3, 4, 5, 6, 8], enemy: [1, 2], neutral: [7, 9] },
+  6: { friendly: [1, 5, 6, 7], enemy: [3], neutral: [2, 4, 8, 9] },
+  7: { friendly: [1, 3, 4, 5, 6], enemy: [], neutral: [2, 7, 8, 9] },
+  8: { friendly: [3, 5, 6, 7], enemy: [1, 2, 4, 8], neutral: [9] },
   9: { friendly: [1, 3, 5], enemy: [2, 4], neutral: [6, 7, 8, 9] },
 };
+
+export const PLANET_ROLE: Record<number, { planet: string; role: string }> = {
+  1: { planet: "Sun", role: "King" },
+  2: { planet: "Moon", role: "Queen" },
+  3: { planet: "Jupiter", role: "Teacher" },
+  4: { planet: "Rahu", role: "Mysterious" },
+  5: { planet: "Mercury", role: "Prince" },
+  6: { planet: "Venus", role: "Teacher" },
+  7: { planet: "Ketu", role: "Saint" },
+  8: { planet: "Saturn", role: "Judge" },
+  9: { planet: "Mars", role: "Commander" },
+};
+
 
 // ─── Number Attributes (Conceptual Numerology) ──────────────────────────────
 export const NUMBER_ATTRIBUTES: Record<number, { keywords: string[]; areas: string[] }> = {
