@@ -438,7 +438,11 @@ export function analyzeMobileNumber(mobileNumber: string, dob: string): MobileAn
   const coveredMissing = missingNumbers.filter(n => mobileDigits.includes(n));
   score += coveredMissing.length * 5;
 
+  // Clamp
+  score = Math.max(5, Math.min(100, score));
+
   // Malefic internal pairs
+
   const badPairs = bookPairReadings.filter(p => p.type === "bad");
   if (badPairs.length) {
     warnings.push(`Malefic internal combination(s) found: ${badPairs.map(p => p.pair).join(", ")}. These pull the number down regardless of the total.`);
