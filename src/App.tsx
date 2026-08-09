@@ -10,6 +10,7 @@ import MarriageCompatibility from "./pages/MarriageCompatibility.tsx";
 import NameCompatibility from "./pages/NameCompatibility.tsx";
 import LalKitab from "./pages/LalKitab.tsx";
 import CrystalGem from "./pages/CrystalGem.tsx";
+import Last4Analyzer from "./pages/Last4Analyzer.tsx";
 import Login from "./pages/Login.tsx";
 import Admin from "./pages/Admin.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/name-compatibility" element={<NameCompatibility />} />
           <Route path="/lal-kitab" element={<LalKitab />} />
           <Route path="/crystal-gem" element={<CrystalGem />} />
+          <Route path="/last4-analyzer" element={<Last4Analyzer />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<Admin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

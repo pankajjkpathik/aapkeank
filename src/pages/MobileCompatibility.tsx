@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { analyzeMobileNumber, NUMBER_ATTRIBUTES, BENEFICIAL_TOTALS, NEUTRAL_TOTALS, MALEFIC_TOTALS, type MobileAnalysis } from "@/lib/mobileNumerology";
+import { analyzeMobileNumber, NUMBER_ATTRIBUTES, BENEFICIAL_TOTALS, NEUTRAL_TOTALS, MALEFIC_TOTALS, PLANET_ROLE, type MobileAnalysis } from "@/lib/mobileNumerology";
 import { NUM_DATA } from "@/lib/numerology";
 import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
 import { Button } from "@/components/ui/button";
@@ -424,6 +424,146 @@ export default function MobileCompatibility() {
                 })}
               </div>
             </Section>
+
+            {/* 11. LUCKY / UNLUCKY / NEUTRAL NUMBERS */}
+            <Section no={11} title="LUCKY, UNLUCKY & NEUTRAL NUMBERS" colorClass={SECTION_COLORS[0]} clientName={name}>
+              <p className="text-sm text-muted-foreground mb-4">
+                Derived from the compatibility table by taking the numbers common to your Moolank {report.moolank} and Bhagyank {report.bhagyank}.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { t: "Lucky Numbers", nums: report.luckyNumbers, bg: "bg-emerald-950/30 border-emerald-800/40", chip: "bg-emerald-600", cls: "text-emerald-400" },
+                  { t: "Neutral Numbers", nums: report.neutralNumbers, bg: "bg-amber-950/30 border-amber-800/40", chip: "bg-amber-600", cls: "text-amber-400" },
+                  { t: "Unlucky Numbers", nums: report.unluckyNumbers, bg: "bg-red-950/30 border-red-800/40", chip: "bg-red-600", cls: "text-red-400" },
+                ].map(x => (
+                  <div key={x.t} className={`p-3 rounded-xl border ${x.bg}`}>
+                    <div className={`text-xs font-bold ${x.cls} mb-2 uppercase tracking-wide`}>{x.t}</div>
+                    <div className="flex gap-2 flex-wrap">
+                      {x.nums.length ? x.nums.map(n => (
+                        <span key={n} className={`w-9 h-9 rounded-full ${x.chip} text-foreground flex items-center justify-center font-cinzel font-bold text-sm`}>{n}</span>
+                      )) : <span className="text-sm text-muted-foreground">None</span>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {[report.moolank, report.bhagyank].map((n, i) => (
+                  <InfoRow key={i} label={i === 0 ? "Moolank Planet & Role" : "Bhagyank Planet & Role"} val={`${n} — ${PLANET_ROLE[n]?.planet} (${PLANET_ROLE[n]?.role})`} />
+                ))}
+              </div>
+            </Section>
+
+            {/* 12. INTERNAL COMBINATIONS */}
+            <Section no={12} title="INTERNAL COMBINATIONS (BOOK METHOD)" colorClass={SECTION_COLORS[1]} clientName={name}>
+              <p className="text-sm text-muted-foreground mb-4">
+                Zeros are excluded before pairing, exactly as the notes prescribe. Pairs: <span className="text-primary font-cinzel">{report.digitPairs.join(" • ")}</span>
+              </p>
+              <div className="space-y-3">
+                {report.bookPairReadings.map(p => (
+                  <div key={p.pair} className={`rounded-xl border p-4 pdf-keep-together ${
+                    p.type === "good" ? "bg-emerald-950/25 border-emerald-800/40" :
+                    p.type === "bad" ? "bg-red-950/25 border-red-800/40" : "bg-amber-950/20 border-amber-800/40"
+                  }`}>
+                    <div className="flex items-center gap-3 mb-1.5">
+                      <div className="w-10 h-10 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center font-cinzel font-bold text-primary">{p.pair}</div>
+                      <div>
+                        <div className="font-semibold text-foreground text-sm">{p.title}</div>
+                        <div className={`text-[10px] uppercase tracking-wider font-semibold ${
+                          p.type === "good" ? "text-emerald-400" : p.type === "bad" ? "text-red-400" : "text-amber-400"
+                        }`}>{p.label}</div>
+                      </div>
+                    </div>
+                    <p className="text-sm text-muted-foreground">{p.text}</p>
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            {/* 13. LAST 4 DIGITS DEEP DIVE */}
+            {report.last4 && (
+              <Section no={13} title="LAST 4 DIGITS — DEEP ANALYSIS" colorClass={SECTION_COLORS[2]} clientName={name}>
+                <div className="flex justify-center gap-3 mb-4">
+                  {report.last4.digits.split("").map((d, i) => (
+                    <div key={i} className="w-11 h-11 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center font-cinzel font-bold text-lg text-primary">{d}</div>
+                  ))}
+                </div>
+                <div className="space-y-2 mb-4">
+                  {report.last4.checks.map((c, i) => (
+                    <div key={i} className="rounded-xl border border-border/30 bg-muted/20 p-3 pdf-keep-together">
+                      <div className={`text-xs font-bold uppercase tracking-wide mb-1 ${c.status === "ok" ? "text-emerald-400" : c.status === "bad" ? "text-red-400" : "text-amber-400"}`}>{c.title}</div>
+                      <p className="text-sm text-muted-foreground">{c.detail}</p>
+                      <p className="text-xs text-muted-foreground/70 italic mt-0.5">{c.note}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground">{report.last4.summary}</p>
+                <div className="mt-3 print:hidden">
+                  <Link to="/last4-analyzer" className="text-xs text-primary underline">Open the standalone Last 4 Digits Analyzer →</Link>
+                </div>
+              </Section>
+            )}
+
+            {/* 14. POINTS TO REMEMBER */}
+            <Section no={14} title="POINTS TO REMEMBER — RULE CHECK" colorClass={SECTION_COLORS[3]} clientName={name}>
+              <div className="space-y-2">
+                {report.pointsToRemember.map((p, i) => (
+                  <div key={i} className={`flex gap-3 p-3 rounded-xl border pdf-keep-together ${
+                    p.status === "pass" ? "bg-emerald-950/20 border-emerald-800/30" :
+                    p.status === "fail" ? "bg-red-950/20 border-red-800/30" : "bg-amber-950/20 border-amber-800/30"
+                  }`}>
+                    {p.status === "pass" ? <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                      : p.status === "fail" ? <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                      : <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />}
+                    <div>
+                      <div className="text-sm font-semibold text-foreground">{p.rule}</div>
+                      <p className="text-sm text-muted-foreground">{p.detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className={`mt-4 p-4 rounded-xl text-center border ${report.isNumberSuitable ? "bg-emerald-950/25 border-emerald-800/40" : "bg-red-950/25 border-red-800/40"}`}>
+                <p className={`font-cinzel font-bold ${report.isNumberSuitable ? "text-emerald-400" : "text-red-400"}`}>
+                  {report.isNumberSuitable ? "This mobile number is suitable for you." : "This mobile number is not fully suitable — see the suggested numbers below."}
+                </p>
+              </div>
+            </Section>
+
+            {/* 15. SUGGESTED NUMBERS */}
+            {report.suggestions.length > 0 && (
+              <Section no={15} title="SUGGESTED NUMBERS (LAST SIX DIGITS)" colorClass={SECTION_COLORS[4]} clientName={name}>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Your operator prefix is kept intact and only the last six digits are re-designed so that the mobile total,
+                  internal pairs and repetition rules all work in your favour. Ask your operator for a number matching either pattern.
+                </p>
+                <div className="space-y-4">
+                  {report.suggestions.map((s, i) => (
+                    <div key={s.full} className="rounded-xl border border-primary/30 bg-primary/5 p-4 pdf-keep-together">
+                      <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
+                        <div>
+                          <div className="text-[10px] uppercase tracking-wider text-primary/70 font-semibold">Suggestion {i + 1}</div>
+                          <div className="font-cinzel text-xl font-bold text-primary tracking-wider">
+                            <span className="text-muted-foreground">{s.prefix}</span>{s.lastSix}
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-xs text-muted-foreground">Total {s.total} → <span className="text-primary font-bold">{s.totalSingle}</span></div>
+                          <div className="text-xs text-emerald-400">{s.goodPairs} benefic • {s.neutralPairs} neutral pairs</div>
+                        </div>
+                      </div>
+                      <Bullet items={s.why} />
+                      <div className="flex gap-1.5 flex-wrap mt-3">
+                        {s.pairs.map((p, j) => (
+                          <span key={j} className={`text-xs px-2 py-0.5 rounded-full border ${
+                            p.type === "good" ? "border-emerald-700/50 text-emerald-400" : "border-amber-700/50 text-amber-400"
+                          }`}>{p.pair}</span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Section>
+            )}
+
           </div>
         )}
       </main>
