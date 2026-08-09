@@ -68,6 +68,16 @@ const SERVICES = [
     glow: "shadow-emerald-500/20",
     delay: 0.6,
   },
+  {
+    title: "Last 4 Digits Analyzer",
+    subtitle: "Quick Mobile Pair Reading",
+    description: "Instantly read the three internal pairs, planetary digits and repetition patterns of any last-4 digits.",
+    icon: Smartphone,
+    path: "/last4-analyzer",
+    gradient: "from-cyan-500 to-blue-500",
+    glow: "shadow-cyan-500/20",
+    delay: 0.7,
+  },
 ];
 
 export default function Home() {
