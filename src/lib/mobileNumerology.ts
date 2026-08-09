@@ -438,8 +438,71 @@ export function analyzeMobileNumber(mobileNumber: string, dob: string): MobileAn
   const coveredMissing = missingNumbers.filter(n => mobileDigits.includes(n));
   score += coveredMissing.length * 5;
 
-  // Clamp
-  score = Math.max(5, Math.min(100, score));
+  // Malefic internal pairs
+  const badPairs = bookPairReadings.filter(p => p.type === "bad");
+  if (badPairs.length) {
+    warnings.push(`Malefic internal combination(s) found: ${badPairs.map(p => p.pair).join(", ")}. These pull the number down regardless of the total.`);
+  }
+
+  // Lucky / unlucky / neutral numbers (common to Moolank & Bhagyank)
+  const luckyNumbers = moolankChart.friendly.filter(n => bhagyankChart.friendly.includes(n));
+  const unluckyNumbers = Array.from(new Set([...moolankChart.enemy, ...bhagyankChart.enemy])).sort((a, b) => a - b);
+  const neutralNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => !luckyNumbers.includes(n) && !unluckyNumbers.includes(n));
+
+  // Points to Remember (book checklist)
+  const counts: Record<number, number> = digitCounts;
+  const zeros = cleanMobile.split("").filter(d => d === "0").length;
+  const centreZero = cleanMobile.slice(2, -2).includes("0");
+  const endZero = cleanMobile.endsWith("0");
+  const overRepeatedMalefic = [4, 7, 8].filter(d => (counts[d] || 0) > 1);
+  const overRepeatedBenefic = [1, 3, 5, 6].filter(d => (counts[d] || 0) > 2);
+  const overRepeated29 = [2, 9].filter(d => (counts[d] || 0) > 1);
+
+  const pointsToRemember: PointCheck[] = [
+    {
+      rule: "The mobile total should be good",
+      status: BENEFICIAL_TOTALS.includes(mobileTotalSingle) ? "pass" : MALEFIC_TOTALS.includes(mobileTotalSingle) ? "fail" : "warn",
+      detail: `Your mobile total is ${mobileTotal} → ${mobileTotalSingle}. Universal benefic totals are 1, 3, 5 and 6.`,
+    },
+    {
+      rule: "The internal pairs should be good",
+      status: badPairs.length ? "fail" : bookPairReadings.some(p => p.type === "neutral") ? "warn" : "pass",
+      detail: badPairs.length
+        ? `Malefic pairs: ${badPairs.map(p => p.pair).join(", ")}.`
+        : "No malefic internal combination in your number.",
+    },
+    {
+      rule: "Avoid multiples of 2, 4, 7, 8, 9",
+      status: overRepeatedMalefic.length ? "fail" : overRepeated29.length ? "warn" : "pass",
+      detail: [...overRepeatedMalefic, ...overRepeated29].length
+        ? `Repeated: ${[...overRepeatedMalefic, ...overRepeated29].map(d => `${d}×${counts[d]}`).join(", ")}.`
+        : "No repetition of 2, 4, 7, 8 or 9.",
+    },
+    {
+      rule: "Benefic numbers 1, 3, 5, 6 should not appear more than twice",
+      status: overRepeatedBenefic.length ? "warn" : "pass",
+      detail: overRepeatedBenefic.length
+        ? `Over-used: ${overRepeatedBenefic.map(d => `${d}×${counts[d]}`).join(", ")}.`
+        : "All benefic numbers are within the two-time limit.",
+    },
+    {
+      rule: "Too many zeroes should be avoided, especially at the centre and end",
+      status: centreZero || endZero ? "warn" : zeros > 2 ? "warn" : "pass",
+      detail: zeros === 0 ? "No zero in your number." : `${zeros} zero(s)${centreZero ? ", including one at the centre" : ""}${endZero ? ", and the number ends in zero" : ""}.`,
+    },
+  ];
+
+  // Last-4 detailed analysis
+  const last4 = cleanMobile.length >= 4 ? analyzeLast4(cleanMobile.slice(-4)) : null;
+
+  // Is the number suitable?
+  const isNumberSuitable = !pointsToRemember.some(p => p.status === "fail") && score >= 60;
+
+  // Two alternative last-six suggestions when the number is not suitable
+  const suggestionTargets = (luckyNumbers.filter(n => BENEFICIAL_TOTALS.includes(n)).length
+    ? luckyNumbers.filter(n => BENEFICIAL_TOTALS.includes(n))
+    : idealTotals);
+  const suggestions = isNumberSuitable ? [] : suggestLastSix(cleanMobile, suggestionTargets, 2);
 
   return {
     mobileNumber: cleanMobile,
@@ -448,11 +511,15 @@ export function analyzeMobileNumber(mobileNumber: string, dob: string): MobileAn
     bhagyank,
     grid,
     missingNumbers,
+    luckyNumbers,
+    unluckyNumbers,
+    neutralNumbers,
     mobileDigits,
     mobileTotal,
     mobileTotalSingle,
     digitPairs,
     pairReadings,
+    bookPairReadings,
     repetitions,
     friendshipAnalysis: {
       moolankFriendly: moolankChart.friendly,
@@ -467,6 +534,10 @@ export function analyzeMobileNumber(mobileNumber: string, dob: string): MobileAn
     recommendations,
     idealTotals,
     warnings,
+    pointsToRemember,
+    last4,
+    isNumberSuitable,
+    suggestions,
     overallScore: score,
   };
 }
