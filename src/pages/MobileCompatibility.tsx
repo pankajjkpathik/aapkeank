@@ -157,8 +157,8 @@ export default function MobileCompatibility() {
                     { l: "Score", v: `${report.overallScore}%` },
                   ].map(x => (
                     <div key={x.l} className="text-center px-3">
-                      <div className="text-xl font-cinzel font-bold text-primary w-11 h-11 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto print:border-gray-300 print:text-gray-800">{x.v}</div>
-                      <div className="text-xs text-muted-foreground mt-1 font-cinzel tracking-wider print:text-gray-500">{x.l}</div>
+                      <div className="text-xl font-cinzel font-bold text-primary w-11 h-11 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto print:border-amber-200 print:text-amber-800 print:bg-amber-50">{x.v}</div>
+                      <div className="text-xs text-muted-foreground mt-1 font-cinzel tracking-wider print:text-gray-400 print:text-[8pt]">{x.l}</div>
                     </div>
                   ))}
                 </div>
