@@ -454,7 +454,7 @@ export default function MobileCompatibility() {
             </Section>
 
             {/* 12. INTERNAL COMBINATIONS */}
-            <Section no={12} title="INTERNAL COMBINATIONS (BOOK METHOD)" colorClass={SECTION_COLORS[1]} clientName={name}>
+            <Section no={12} title="INTERNAL COMBINATIONS" colorClass={SECTION_COLORS[1]} clientName={name}>
               <p className="text-sm text-muted-foreground mb-4">
                 Zeros are excluded before pairing, exactly as the notes prescribe. Pairs: <span className="text-primary font-cinzel">{report.digitPairs.join(" • ")}</span>
               </p>
