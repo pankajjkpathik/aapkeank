@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "./pages/Home.tsx";
 import Index from "./pages/Index.tsx";
 import MobileCompatibility from "./pages/MobileCompatibility.tsx";
+import MobileLandingPage from "./pages/mobile-compatibility-report/LandingPage.tsx";
 import MarriageCompatibility from "./pages/MarriageCompatibility.tsx";
 import NameCompatibility from "./pages/NameCompatibility.tsx";
 import LalKitab from "./pages/LalKitab.tsx";
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/loshu-grid" element={<Index />} />
           <Route path="/mobile-compatibility" element={<MobileCompatibility />} />
+          <Route path="/mobile-compatibility-report" element={<MobileLandingPage />} />
           <Route path="/marriage-compatibility" element={<MarriageCompatibility />} />
           <Route path="/name-compatibility" element={<NameCompatibility />} />
           <Route path="/lal-kitab" element={<LalKitab />} />
