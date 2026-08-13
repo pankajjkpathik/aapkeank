@@ -139,16 +139,16 @@ export default function MobileCompatibility() {
 
         {/* REPORT */}
         {report && (
-          <div id="mobile-rpt" ref={reportRef} className="space-y-0">
+          <div id="mobile-rpt" ref={reportRef} className="space-y-0 print:bg-white print:text-gray-900">
             {/* COVER PAGE */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 glow-gold-intense print:rounded-none print:border-0 print:mb-0" style={{ pageBreakAfter: "always" }}>
-              <img src={heroBg} alt="Mobile Numerology" className="w-full h-48 sm:h-64 object-cover print:h-[30vh]" />
-              <div className="bg-gradient-to-t from-card via-card/90 to-transparent p-8 flex flex-col items-center text-center print:from-white print:via-white print:bg-white">
-                <img src={ankLogo} alt="Ank Darppan" className="w-20 h-20 mb-3" loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-2 print:text-gray-500">MOBILE NUMBER COMPATIBILITY REPORT</p>
-                <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-gradient-gold mb-1 print:text-gray-900">{name || "Client"}</h2>
-                <p className="text-muted-foreground text-sm mb-2 print:text-gray-600">DOB: {report.dob.split("-").reverse().join("-")}</p>
-                <p className="text-primary font-cinzel font-bold text-lg mb-4 print:text-gray-800">📱 {report.mobileNumber}</p>
+            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 glow-gold-intense print:rounded-none print:border-0 print:mb-0 print:bg-white" style={{ pageBreakAfter: "always" }}>
+              <img src={heroBg} alt="Mobile Numerology" className="w-full h-48 sm:h-64 object-cover print:h-[25vh] print:object-contain print:bg-white" />
+              <div className="bg-gradient-to-t from-card via-card/90 to-transparent p-8 flex flex-col items-center text-center print:from-white print:via-white print:bg-white print:pt-4">
+                <img src={ankLogo} alt="Ank Darppan" className="w-20 h-20 mb-3 print:w-24 print:h-24" loading="lazy" />
+                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-2 print:text-amber-700/60 print:font-bold">MOBILE NUMBER COMPATIBILITY REPORT</p>
+                <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-gradient-gold mb-1 print:text-gray-900 print:bg-none print:text-fill-current">{name || "Client"}</h2>
+                <p className="text-muted-foreground text-sm mb-2 print:text-gray-500">DOB: {report.dob.split("-").reverse().join("-")}</p>
+                <p className="text-primary font-cinzel font-bold text-lg mb-4 print:text-amber-800">📱 {report.mobileNumber}</p>
                 <div className="flex justify-center gap-6 flex-wrap mb-4">
                   {[
                     { l: "Moolank", v: report.moolank },
@@ -162,9 +162,9 @@ export default function MobileCompatibility() {
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-border/30 pt-3 print:border-gray-300">
-                  <p className="font-cinzel text-lg font-bold text-primary tracking-[0.2em] print:text-gray-800">Ank Darppan</p>
-                  <p className="text-xs text-muted-foreground font-cinzel tracking-wider print:text-gray-500">Aapke Ank</p>
+                <div className="border-t border-border/30 pt-3 print:border-amber-200 print:mt-4 print:w-full">
+                  <p className="font-cinzel text-lg font-bold text-primary tracking-[0.2em] print:text-amber-700">Ank Darppan</p>
+                  <p className="text-xs text-muted-foreground font-cinzel tracking-wider print:text-amber-600/60 print:font-bold">AAPKE ANK</p>
                 </div>
               </div>
             </div>
