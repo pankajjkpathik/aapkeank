@@ -23,7 +23,7 @@ const SERVICES = [
     subtitle: "Number Vibration Analysis",
     description: "Discover if your mobile number harmonizes with your birth energy. Get lucky number suggestions.",
     icon: Smartphone,
-    path: "/mobile-compatibility",
+    path: "/mobile-compatibility-report",
     gradient: "from-blue-500 to-cyan-500",
     glow: "shadow-blue-500/20",
     delay: 0.2,
