@@ -20,7 +20,7 @@ const SC = [
 
 export default function CrystalGemPage() {
   const [name, setName] = useState("");
-  const [dob, setDob] = useState("");
+  const [date, setDate] = useState<Date>();
   const [report, setReport] = useState<CrystalAnalysis | null>(null);
   const [err, setErr] = useState("");
   const [exporting, setExporting] = useState(false);
