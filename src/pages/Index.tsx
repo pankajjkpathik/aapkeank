@@ -746,8 +746,43 @@ export default function Home() {
               </div>
             </Section>
 
-            {/* 33. ALL REMEDIES */}
-            <Section no={33} title="ALL REMEDIES" colorClass={SECTION_COLORS[32]} clientName={report.name}>
+            {/* 33. SIGNATURE TRENDS */}
+            <Section no={33} title="SUGGESTIVE SIGNATURE TRENDS" colorClass={SECTION_COLORS[32]} clientName={report.name}>
+              <div className="space-y-4">
+                <div className="glass-gold rounded-xl p-6 border-l-4 border-primary">
+                  <h3 className="font-cinzel font-bold text-primary mb-4 text-lg">Your Optimal Signature Blueprint</h3>
+                  <div className="grid gap-4">
+                    <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                      <p className="text-sm font-bold text-primary mb-2">✨ RECOMMENDED STYLE</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Your signature should always have an <span className="text-primary font-bold">upward stroke (45-degree angle)</span> at the end. This symbolizes growth, ambition, and continuous progress in your life and career.
+                      </p>
+                    </div>
+                    <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                      <p className="text-sm font-bold text-primary mb-2">✍️ FULL NAME INCLUSION</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        For maximum stability and authority, try to include your <span className="text-primary font-bold">full name</span> clearly. If not possible, ensure the first letter of both first and last names are bold and distinct.
+                      </p>
+                    </div>
+                    <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                      <p className="text-sm font-bold text-primary mb-2">🚫 CRITICAL AVOIDANCE</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Never put a <span className="text-destructive font-bold">dot (period)</span> after your signature, as it signifies a full stop to your progress. Also, avoid crossing your own signature with lines, as it creates self-sabotaging energy.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="p-4 rounded-xl border border-primary/20 bg-muted/30">
+                  <p className="text-xs text-muted-foreground italic">
+                    Note: A signature is your personal identity on paper. Following these trends helps align your professional identity with your numerological strengths.
+                  </p>
+                </div>
+              </div>
+            </Section>
+
+            {/* 34. ALL REMEDIES */}
+            <Section no={34} title="ALL REMEDIES" colorClass={SECTION_COLORS[33]} clientName={report.name}>
               <div className="space-y-4">
                 <div className="glass-gold rounded-xl p-4">
                   <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">General Remedies — Moolank {report.moolank}</h3>
