@@ -1,11 +1,15 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { format } from "date-fns";
 import { analyzeNameCompatibility, getNumberReading, type NameCompatibility } from "@/lib/nameNumerology";
 import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sparkles, Download, ArrowLeft, Loader2, CheckCircle, XCircle, AlertTriangle, Type, Heart, Smartphone, BookOpen, Gem } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { Sparkles, Download, ArrowLeft, Loader2, CheckCircle, XCircle, AlertTriangle, Type, Heart, Smartphone, BookOpen, Gem, CalendarIcon } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { exportReportPDF } from "@/lib/pdfExport";
@@ -20,7 +24,7 @@ const SECTION_COLORS = [
 
 export default function NameCompatibilityPage() {
   const [name, setName] = useState("");
-  const [dob, setDob] = useState("");
+  const [date, setDate] = useState<Date>();
   const [report, setReport] = useState<NameCompatibility | null>(null);
   const [err, setErr] = useState("");
   const [exporting, setExporting] = useState(false);
@@ -43,12 +47,13 @@ export default function NameCompatibilityPage() {
 
   function generate() {
     if (!name.trim()) { setErr("Please enter a name."); return; }
-    if (!dob) { setErr("Please enter date of birth."); return; }
+    if (!date) { setErr("Please select date of birth."); return; }
     try {
-      const result = analyzeNameCompatibility(name.trim(), dob);
+      const dobString = format(date, "yyyy-MM-dd");
+      const result = analyzeNameCompatibility(name.trim(), dobString);
       setErr("");
       setReport(result);
-      saveReport(name.trim(), "name", dob, result);
+      saveReport(name.trim(), "name", dobString, result);
       setTimeout(() => document.getElementById("name-rpt")?.scrollIntoView({ behavior: "smooth" }), 100);
     } catch { setErr("Failed to analyze. Please check inputs."); }
   }
@@ -118,10 +123,31 @@ export default function NameCompatibilityPage() {
               <Input value={name} onChange={e => setName(e.target.value)} placeholder="Enter full name"
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
-            <div>
+            <div className="flex flex-col">
               <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth</Label>
-              <Input type="date" value={dob} onChange={e => setDob(e.target.value)}
-                className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-full justify-start text-left font-normal bg-muted/30 border-border/50 focus:border-primary/50",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                    disabled={(date) => date > new Date()}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
           {err && <p className="text-destructive text-xs mb-3">{err}</p>}

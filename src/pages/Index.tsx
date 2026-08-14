@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { format } from "date-fns";
 import {
   generateReport, PLANES, planePercent, planePresentStr,
   NUM_DATA, LUCKY_DATA, MISSING_DATA, REPEATED_DATA,
@@ -12,7 +13,10 @@ import { FullGrid, MiniGrid } from "@/components/Grid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sparkles, Download, Star, Sun, Moon, Loader2, Type, BookOpen, Gem } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { Sparkles, Download, Star, Sun, Moon, Loader2, Type, BookOpen, Gem, CalendarIcon } from "lucide-react";
 import { Smartphone } from "lucide-react";
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -53,7 +57,7 @@ const SECTION_COLORS = Array(34).fill("glass-gold");
 
 export default function Home() {
   const [name, setName] = useState("");
-  const [dob, setDob] = useState("");
+  const [date, setDate] = useState<Date>();
   const [gender, setGender] = useState<Gender>("male");
   const [report, setReport] = useState<FullReport | null>(null);
   const [err, setErr] = useState("");
@@ -76,12 +80,13 @@ export default function Home() {
   }
 
   function generate() {
-    if (!dob) { setErr("Please enter your date of birth."); return; }
+    if (!date) { setErr("Please select your date of birth."); return; }
     try {
-      const r = generateReport(name || "Your Name", dob, gender);
+      const dobString = format(date, "yyyy-MM-dd");
+      const r = generateReport(name || "Your Name", dobString, gender);
       if (r.digits.length === 0) { setErr("Could not extract valid digits from this date."); return; }
       setErr(""); setReport(r);
-      saveReport(name || "Your Name", "loshu_grid", dob, r);
+      saveReport(name || "Your Name", "loshu_grid", dobString, r);
       setTimeout(() => document.getElementById("rpt")?.scrollIntoView({ behavior: "smooth" }), 100);
     } catch { setErr("Failed to generate report. Please check your date."); }
   }
@@ -188,10 +193,31 @@ export default function Home() {
               <Input value={name} onChange={e => setName(e.target.value)} placeholder="Enter your full name"
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
-            <div>
-              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth * (DD/MM/YYYY)</Label>
-              <Input type="text" value={dob} onChange={e => setDob(e.target.value)} placeholder="DD/MM/YYYY"
-                className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
+            <div className="flex flex-col">
+              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-full justify-start text-left font-normal bg-muted/30 border-border/50 focus:border-primary/50",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                    disabled={(date) => date > new Date()}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
           <div className="mb-4">

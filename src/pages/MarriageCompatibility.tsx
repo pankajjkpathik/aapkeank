@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { format } from "date-fns";
 import { analyzeMarriage, NUMBER_ELEMENT, ELEMENT_COMPAT, kuaGroup, type MarriageAnalysis } from "@/lib/marriageNumerology";
 import { NUM_DATA } from "@/lib/numerology";
 import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
@@ -7,7 +8,10 @@ import { MiniGrid } from "@/components/Grid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sparkles, Download, Heart, ArrowLeft, Loader2, AlertTriangle, CheckCircle, Sun, Moon, Smartphone, Type, BookOpen, Gem } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { Sparkles, Download, Heart, ArrowLeft, Loader2, AlertTriangle, CheckCircle, Sun, Moon, Smartphone, Type, BookOpen, Gem, CalendarIcon } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { exportReportPDF } from "@/lib/pdfExport";
@@ -31,10 +35,10 @@ const RATING_STYLE: Record<string, { color: string; bg: string }> = {
 
 export default function MarriageCompatibility() {
   const [nameA, setNameA] = useState("");
-  const [dobA, setDobA] = useState("");
+  const [dateA, setDateA] = useState<Date>();
   const [genderA, setGenderA] = useState<Gender>("male");
   const [nameB, setNameB] = useState("");
-  const [dobB, setDobB] = useState("");
+  const [dateB, setDateB] = useState<Date>();
   const [genderB, setGenderB] = useState<Gender>("female");
   const [report, setReport] = useState<MarriageAnalysis | null>(null);
   const [err, setErr] = useState("");
@@ -57,12 +61,14 @@ export default function MarriageCompatibility() {
   }
 
   function generate() {
-    if (!dobA || !dobB) { setErr("Please enter both dates of birth."); return; }
+    if (!dateA || !dateB) { setErr("Please select both dates of birth."); return; }
     try {
-      const r = analyzeMarriage(nameA || "Person A", dobA, genderA, nameB || "Person B", dobB, genderB);
+      const dobStringA = format(dateA, "yyyy-MM-dd");
+      const dobStringB = format(dateB, "yyyy-MM-dd");
+      const r = analyzeMarriage(nameA || "Person A", dobStringA, genderA, nameB || "Person B", dobStringB, genderB);
       setErr("");
       setReport(r);
-      saveReport(`${nameA || "Person A"} & ${nameB || "Person B"}`, "marriage", `${dobA} / ${dobB}`, r);
+      saveReport(`${nameA || "Person A"} & ${nameB || "Person B"}`, "marriage", `${dobStringA} / ${dobStringB}`, r);
       setTimeout(() => document.getElementById("marriage-rpt")?.scrollIntoView({ behavior: "smooth" }), 100);
     } catch { setErr("Failed to analyze. Please check inputs."); }
   }
@@ -134,10 +140,31 @@ export default function MarriageCompatibility() {
                 <Input value={nameA} onChange={e => setNameA(e.target.value)} placeholder="Partner A name"
                   className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
               </div>
-              <div>
+              <div className="flex flex-col">
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
-                <Input type="date" value={dobA} onChange={e => setDobA(e.target.value)} max={new Date().toISOString().split("T")[0]}
-                  className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant={"outline"}
+                      className={cn(
+                        "w-full justify-start text-left font-normal bg-muted/30 border-border/50 focus:border-primary/50",
+                        !dateA && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {dateA ? format(dateA, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={dateA}
+                      onSelect={setDateA}
+                      initialFocus
+                      disabled={(date) => date > new Date()}
+                    />
+                  </PopoverContent>
+                </Popover>
               </div>
               <div>
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Gender</Label>
@@ -170,10 +197,31 @@ export default function MarriageCompatibility() {
                 <Input value={nameB} onChange={e => setNameB(e.target.value)} placeholder="Partner B name"
                   className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
               </div>
-              <div>
+              <div className="flex flex-col">
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
-                <Input type="date" value={dobB} onChange={e => setDobB(e.target.value)} max={new Date().toISOString().split("T")[0]}
-                  className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant={"outline"}
+                      className={cn(
+                        "w-full justify-start text-left font-normal bg-muted/30 border-border/50 focus:border-primary/50",
+                        !dateB && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {dateB ? format(dateB, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={dateB}
+                      onSelect={setDateB}
+                      initialFocus
+                      disabled={(date) => date > new Date()}
+                    />
+                  </PopoverContent>
+                </Popover>
               </div>
               <div>
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Gender</Label>

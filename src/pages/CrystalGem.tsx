@@ -1,11 +1,15 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { format } from "date-fns";
 import { analyzeCrystals, type CrystalAnalysis } from "@/lib/crystalGem";
 import { Section, InfoRow, Bullet } from "@/components/ReportSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sparkles, Download, ArrowLeft, Loader2, Gem, Smartphone, Heart, Type, BookOpen } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { Sparkles, Download, ArrowLeft, Loader2, Gem, Smartphone, Heart, Type, BookOpen, CalendarIcon, Sun, Moon } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { exportReportPDF } from "@/lib/pdfExport";
@@ -20,7 +24,7 @@ const SC = [
 
 export default function CrystalGemPage() {
   const [name, setName] = useState("");
-  const [dob, setDob] = useState("");
+  const [date, setDate] = useState<Date>();
   const [report, setReport] = useState<CrystalAnalysis | null>(null);
   const [err, setErr] = useState("");
   const [exporting, setExporting] = useState(false);
@@ -37,11 +41,14 @@ export default function CrystalGemPage() {
   }
 
   function generate() {
-    if (!dob) { setErr("Please enter date of birth."); return; }
-    const r = analyzeCrystals(name.trim() || "Client", dob);
-    setErr(""); setReport(r);
-    saveReport(name.trim() || "Client", "crystal_gem", dob, r);
-    setTimeout(() => document.getElementById("cg-rpt")?.scrollIntoView({ behavior: "smooth" }), 100);
+    if (!date) { setErr("Please select date of birth."); return; }
+    try {
+      const dobString = format(date, "yyyy-MM-dd");
+      const r = analyzeCrystals(name.trim() || "Client", dobString);
+      setErr(""); setReport(r);
+      saveReport(name.trim() || "Client", "crystal_gem", dobString, r);
+      setTimeout(() => document.getElementById("cg-rpt")?.scrollIntoView({ behavior: "smooth" }), 100);
+    } catch { setErr("Failed to analyze. Please check inputs."); }
   }
 
   let sn = 0;
@@ -94,9 +101,31 @@ export default function CrystalGemPage() {
               <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Full Name</Label>
               <Input value={name} onChange={e => setName(e.target.value)} placeholder="Enter full name" className="bg-muted/30 border-border/50" />
             </div>
-            <div>
+            <div className="flex flex-col">
               <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth</Label>
-              <Input type="date" value={dob} onChange={e => setDob(e.target.value)} className="bg-muted/30 border-border/50" />
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-full justify-start text-left font-normal bg-muted/30 border-border/50 focus:border-primary/50",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                    disabled={(date) => date > new Date()}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
           {err && <p className="text-destructive text-xs mb-3">{err}</p>}
