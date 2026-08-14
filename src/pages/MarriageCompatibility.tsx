@@ -36,9 +36,11 @@ const RATING_STYLE: Record<string, { color: string; bg: string }> = {
 export default function MarriageCompatibility() {
   const [nameA, setNameA] = useState("");
   const [dateA, setDateA] = useState<Date>();
+  const [dateInputA, setDateInputA] = useState("");
   const [genderA, setGenderA] = useState<Gender>("male");
   const [nameB, setNameB] = useState("");
   const [dateB, setDateB] = useState<Date>();
+  const [dateInputB, setDateInputB] = useState("");
   const [genderB, setGenderB] = useState<Gender>("female");
   const [report, setReport] = useState<MarriageAnalysis | null>(null);
   const [err, setErr] = useState("");
@@ -144,9 +146,10 @@ export default function MarriageCompatibility() {
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
                 <div className="flex gap-2">
                   <Input
-                    value={dateA ? format(dateA, "dd/MM/yyyy") : ""}
+                    value={dateInputA}
                     onChange={(e) => {
                       const val = e.target.value;
+                      setDateInputA(val);
                       if (val.length === 10) {
                         const [d, m, y] = val.split("/").map(Number);
                         const newDate = new Date(y, m - 1, d);
@@ -173,7 +176,10 @@ export default function MarriageCompatibility() {
                       <Calendar
                         mode="single"
                         selected={dateA}
-                        onSelect={setDateA}
+                        onSelect={(d) => {
+                          setDateA(d);
+                          if (d) setDateInputA(format(d, "dd/MM/yyyy"));
+                        }}
                         initialFocus
                         disabled={(date) => date > new Date()}
                       />
@@ -216,9 +222,10 @@ export default function MarriageCompatibility() {
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
                 <div className="flex gap-2">
                   <Input
-                    value={dateB ? format(dateB, "dd/MM/yyyy") : ""}
+                    value={dateInputB}
                     onChange={(e) => {
                       const val = e.target.value;
+                      setDateInputB(val);
                       if (val.length === 10) {
                         const [d, m, y] = val.split("/").map(Number);
                         const newDate = new Date(y, m - 1, d);
@@ -245,7 +252,10 @@ export default function MarriageCompatibility() {
                       <Calendar
                         mode="single"
                         selected={dateB}
-                        onSelect={setDateB}
+                        onSelect={(d) => {
+                          setDateB(d);
+                          if (d) setDateInputB(format(d, "dd/MM/yyyy"));
+                        }}
                         initialFocus
                         disabled={(date) => date > new Date()}
                       />
