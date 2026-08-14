@@ -31,8 +31,18 @@ export function buildGrid(digits: number[]): LoShuGrid {
   };
 }
 
-export function calcMoolank(dob:string):number { const p=dob.split("-"); return p.length<3?0:reduce(parseInt(p[2])); }
-export function calcBhagyank(dob:string):number { return reduce(dob.replace(/\D/g,"").split("").reduce((a,d)=>a+Number(d),0)); }
+export function calcMoolank(dob: string): number {
+  // Expected input format from HTML date or standard ISO is YYYY-MM-DD
+  // User wants day calculation
+  const p = dob.split("-");
+  if (p.length < 3) return 0;
+  // Index 2 is day in YYYY-MM-DD
+  return reduce(parseInt(p[2]));
+}
+export function calcBhagyank(dob: string): number {
+  // Sum everything: DD + MM + YYYY
+  return reduce(dob.replace(/\D/g, "").split("").reduce((a, d) => a + Number(d), 0));
+}
 export function calcMonthNum(dob:string):number { const p=dob.split("-"); return p.length<2?0:reduce(parseInt(p[1])); }
 export function calcYearNum(dob:string):number { const p=dob.split("-"); return p.length<1?0:reduce(parseInt(p[0])); }
 export function calcPersonalYear(dob:string, yr:number):number { const p=dob.split("-"); return p.length<3?0:reduce(parseInt(p[1])+parseInt(p[2])+yr); }
