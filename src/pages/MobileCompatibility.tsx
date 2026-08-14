@@ -29,6 +29,7 @@ const SECTION_COLORS = [
 export default function MobileCompatibility() {
   const [name, setName] = useState("");
   const [date, setDate] = useState<Date>();
+  const [dateInput, setDateInput] = useState("");
   const [mobile, setMobile] = useState("");
   const [report, setReport] = useState<MobileAnalysis | null>(null);
   const [err, setErr] = useState("");
@@ -131,9 +132,10 @@ export default function MobileCompatibility() {
               <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
               <div className="flex gap-2">
                 <Input
-                  value={date ? format(date, "dd/MM/yyyy") : ""}
+                  value={dateInput}
                   onChange={(e) => {
                     const val = e.target.value;
+                    setDateInput(val);
                     if (val.length === 10) {
                       const [d, m, y] = val.split("/").map(Number);
                       const newDate = new Date(y, m - 1, d);
@@ -160,7 +162,10 @@ export default function MobileCompatibility() {
                     <Calendar
                       mode="single"
                       selected={date}
-                      onSelect={setDate}
+                    onSelect={(d) => {
+                      setDate(d);
+                      if (d) setDateInput(format(d, "dd/MM/yyyy"));
+                    }}
                       initialFocus
                       disabled={(date) => date > new Date()}
                     />
