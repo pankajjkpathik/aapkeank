@@ -1,11 +1,15 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { format } from "date-fns";
 import { analyzeLalKitab, PLANET_NUMBER, PLANET_ICON, HOUSE_SIGNIFICATION, type LalKitabAnalysis } from "@/lib/lalKitab";
 import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sparkles, Download, ArrowLeft, Loader2, BookOpen, CheckCircle, AlertTriangle, XCircle, Smartphone, Heart, Type, Gem } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { Sparkles, Download, ArrowLeft, Loader2, BookOpen, CheckCircle, AlertTriangle, XCircle, Smartphone, Heart, Type, Gem, CalendarIcon, Sun, Moon } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { exportReportPDF } from "@/lib/pdfExport";
