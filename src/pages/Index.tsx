@@ -224,28 +224,37 @@ export default function Home() {
         {report && (
           <div id="rpt" ref={reportRef} className="space-y-0">
             {/* COVER PAGE - Page 1 */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 glow-gold-intense print:rounded-none print:border-0 print:mb-0" style={{ pageBreakAfter: "always" }}>
-              <img src={heroBg} alt="Vedic Numerology" className="w-full h-64 sm:h-80 object-cover print:h-[40vh]" />
-              <div className="bg-gradient-to-t from-card via-card/90 to-transparent p-8 flex flex-col items-center text-center print:from-white print:via-white print:bg-white">
-                <img src={ankLogo} alt="Ank Darppan Logo" className="w-24 h-24 mb-4" width={512} height={512} loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-2 print:text-gray-500">VEDIC NUMEROLOGY REPORT</p>
-                <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-gradient-gold mb-2 print:text-gray-900">{report.name}</h1>
-                <p className="text-muted-foreground text-sm mb-6 print:text-gray-600">Date of Birth: {report.dob.split("-").reverse().join("-")}</p>
-                <div className="flex justify-center gap-6 flex-wrap mb-6">
+            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 shadow-2xl print:rounded-none print:border-0 print:mb-0 print:shadow-none" style={{ pageBreakAfter: "always" }}>
+              <div className="relative h-72 sm:h-96 w-full">
+                <img src={heroBg} alt="Vedic Numerology" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                <div className="absolute bottom-4 right-4 w-32 h-32 opacity-40">
+                  <img src={hanumanIdol.url} alt="Hanuman Ji" className="w-full h-full object-contain" />
+                </div>
+              </div>
+              <div className="bg-card p-10 flex flex-col items-center text-center print:bg-white">
+                <img src={premiumLogo.url} alt="Ank Darppan Logo" className="w-32 h-32 mb-6" loading="lazy" />
+                <p className="text-primary/60 font-cinzel text-xs tracking-[0.5em] mb-4 print:text-primary">VEDIC NUMEROLOGY REPORT</p>
+                <h1 className="font-cinzel text-4xl sm:text-6xl font-bold text-primary mb-3 print:text-primary">{report.name}</h1>
+                <p className="text-muted-foreground text-lg mb-8 print:text-muted-foreground">Date of Birth: {report.dob.split("-").reverse().join("-")}</p>
+                
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-8 mb-10 w-full max-w-2xl">
                   {[
                     { l: "Moolank", v: report.moolank }, { l: "Bhagyank", v: report.bhagyank },
                     { l: "Kua (M)", v: report.kuaMale }, { l: "Kua (F)", v: report.kuaFemale },
                     { l: "Month", v: report.monthNum }, { l: "Year", v: report.yearNum }
                   ].map(x => (
-                    <div key={x.l} className="text-center px-3">
-                      <div className="text-2xl font-cinzel font-bold text-primary w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto print:border-gray-300 print:text-gray-800">{x.v}</div>
-                      <div className="text-xs text-muted-foreground mt-1.5 font-cinzel tracking-wider print:text-gray-500">{x.l}</div>
+                    <div key={x.l} className="text-center group">
+                      <div className="text-2xl font-cinzel font-bold text-primary w-14 h-14 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center mx-auto transition-transform group-hover:scale-110 shadow-inner">{x.v}</div>
+                      <div className="text-[10px] text-muted-foreground mt-2 font-cinzel tracking-wider font-bold uppercase">{x.l}</div>
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-border/30 pt-4 print:border-gray-300">
-                  <p className="font-cinzel text-lg font-bold text-primary tracking-[0.2em] print:text-gray-800">Ank Darppan</p>
-                  <p className="text-xs text-muted-foreground font-cinzel tracking-wider print:text-gray-500">Aapke Ank</p>
+                
+                <div className="w-24 h-px bg-primary/20 mb-6" />
+                <div className="flex flex-col items-center gap-1">
+                  <p className="font-cinzel text-2xl font-bold text-primary tracking-[0.3em]">Ank Darppan</p>
+                  <p className="text-xs text-muted-foreground font-cinzel tracking-[0.4em] font-bold">AAPKE ANK</p>
                 </div>
               </div>
             </div>

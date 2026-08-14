@@ -8,37 +8,51 @@ interface SectionProps {
   clientName?: string;
 }
 
+import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
+import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
+
 export function Section({ no, title, colorClass, children, clientName }: SectionProps) {
   return (
-    <div data-pdf-section="section" className="report-page relative mb-6 print:mb-0 print:bg-white print:text-gray-900 print:shadow-none" style={{ pageBreakBefore: "always" }}>
-      {/* Print header - client name left, Ank Darppan right */}
-      <div className="hidden print:flex items-center justify-between border-b border-amber-200 pb-2 mb-6 px-2">
-        <span className="font-cinzel text-[9pt] text-gray-400 tracking-wider uppercase">{clientName || "Client Report"}</span>
+    <div data-pdf-section="section" className="report-page relative mb-6 print:mb-0 print:bg-white print:text-gray-900 print:shadow-none bg-card/30 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden" style={{ pageBreakBefore: "always" }}>
+      {/* Premium Header Decoration */}
+      <div className="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none grayscale brightness-50 contrast-150">
+        <img src={hanumanIdol.url} alt="" className="w-full h-full object-contain" />
+      </div>
+
+      {/* Print header - client name left, logo right */}
+      <div className="hidden print:flex items-center justify-between border-b border-primary/20 pb-2 mb-6 px-2">
+        <span className="font-cinzel text-[9pt] text-muted-foreground tracking-wider uppercase">{clientName || "Client Report"}</span>
         <div className="flex items-center gap-2">
-          <span className="font-cinzel text-[9pt] text-amber-700 tracking-widest font-bold">ANK DARPPAN</span>
+          <img src={premiumLogo.url} alt="Ank Darppan" className="h-8 w-auto" />
         </div>
       </div>
 
       {/* Section title bar */}
-      <div className={`flex items-center gap-3 px-5 py-4 rounded-xl mb-6 ${colorClass} print:rounded-none print:bg-amber-50/50 print:border-l-4 print:border-amber-500 print:py-3`}>
-        <span className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-bold text-primary font-cinzel shrink-0 print:bg-amber-100 print:border-amber-300 print:text-amber-800">
+      <div className={`flex items-center gap-3 px-6 py-5 border-b border-border/30 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent`}>
+        <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold font-cinzel shrink-0 shadow-lg shadow-primary/20">
           {no}
-        </span>
-        <span className="font-cinzel font-bold text-sm tracking-[0.2em] text-foreground uppercase print:text-gray-800">
-          {title}
-        </span>
+        </div>
+        <div className="flex flex-col">
+          <span className="font-cinzel font-bold text-base tracking-[0.2em] text-primary uppercase">
+            {title}
+          </span>
+          <div className="h-0.5 w-12 bg-primary/40 mt-1 rounded-full" />
+        </div>
       </div>
 
-      {/* Content always visible */}
-      <div className="px-2 print:px-4 print:text-[10pt] leading-relaxed">
+      {/* Content area */}
+      <div className="px-6 py-8 print:px-4 print:text-[10pt] leading-relaxed relative z-10">
         {children}
       </div>
 
-      {/* Print footer - Ank Darppan | Aapke Ank | Section no */}
-      <div className="hidden print:flex items-center justify-between border-t border-amber-100 pt-3 mt-auto absolute bottom-8 left-8 right-8">
-        <span className="font-cinzel text-[8pt] text-amber-700/60 font-bold tracking-widest uppercase">Ank Darppan</span>
-        <span className="font-cinzel text-[8pt] text-gray-400 font-semibold tracking-[0.3em] uppercase">Aapke Ank</span>
-        <span className="font-cinzel text-[8pt] text-gray-300 tracking-widest uppercase">Page {no + 1}</span>
+      {/* Footer Branding */}
+      <div className="flex items-center justify-between px-6 py-4 border-t border-border/30 bg-muted/20 print:absolute print:bottom-8 print:left-8 print:right-8 print:bg-transparent">
+        <div className="flex items-center gap-2">
+          <img src={premiumLogo.url} alt="Logo" className="w-6 h-6 rounded-full" />
+          <span className="font-cinzel text-[10px] text-primary font-bold tracking-widest uppercase">Ank Darppan</span>
+        </div>
+        <span className="font-cinzel text-[10px] text-muted-foreground font-semibold tracking-[0.3em] uppercase">Aapke Ank</span>
+        <span className="font-cinzel text-[10px] text-primary/60 tracking-widest uppercase">Page {no + 1}</span>
       </div>
     </div>
   );
