@@ -813,7 +813,7 @@ export default function Home() {
 
       <footer className="print:hidden border-t border-border/20 mt-8 py-6 text-center text-xs text-muted-foreground">
         <p className="font-cinzel mb-1 text-primary/60">Lo Shu Grid — Vedic Numerology Report</p>
-        <p>33 comprehensive sections based on traditional Vedic numerology</p>
+        <p>34 comprehensive sections based on traditional Vedic numerology</p>
       </footer>
     </div>
   );
