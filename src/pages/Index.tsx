@@ -48,17 +48,7 @@ const PLANE_COLORS: Record<string, { bar: string; badge: string }> = {
   practical: { bar: "bg-green-500", badge: "bg-green-900/50 text-green-300" },
 };
 
-const SECTION_COLORS = [
-  "bg-section-amber", "bg-section-amber", "bg-section-violet", "bg-section-amber",
-  "bg-section-blue", "bg-section-blue", "bg-section-rose", "bg-section-cyan",
-  "bg-section-orange", "bg-section-emerald", "bg-section-emerald", "bg-section-emerald",
-  "bg-section-amber", "bg-section-rose", "bg-section-emerald", "bg-section-blue",
-  "bg-section-violet", "bg-section-blue", "bg-section-amber", "bg-section-orange",
-  "bg-section-violet", "bg-section-violet", "bg-section-amber", "bg-section-blue",
-  "bg-section-amber", "bg-section-orange", "bg-section-emerald", "bg-section-rose",
-  "bg-section-rose", "bg-section-emerald", "bg-section-rose", "bg-section-cyan",
-  "bg-section-amber",
-];
+const SECTION_COLORS = Array(34).fill("glass-gold");
 
 export default function Home() {
   const [name, setName] = useState("");
