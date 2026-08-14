@@ -58,6 +58,7 @@ const SECTION_COLORS = Array(34).fill("glass-gold");
 export default function Home() {
   const [name, setName] = useState("");
   const [date, setDate] = useState<Date>();
+  const [dateInput, setDateInput] = useState("");
   const [gender, setGender] = useState<Gender>("male");
   const [report, setReport] = useState<FullReport | null>(null);
   const [err, setErr] = useState("");
@@ -197,13 +198,16 @@ export default function Home() {
               <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
               <div className="flex gap-2">
                 <Input
-                  value={date ? format(date, "dd/MM/yyyy") : ""}
+                  value={dateInput}
                   onChange={(e) => {
                     const val = e.target.value;
+                    setDateInput(val);
                     if (val.length === 10) {
                       const [d, m, y] = val.split("/").map(Number);
                       const newDate = new Date(y, m - 1, d);
-                      if (!isNaN(newDate.getTime())) setDate(newDate);
+                      if (!isNaN(newDate.getTime())) {
+                        setDate(newDate);
+                      }
                     }
                   }}
                   placeholder="DD/MM/YYYY"
@@ -226,7 +230,10 @@ export default function Home() {
                     <Calendar
                       mode="single"
                       selected={date}
-                      onSelect={setDate}
+                      onSelect={(d) => {
+                        setDate(d);
+                        if (d) setDateInput(format(d, "dd/MM/yyyy"));
+                      }}
                       initialFocus
                       disabled={(date) => date > new Date()}
                     />
