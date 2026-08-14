@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Sparkles, Download, Smartphone, ArrowLeft, Loader2, AlertTriangle, CheckCircle, XCircle, Type, Heart, BookOpen, Gem } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
+import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
 import { Link } from "react-router-dom";
