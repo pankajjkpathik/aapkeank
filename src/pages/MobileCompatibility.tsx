@@ -1,12 +1,16 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
+import { format } from "date-fns";
 import { analyzeMobileNumber, NUMBER_ATTRIBUTES, BENEFICIAL_TOTALS, NEUTRAL_TOTALS, MALEFIC_TOTALS, PLANET_ROLE, type MobileAnalysis } from "@/lib/mobileNumerology";
 import { NUM_DATA } from "@/lib/numerology";
 import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Sparkles, Download, Smartphone, ArrowLeft, Loader2, AlertTriangle, CheckCircle, XCircle, Type, Heart, BookOpen, Gem } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { Sparkles, Download, Smartphone, ArrowLeft, Loader2, AlertTriangle, CheckCircle, XCircle, Type, Heart, BookOpen, Gem, CalendarIcon } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
@@ -24,7 +28,7 @@ const SECTION_COLORS = [
 
 export default function MobileCompatibility() {
   const [name, setName] = useState("");
-  const [dob, setDob] = useState("");
+  const [date, setDate] = useState<Date>();
   const [mobile, setMobile] = useState("");
   const [report, setReport] = useState<MobileAnalysis | null>(null);
   const [err, setErr] = useState("");
@@ -47,13 +51,14 @@ export default function MobileCompatibility() {
   }
 
   function generate() {
-    if (!dob) { setErr("Please enter date of birth."); return; }
+    if (!date) { setErr("Please select date of birth."); return; }
     if (!mobile || mobile.replace(/\D/g, "").length < 10) { setErr("Please enter a valid 10-digit mobile number."); return; }
     try {
-      const result = analyzeMobileNumber(mobile, dob);
+      const dobString = format(date, "yyyy-MM-dd");
+      const result = analyzeMobileNumber(mobile, dobString);
       setErr("");
       setReport(result);
-      saveReport(name || "Client", "mobile", dob, result);
+      saveReport(name || "Client", "mobile", dobString, result);
       setTimeout(() => document.getElementById("mobile-rpt")?.scrollIntoView({ behavior: "smooth" }), 100);
     } catch { setErr("Failed to analyze. Please check inputs."); }
   }
@@ -122,10 +127,31 @@ export default function MobileCompatibility() {
               <Input value={name} onChange={e => setName(e.target.value)} placeholder="Your name"
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
-            <div>
-              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth * (DD/MM/YYYY)</Label>
-              <Input type="text" value={dob} onChange={e => setDob(e.target.value)} placeholder="DD/MM/YYYY"
-                className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
+            <div className="flex flex-col">
+              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-full justify-start text-left font-normal bg-muted/30 border-border/50 focus:border-primary/50",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                    disabled={(date) => date > new Date()}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
             <div>
               <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Mobile Number *</Label>
