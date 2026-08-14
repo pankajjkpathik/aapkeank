@@ -6,61 +6,51 @@
 
 @layer base {
   :root {
-    --background: 230 25% 7%;
-    --foreground: 40 30% 90%;
+    --background: 0 0% 100%;
+    --foreground: 230 25% 7%;
 
-    --card: 230 20% 10%;
-    --card-foreground: 40 30% 90%;
+    --card: 38 40% 98%;
+    --card-foreground: 230 25% 7%;
 
-    --popover: 230 20% 10%;
-    --popover-foreground: 40 30% 90%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 7%;
 
-    --primary: 38 80% 55%;
-    --primary-foreground: 230 25% 7%;
+    --primary: 43 100% 30%; /* Dark Gold */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 230 15% 15%;
-    --secondary-foreground: 40 20% 80%;
+    --secondary: 25 75% 30%; /* Saddle Brown */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 230 15% 13%;
-    --muted-foreground: 230 10% 55%;
+    --muted: 38 30% 95%;
+    --muted-foreground: 230 10% 40%;
 
-    --accent: 270 45% 50%;
-    --accent-foreground: 40 30% 95%;
+    --accent: 25 75% 40%; /* Chocolate */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 40 30% 95%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 230 15% 18%;
-    --input: 230 15% 18%;
-    --ring: 38 80% 55%;
+    --border: 38 30% 85%;
+    --input: 38 30% 85%;
+    --ring: 43 100% 30%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 230 20% 8%;
-    --sidebar-foreground: 40 30% 90%;
-    --sidebar-primary: 38 80% 55%;
-    --sidebar-primary-foreground: 230 25% 7%;
-    --sidebar-accent: 230 15% 13%;
-    --sidebar-accent-foreground: 40 30% 90%;
-    --sidebar-border: 230 15% 18%;
-    --sidebar-ring: 38 80% 55%;
+    --gold: 43 100% 30%;
+    --gold-dim: 38 60% 25%;
+    --gold-glow: 43 100% 40%;
+    --mystic-purple: 25 75% 30%;
+    --cosmic-blue: 220 30% 20%;
+    --celestial: 38 30% 98%;
 
-    /* Custom tokens */
-    --gold: 38 80% 55%;
-    --gold-dim: 38 60% 35%;
-    --gold-glow: 38 90% 65%;
-    --mystic-purple: 270 45% 50%;
-    --cosmic-blue: 220 60% 25%;
-    --celestial: 230 25% 12%;
+    --gradient-gold: linear-gradient(135deg, hsl(43 100% 40%), hsl(43 100% 20%));
+    --gradient-mystic: linear-gradient(135deg, hsl(25 75% 40%), hsl(25 75% 20%));
+    --gradient-cosmic: linear-gradient(135deg, hsl(0 0% 100%), hsl(38 30% 95%));
+    --gradient-celestial: linear-gradient(135deg, hsl(43 100% 30%), hsl(25 75% 30%));
 
-    --gradient-gold: linear-gradient(135deg, hsl(38 80% 55%), hsl(28 85% 45%));
-    --gradient-mystic: linear-gradient(135deg, hsl(270 45% 50%), hsl(300 40% 35%));
-    --gradient-cosmic: linear-gradient(135deg, hsl(230 25% 7%), hsl(220 40% 12%));
-    --gradient-celestial: linear-gradient(135deg, hsl(38 80% 55%), hsl(270 45% 50%));
-
-    --shadow-gold: 0 0 30px -5px hsl(38 80% 55% / 0.3);
-    --shadow-mystic: 0 0 40px -10px hsl(270 45% 50% / 0.25);
-    --shadow-elevated: 0 20px 60px -15px hsl(0 0% 0% / 0.5);
+    --shadow-gold: 0 10px 30px -5px hsl(43 100% 30% / 0.15);
+    --shadow-mystic: 0 10px 40px -10px hsl(25 75% 30% / 0.1);
+    --shadow-elevated: 0 20px 60px -15px hsl(0 0% 0% / 0.1);
   }
 }
 
@@ -145,16 +135,16 @@
 
 /* Glassmorphism */
 .glass {
-  background: hsl(230 20% 10% / 0.6);
+  background: hsl(0 0% 100% / 0.8);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid hsl(38 80% 55% / 0.1);
+  border: 1px solid hsl(38 100% 30% / 0.1);
 }
 
 .glass-gold {
-  background: hsl(38 80% 55% / 0.05);
+  background: hsl(38 100% 30% / 0.03);
   backdrop-filter: blur(20px);
-  border: 1px solid hsl(38 80% 55% / 0.15);
+  border: 1px solid hsl(38 100% 30% / 0.1);
 }
 
 /* Gradient text */
@@ -186,14 +176,14 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(230 25% 7%);
+  background: hsl(38 30% 98%);
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(38 80% 55% / 0.3);
+  background: hsl(38 100% 30% / 0.2);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(38 80% 55% / 0.5);
+  background: hsl(38 100% 30% / 0.4);
 }
 
 /* Print styles */

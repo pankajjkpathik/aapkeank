@@ -110,7 +110,7 @@ export default function Home() {
       <header className="border-b border-border/30 glass sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={ankLogo} alt="Ank Darppan" className="w-10 h-10 rounded-full border border-primary/30 bg-background" />
+            <img src={ankLogo} alt="Ank Darppan" className="w-10 h-10 rounded-full border border-primary/30 bg-white" />
             <div>
               <span className="font-cinzel font-bold text-primary tracking-wider text-sm block leading-tight">Ank Darppan</span>
               <span className="text-muted-foreground text-[10px] tracking-[0.3em] font-cinzel">AAPKE ANK</span>

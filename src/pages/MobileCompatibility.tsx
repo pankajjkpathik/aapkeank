@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Sparkles, Download, Smartphone, ArrowLeft, Loader2, AlertTriangle, CheckCircle, XCircle, Type, Heart, BookOpen, Gem } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
+import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
 import { Link } from "react-router-dom";
@@ -120,8 +122,8 @@ export default function MobileCompatibility() {
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
             <div>
-              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
-              <Input type="date" value={dob} onChange={e => setDob(e.target.value)} max={new Date().toISOString().split("T")[0]}
+              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth * (DD/MM/YYYY)</Label>
+              <Input type="text" value={dob} onChange={e => setDob(e.target.value)} placeholder="DD/MM/YYYY"
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
             <div>
@@ -141,30 +143,39 @@ export default function MobileCompatibility() {
         {report && (
           <div id="mobile-rpt" ref={reportRef} className="space-y-0 print:bg-white print:text-gray-900">
             {/* COVER PAGE */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 glow-gold-intense print:rounded-none print:border-0 print:mb-0 print:bg-white" style={{ pageBreakAfter: "always" }}>
-              <img src={heroBg} alt="Mobile Numerology" className="w-full h-48 sm:h-64 object-cover print:h-[25vh] print:object-contain print:bg-white" />
-              <div className="bg-gradient-to-t from-card via-card/90 to-transparent p-8 flex flex-col items-center text-center print:from-white print:via-white print:bg-white print:pt-4">
-                <img src={ankLogo} alt="Ank Darppan" className="w-20 h-20 mb-3 print:w-24 print:h-24" loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-2 print:text-amber-700/60 print:font-bold">MOBILE NUMBER COMPATIBILITY REPORT</p>
-                <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-gradient-gold mb-1 print:text-gray-900 print:bg-none print:text-fill-current">{name || "Client"}</h2>
-                <p className="text-muted-foreground text-sm mb-2 print:text-gray-500">DOB: {report.dob.split("-").reverse().join("-")}</p>
-                <p className="text-primary font-cinzel font-bold text-lg mb-4 print:text-amber-800">📱 {report.mobileNumber}</p>
-                <div className="flex justify-center gap-6 flex-wrap mb-4">
+            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 shadow-2xl print:rounded-none print:border-0 print:mb-0 print:shadow-none print:bg-white" style={{ pageBreakAfter: "always" }}>
+              <div className="relative h-64 sm:h-80 w-full">
+                <img src={heroBg} alt="Mobile Numerology" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                <div className="absolute bottom-4 right-4 w-28 h-28 opacity-40">
+                  <img src={hanumanIdol.url} alt="Hanuman Ji" className="w-full h-full object-contain" />
+                </div>
+              </div>
+              <div className="bg-card p-8 flex flex-col items-center text-center print:bg-white print:pt-4">
+                <img src={premiumLogo.url} alt="Ank Darppan" className="w-28 h-28 mb-4" loading="lazy" />
+                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-3 print:text-primary font-bold">MOBILE NUMBER COMPATIBILITY REPORT</p>
+                <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-primary mb-2 print:text-primary">{name || "Client"}</h2>
+                <p className="text-muted-foreground text-sm mb-3 print:text-gray-500">DOB: {report.dob.split("-").reverse().join("-")}</p>
+                <p className="text-primary font-cinzel font-bold text-2xl mb-6 bg-primary/5 px-6 py-2 rounded-full border border-primary/20 shadow-inner">📱 {report.mobileNumber}</p>
+                
+                <div className="flex justify-center gap-8 flex-wrap mb-8">
                   {[
                     { l: "Moolank", v: report.moolank },
                     { l: "Bhagyank", v: report.bhagyank },
                     { l: "Mobile Total", v: report.mobileTotalSingle },
                     { l: "Score", v: `${report.overallScore}%` },
                   ].map(x => (
-                    <div key={x.l} className="text-center px-3">
-                      <div className="text-xl font-cinzel font-bold text-primary w-11 h-11 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto print:border-amber-200 print:text-amber-800 print:bg-amber-50">{x.v}</div>
-                      <div className="text-xs text-muted-foreground mt-1 font-cinzel tracking-wider print:text-gray-400 print:text-[8pt]">{x.l}</div>
+                    <div key={x.l} className="text-center group">
+                      <div className="text-2xl font-cinzel font-bold text-primary w-14 h-14 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center mx-auto transition-transform group-hover:scale-110 shadow-inner">{x.v}</div>
+                      <div className="text-[10px] text-muted-foreground mt-2 font-cinzel tracking-wider font-bold uppercase">{x.l}</div>
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-border/30 pt-3 print:border-amber-200 print:mt-4 print:w-full">
-                  <p className="font-cinzel text-lg font-bold text-primary tracking-[0.2em] print:text-amber-700">Ank Darppan</p>
-                  <p className="text-xs text-muted-foreground font-cinzel tracking-wider print:text-amber-600/60 print:font-bold">AAPKE ANK</p>
+                
+                <div className="w-20 h-px bg-primary/20 mb-6" />
+                <div className="flex flex-col items-center gap-1">
+                  <p className="font-cinzel text-xl font-bold text-primary tracking-[0.3em]">Ank Darppan</p>
+                  <p className="text-[10px] text-muted-foreground font-cinzel tracking-[0.4em] font-bold">AAPKE ANK</p>
                 </div>
               </div>
             </div>

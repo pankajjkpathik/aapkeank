@@ -18,6 +18,8 @@ import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
+import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
 
@@ -46,17 +48,7 @@ const PLANE_COLORS: Record<string, { bar: string; badge: string }> = {
   practical: { bar: "bg-green-500", badge: "bg-green-900/50 text-green-300" },
 };
 
-const SECTION_COLORS = [
-  "bg-section-amber", "bg-section-amber", "bg-section-violet", "bg-section-amber",
-  "bg-section-blue", "bg-section-blue", "bg-section-rose", "bg-section-cyan",
-  "bg-section-orange", "bg-section-emerald", "bg-section-emerald", "bg-section-emerald",
-  "bg-section-amber", "bg-section-rose", "bg-section-emerald", "bg-section-blue",
-  "bg-section-violet", "bg-section-blue", "bg-section-amber", "bg-section-orange",
-  "bg-section-violet", "bg-section-violet", "bg-section-amber", "bg-section-blue",
-  "bg-section-amber", "bg-section-orange", "bg-section-emerald", "bg-section-rose",
-  "bg-section-rose", "bg-section-emerald", "bg-section-rose", "bg-section-cyan",
-  "bg-section-amber",
-];
+const SECTION_COLORS = Array(34).fill("glass-gold");
 
 export default function Home() {
   const [name, setName] = useState("");
@@ -196,9 +188,8 @@ export default function Home() {
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
             <div>
-              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
-              <Input type="date" value={dob} onChange={e => setDob(e.target.value)}
-                max={new Date().toISOString().split("T")[0]}
+              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth * (DD/MM/YYYY)</Label>
+              <Input type="text" value={dob} onChange={e => setDob(e.target.value)} placeholder="DD/MM/YYYY"
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
           </div>
@@ -225,28 +216,37 @@ export default function Home() {
         {report && (
           <div id="rpt" ref={reportRef} className="space-y-0">
             {/* COVER PAGE - Page 1 */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 glow-gold-intense print:rounded-none print:border-0 print:mb-0" style={{ pageBreakAfter: "always" }}>
-              <img src={heroBg} alt="Vedic Numerology" className="w-full h-64 sm:h-80 object-cover print:h-[40vh]" />
-              <div className="bg-gradient-to-t from-card via-card/90 to-transparent p-8 flex flex-col items-center text-center print:from-white print:via-white print:bg-white">
-                <img src={ankLogo} alt="Ank Darppan Logo" className="w-24 h-24 mb-4" width={512} height={512} loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-2 print:text-gray-500">VEDIC NUMEROLOGY REPORT</p>
-                <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-gradient-gold mb-2 print:text-gray-900">{report.name}</h1>
-                <p className="text-muted-foreground text-sm mb-6 print:text-gray-600">Date of Birth: {report.dob.split("-").reverse().join("-")}</p>
-                <div className="flex justify-center gap-6 flex-wrap mb-6">
+            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 shadow-2xl print:rounded-none print:border-0 print:mb-0 print:shadow-none" style={{ pageBreakAfter: "always" }}>
+              <div className="relative h-72 sm:h-96 w-full">
+                <img src={heroBg} alt="Vedic Numerology" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                <div className="absolute bottom-4 right-4 w-32 h-32 opacity-40">
+                  <img src={hanumanIdol.url} alt="Hanuman Ji" className="w-full h-full object-contain" />
+                </div>
+              </div>
+              <div className="bg-card p-10 flex flex-col items-center text-center print:bg-white">
+                <img src={premiumLogo.url} alt="Ank Darppan Logo" className="w-32 h-32 mb-6" loading="lazy" />
+                <p className="text-primary/60 font-cinzel text-xs tracking-[0.5em] mb-4 print:text-primary">VEDIC NUMEROLOGY REPORT</p>
+                <h1 className="font-cinzel text-4xl sm:text-6xl font-bold text-primary mb-3 print:text-primary">{report.name}</h1>
+                <p className="text-muted-foreground text-lg mb-8 print:text-muted-foreground">Date of Birth: {report.dob.split("-").reverse().join("-")}</p>
+                
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-8 mb-10 w-full max-w-2xl">
                   {[
                     { l: "Moolank", v: report.moolank }, { l: "Bhagyank", v: report.bhagyank },
                     { l: "Kua (M)", v: report.kuaMale }, { l: "Kua (F)", v: report.kuaFemale },
                     { l: "Month", v: report.monthNum }, { l: "Year", v: report.yearNum }
                   ].map(x => (
-                    <div key={x.l} className="text-center px-3">
-                      <div className="text-2xl font-cinzel font-bold text-primary w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto print:border-gray-300 print:text-gray-800">{x.v}</div>
-                      <div className="text-xs text-muted-foreground mt-1.5 font-cinzel tracking-wider print:text-gray-500">{x.l}</div>
+                    <div key={x.l} className="text-center group">
+                      <div className="text-2xl font-cinzel font-bold text-primary w-14 h-14 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center mx-auto transition-transform group-hover:scale-110 shadow-inner">{x.v}</div>
+                      <div className="text-[10px] text-muted-foreground mt-2 font-cinzel tracking-wider font-bold uppercase">{x.l}</div>
                     </div>
                   ))}
                 </div>
-                <div className="border-t border-border/30 pt-4 print:border-gray-300">
-                  <p className="font-cinzel text-lg font-bold text-primary tracking-[0.2em] print:text-gray-800">Ank Darppan</p>
-                  <p className="text-xs text-muted-foreground font-cinzel tracking-wider print:text-gray-500">Aapke Ank</p>
+                
+                <div className="w-24 h-px bg-primary/20 mb-6" />
+                <div className="flex flex-col items-center gap-1">
+                  <p className="font-cinzel text-2xl font-bold text-primary tracking-[0.3em]">Ank Darppan</p>
+                  <p className="text-xs text-muted-foreground font-cinzel tracking-[0.4em] font-bold">AAPKE ANK</p>
                 </div>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function Home() {
             <div data-pdf-section="toc" className="mb-6 p-5 glass-gold rounded-2xl" style={{ pageBreakAfter: "always" }}>
               <h2 className="font-cinzel font-bold text-sm text-primary mb-3 tracking-[0.15em]">✦ TABLE OF CONTENTS</h2>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                {["Default Lo-Shu Grid", "Lo-Shu Grid", "Thought Plane", "Success Plane 1", "Mental Plane", "Will Plane", "Emotional Plane", "Outlook Action Plane", "Will Power Success 2 Plane", "Practical Plane", "Lucky & Unlucky Number", "Lucky & Unlucky Color", "Maha Dasha", "Missing Number", "Missing Number Remedies", "All Available Numbers", "Repetitive Numbers", "Number Analysis", "Bhagyank Number", "Moolank Number", "Chaldean Name Number", "Name Analysis", "Month Number", "Birth Year Number", "Sun Sign Western", "Sun Sign Eastern", "Vastu Grid", "Vastu Dasha As Per Missing Number", "Marriage & Relationship", "Finance Analysis", "Health Analysis", "Personal Year Number", "All Remedies"].map((t, i) => (
+                {["Default Lo-Shu Grid", "Lo-Shu Grid", "Thought Plane", "Success Plane 1", "Mental Plane", "Will Plane", "Emotional Plane", "Outlook Action Plane", "Will Power Success 2 Plane", "Practical Plane", "Lucky & Unlucky Number", "Lucky & Unlucky Color", "Maha Dasha", "Missing Number", "Missing Number Remedies", "All Available Numbers", "Repetitive Numbers", "Number Analysis", "Bhagyank Number", "Moolank Number", "Chaldean Name Number", "Name Analysis", "Month Number", "Birth Year Number", "Sun Sign Western", "Sun Sign Eastern", "Vastu Grid", "Vastu Dasha As Per Missing Number", "Marriage & Relationship", "Finance Analysis", "Health Analysis", "Personal Year Number", "Suggestive Signature Trends", "All Remedies"].map((t, i) => (
                   <div key={t} className="flex gap-2 py-0.5 hover:text-primary transition-colors">
                     <span className="font-bold text-primary/60 w-5 text-right font-cinzel">{i + 1}</span>
                     <span>{t}</span>
@@ -736,8 +736,43 @@ export default function Home() {
               </div>
             </Section>
 
-            {/* 33. ALL REMEDIES */}
-            <Section no={33} title="ALL REMEDIES" colorClass={SECTION_COLORS[32]} clientName={report.name}>
+            {/* 33. SIGNATURE TRENDS */}
+            <Section no={33} title="SUGGESTIVE SIGNATURE TRENDS" colorClass={SECTION_COLORS[32]} clientName={report.name}>
+              <div className="space-y-4">
+                <div className="glass-gold rounded-xl p-6 border-l-4 border-primary">
+                  <h3 className="font-cinzel font-bold text-primary mb-4 text-lg">Your Optimal Signature Blueprint</h3>
+                  <div className="grid gap-4">
+                    <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                      <p className="text-sm font-bold text-primary mb-2">✨ RECOMMENDED STYLE</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Your signature should always have an <span className="text-primary font-bold">upward stroke (45-degree angle)</span> at the end. This symbolizes growth, ambition, and continuous progress in your life and career.
+                      </p>
+                    </div>
+                    <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                      <p className="text-sm font-bold text-primary mb-2">✍️ FULL NAME INCLUSION</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        For maximum stability and authority, try to include your <span className="text-primary font-bold">full name</span> clearly. If not possible, ensure the first letter of both first and last names are bold and distinct.
+                      </p>
+                    </div>
+                    <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                      <p className="text-sm font-bold text-primary mb-2">🚫 CRITICAL AVOIDANCE</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        Never put a <span className="text-destructive font-bold">dot (period)</span> after your signature, as it signifies a full stop to your progress. Also, avoid crossing your own signature with lines, as it creates self-sabotaging energy.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="p-4 rounded-xl border border-primary/20 bg-muted/30">
+                  <p className="text-xs text-muted-foreground italic">
+                    Note: A signature is your personal identity on paper. Following these trends helps align your professional identity with your numerological strengths.
+                  </p>
+                </div>
+              </div>
+            </Section>
+
+            {/* 34. ALL REMEDIES */}
+            <Section no={34} title="ALL REMEDIES" colorClass={SECTION_COLORS[33]} clientName={report.name}>
               <div className="space-y-4">
                 <div className="glass-gold rounded-xl p-4">
                   <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">General Remedies — Moolank {report.moolank}</h3>
@@ -778,7 +813,7 @@ export default function Home() {
 
       <footer className="print:hidden border-t border-border/20 mt-8 py-6 text-center text-xs text-muted-foreground">
         <p className="font-cinzel mb-1 text-primary/60">Lo Shu Grid — Vedic Numerology Report</p>
-        <p>33 comprehensive sections based on traditional Vedic numerology</p>
+        <p>34 comprehensive sections based on traditional Vedic numerology</p>
       </footer>
     </div>
   );
