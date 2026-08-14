@@ -120,8 +120,8 @@ export default function MobileCompatibility() {
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
             <div>
-              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth *</Label>
-              <Input type="date" value={dob} onChange={e => setDob(e.target.value)} max={new Date().toISOString().split("T")[0]}
+              <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth * (DD/MM/YYYY)</Label>
+              <Input type="text" value={dob} onChange={e => setDob(e.target.value)} placeholder="DD/MM/YYYY"
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
             <div>

@@ -176,14 +176,14 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(230 25% 7%);
+  background: hsl(38 30% 98%);
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(38 80% 55% / 0.3);
+  background: hsl(38 100% 30% / 0.2);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(38 80% 55% / 0.5);
+  background: hsl(38 100% 30% / 0.4);
 }
 
 /* Print styles */
