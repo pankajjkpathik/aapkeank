@@ -21,7 +21,7 @@ const SECTION_COLORS = [
 
 export default function LalKitabPage() {
   const [name, setName] = useState("");
-  const [dob, setDob] = useState("");
+  const [date, setDate] = useState<Date>();
   const [report, setReport] = useState<LalKitabAnalysis | null>(null);
   const [err, setErr] = useState("");
   const [exporting, setExporting] = useState(false);
@@ -124,10 +124,31 @@ export default function LalKitabPage() {
               <Input value={name} onChange={e => setName(e.target.value)} placeholder="Enter full name"
                 className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
             </div>
-            <div>
+            <div className="flex flex-col">
               <Label className="text-xs font-medium mb-1.5 block text-muted-foreground uppercase tracking-wider">Date of Birth</Label>
-              <Input type="date" value={dob} onChange={e => setDob(e.target.value)}
-                className="bg-muted/30 border-border/50 focus:border-primary/50 focus:ring-primary/20" />
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-full justify-start text-left font-normal bg-muted/30 border-border/50 focus:border-primary/50",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "dd/MM/yyyy") : <span>DD/MM/YYYY</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                    disabled={(date) => date > new Date()}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
           {err && <p className="text-destructive text-xs mb-3">{err}</p>}
