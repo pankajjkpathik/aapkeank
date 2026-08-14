@@ -40,12 +40,13 @@ export default function LalKitabPage() {
   }
 
   function generate() {
-    if (!dob) { setErr("Please enter date of birth."); return; }
+    if (!date) { setErr("Please select date of birth."); return; }
     try {
-      const result = analyzeLalKitab(name.trim() || "Client", dob);
+      const dobString = format(date, "yyyy-MM-dd");
+      const result = analyzeLalKitab(name.trim() || "Client", dobString);
       setErr("");
       setReport(result);
-      saveReport(name.trim() || "Client", "lal_kitab", dob, result);
+      saveReport(name.trim() || "Client", "lal_kitab", dobString, result);
       setTimeout(() => document.getElementById("lk-rpt")?.scrollIntoView({ behavior: "smooth" }), 100);
     } catch { setErr("Failed to analyze. Please check inputs."); }
   }
