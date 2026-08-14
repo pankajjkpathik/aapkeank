@@ -20,6 +20,7 @@ import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
 import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
+import hanumanFull from "@/assets/hanuman-ji-full.png.asset.json";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
 
@@ -220,8 +221,8 @@ export default function Home() {
               <div className="relative h-72 sm:h-96 w-full">
                 <img src={heroBg} alt="Vedic Numerology" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-                <div className="absolute bottom-4 right-4 w-32 h-32 opacity-40">
-                  <img src={hanumanIdol.url} alt="Hanuman Ji" className="w-full h-full object-contain" />
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <img src={hanumanFull.url} alt="Hanuman Ji" className="h-[80%] w-auto object-contain drop-shadow-2xl opacity-90" />
                 </div>
               </div>
               <div className="bg-card p-10 flex flex-col items-center text-center print:bg-white">
