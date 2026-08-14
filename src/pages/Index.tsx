@@ -57,7 +57,7 @@ const SECTION_COLORS = Array(34).fill("glass-gold");
 
 export default function Home() {
   const [name, setName] = useState("");
-  const [dob, setDob] = useState("");
+  const [date, setDate] = useState<Date>();
   const [gender, setGender] = useState<Gender>("male");
   const [report, setReport] = useState<FullReport | null>(null);
   const [err, setErr] = useState("");
