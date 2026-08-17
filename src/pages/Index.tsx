@@ -273,53 +273,85 @@ export default function Home() {
         {report && (
           <div id="rpt" ref={reportRef} className="space-y-0">
             {/* COVER PAGE - Page 1 */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 shadow-2xl print:rounded-none print:border-0 print:mb-0 print:shadow-none" style={{ pageBreakAfter: "always" }}>
-              <div className="relative h-72 sm:h-96 w-full">
-                <img src={heroBg} alt="Vedic Numerology" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <img src={hanumanFull.url} alt="Hanuman Ji" className="h-[80%] w-auto object-contain drop-shadow-2xl opacity-90" />
-                </div>
-              </div>
-              <div className="bg-card p-10 flex flex-col items-center text-center print:bg-white">
-                <img src={premiumLogo.url} alt="Ank Darppan Logo" className="w-32 h-32 mb-6" loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.5em] mb-4 print:text-primary">VEDIC NUMEROLOGY REPORT</p>
-                <h1 className="font-cinzel text-4xl sm:text-6xl font-bold text-primary mb-3 print:text-primary">{report.name}</h1>
-                <p className="text-muted-foreground text-lg mb-8 print:text-muted-foreground">Date of Birth: {report.dob.split("-").reverse().join("-")}</p>
+            <ReportPage pageNumber={1} clientName={report.name} dob={report.dob.split("-").reverse().join("-")} variant="cover">
+              <div className="absolute inset-0 bg-[#FBF8F1]/90" />
+              <div className="relative h-full flex flex-col items-center justify-center p-10 text-center">
+                <img src={premiumLogo.url} alt="Ank Darppan" className="w-24 mb-6" />
+                <h1 className="font-playfair text-3xl text-[#B8860B] tracking-[0.2em] uppercase mb-10">LOSHU GRID REPORT</h1>
+                <h2 className="font-playfair text-5xl text-[#1A1508] mb-4">{report.name}</h2>
+                <Pill>{report.dob.split("-").reverse().join("/")}</Pill>
                 
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-8 mb-10 w-full max-w-2xl">
-                  {[
-                    { l: "Moolank", v: report.moolank }, { l: "Bhagyank", v: report.bhagyank },
-                    { l: "Kua (M)", v: report.kuaMale }, { l: "Kua (F)", v: report.kuaFemale },
-                    { l: "Month", v: report.monthNum }, { l: "Year", v: report.yearNum }
-                  ].map(x => (
-                    <div key={x.l} className="text-center group">
-                      <div className="text-2xl font-cinzel font-bold text-primary w-14 h-14 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center mx-auto transition-transform group-hover:scale-110 shadow-inner">{x.v}</div>
-                      <div className="text-[10px] text-muted-foreground mt-2 font-cinzel tracking-wider font-bold uppercase">{x.l}</div>
-                    </div>
-                  ))}
+                <div className="my-10">
+                  <PremiumHeroGrid report={report} />
                 </div>
                 
-                <div className="w-24 h-px bg-primary/20 mb-6" />
-                <div className="flex flex-col items-center gap-1">
-                  <p className="font-cinzel text-2xl font-bold text-primary tracking-[0.3em]">Ank Darppan</p>
-                  <p className="text-xs text-muted-foreground font-cinzel tracking-[0.4em] font-bold">AAPKE ANK</p>
+                <div className="flex gap-4">
+                  <StatChip label="Driver" value={report.moolank} />
+                  <StatChip label="Conductor" value={report.bhagyank} />
+                  <StatChip label="Kua" value={report.gender === "male" ? report.kuaMale : report.kuaFemale} />
                 </div>
               </div>
-            </div>
+            </ReportPage>
 
-            {/* TABLE OF CONTENTS */}
-            <div data-pdf-section="toc" className="mb-6 p-5 glass-gold rounded-2xl" style={{ pageBreakAfter: "always" }}>
-              <h2 className="font-cinzel font-bold text-sm text-primary mb-3 tracking-[0.15em]">✦ TABLE OF CONTENTS</h2>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                {["Default Lo-Shu Grid", "Lo-Shu Grid", "Thought Plane", "Success Plane 1", "Mental Plane", "Will Plane", "Emotional Plane", "Outlook Action Plane", "Will Power Success 2 Plane", "Practical Plane", "Lucky & Unlucky Number", "Lucky & Unlucky Color", "Maha Dasha", "Missing Number", "Missing Number Remedies", "All Available Numbers", "Repetitive Numbers", "Number Analysis", "Bhagyank Number", "Moolank Number", "Chaldean Name Number", "Name Analysis", "Month Number", "Birth Year Number", "Sun Sign Western", "Sun Sign Eastern", "Vastu Grid", "Vastu Dasha As Per Missing Number", "Marriage & Relationship", "Finance Analysis", "Health Analysis", "Personal Year Number", "Suggestive Signature Trends", "All Remedies"].map((t, i) => (
-                  <div key={t} className="flex gap-2 py-0.5 hover:text-primary transition-colors">
-                    <span className="font-bold text-primary/60 w-5 text-right font-cinzel">{i + 1}</span>
-                    <span>{t}</span>
-                  </div>
+            {/* NEW PAGE: REMEDIES */}
+            <ReportPage pageNumber={2} clientName={report.name} dob={report.dob.split("-").reverse().join("-")}>
+              <SectionTitle no={1} title="YOUR PERSONALISED REMEDIES" />
+              <div className="mreport-stack">
+                {Array.from(new Set([...report.grid.missing, ...report.grid.repeated])).sort((a,b)=>a-b).map(n => (
+                  <Card key={n} tone="plain" className="pdf-keep-together">
+                    <div className="flex items-center gap-4 mb-3">
+                      <DigitCircle d={n} size={40} />
+                      <div>
+                        <h3 className="mreport-cardtitle text-lg">{NUM_DATA[n].planet} Energy</h3>
+                        <StatusTag tone={report.grid.missing.includes(n) ? "malefic" : "neutral"} label={report.grid.missing.includes(n) ? "Missing" : "Repeated"} />
+                      </div>
+                    </div>
+                    <div className="mreport-grid2 text-xs">
+                      <p><strong>Rudraksha:</strong> {LOSHU_REMEDY_CONFIG[n]?.rudraksha}</p>
+                      <p><strong>Gem:</strong> {LOSHU_REMEDY_CONFIG[n]?.gem}</p>
+                      <p><strong>Mantra:</strong> {LOSHU_REMEDY_CONFIG[n]?.mantra}</p>
+                      <p><strong>Color:</strong> {LOSHU_REMEDY_CONFIG[n]?.color}</p>
+                      <p className="col-span-2"><strong>Practice:</strong> {LOSHU_REMEDY_CONFIG[n]?.practice}</p>
+                    </div>
+                    <GoldButton href={LOSHU_REMEDY_CONFIG[n].shopUrl}>Get this Rudraksha →</GoldButton>
+                  </Card>
+                ))}
+                <Banner tone="gold">{REMEDY_NOTE}</Banner>
+              </div>
+            </ReportPage>
+
+            {/* NEW PAGE: WHAT NEXT */}
+            <ReportPage pageNumber={3} clientName={report.name} dob={report.dob.split("-").reverse().join("-")}>
+              <SectionTitle no={2} title="WHAT'S NEXT FOR YOU" />
+              <div className="mreport-grid2">
+                 {CROSS_SELL.map(c => (
+                   <Card key={c.title} tone="gold">
+                     <h3 className="mreport-cardtitle">{c.title}</h3>
+                     <p className="text-xs text-muted-foreground mb-3">{c.desc}</p>
+                     <div className="flex justify-between items-center mb-4">
+                        <span className="font-playfair text-xl font-bold">{c.price}</span>
+                        {c.was && <span className="text-xs line-through">{c.was}</span>}
+                     </div>
+                     <GoldButton href={c.url}>{c.cta}</GoldButton>
+                   </Card>
+                 ))}
+              </div>
+            </ReportPage>
+
+            {/* NEW PAGE: REFERRAL & TESTIMONIALS */}
+            <ReportPage pageNumber={4} clientName={report.name} dob={report.dob.split("-").reverse().join("-")}>
+              <SectionTitle no={3} title="REFERRAL & CLIENT REVIEWS" />
+              <Banner tone="benefic">{REFERRAL_TEXT}</Banner>
+              <div className="mreport-stack">
+                {TESTIMONIALS.map((t, i) => (
+                  <Card key={i}>
+                    <p className="italic text-sm mb-3">"{t.quote}"</p>
+                    <p className="font-bold text-xs">— {t.author}, {t.city}</p>
+                  </Card>
                 ))}
               </div>
-            </div>
+            </ReportPage>
+
 
 
             {/* 1. DEFAULT LO-SHU GRID */}
