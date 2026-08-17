@@ -480,9 +480,52 @@ export default function MobileCompatibility() {
             );
           }
 
-          /* 10 — Recommendations */
+          /* 10 — How to Fix / Improve Your Number */
+          const missingPlanets = report.missingNumbers.map(n => `${n} (${NUM_DATA[n]?.planet})`).join(", ");
+          const maleficRepetitions = report.repetitions.filter(r => [4, 7, 8].includes(r.digit)).map(r => r.digit);
+          
           add(
-            "Recommendations",
+            "How to Fix / Improve Your Number",
+            <div className="mreport-stack">
+              {report.isNumberSuitable ? (
+                <Banner tone="benefic">
+                  Your number is well-aligned — maintain it
+                </Banner>
+              ) : (
+                <div className="mreport-stack">
+                  <Card tone="malefic">
+                    <h3 className="mreport-cardtitle mb-3">Actionable Steps to Align Your Mobile Energy</h3>
+                    <List items={[
+                      `Aim for a beneficial total: Your current total is ${report.mobileTotalSingle}. The most supportive totals for your DOB are ${idealTotals.join(", ")}. Choose or adjust a number that reduces to one of these.`,
+                      report.missingNumbers.length > 0 
+                        ? `Cover your missing planets: Your birth chart is missing ${missingPlanets}. Prefer a mobile number that includes these digits to balance your grid.`
+                        : "Your DOB grid is complete, but ensure your mobile total remains harmonious.",
+                      `Avoid malefic patterns: Reduce repetition of digits like 4, 7, and 8. ${maleficRepetitions.length > 0 ? `(You currently have ${maleficRepetitions.join(", ")})` : ""} Avoid malefic internal pairs and extra zeros, especially in the center or at the end.`
+                    ]} />
+                  </Card>
+                  
+                  <Card tone="gold">
+                    <div className="flex flex-col items-center text-center gap-3">
+                      <h3 className="mreport-cardtitle">Want it done for you?</h3>
+                      <p style={{ fontSize: 13, color: "#4f4a36" }}>
+                        Get a hand-picked Lucky Mobile Number aligned to your DOB — professional Mobile Number Suggestion service.
+                      </p>
+                      <GoldButton href={BRAND_LINKS.booking}>Get Lucky Number Suggestion →</GoldButton>
+                    </div>
+                  </Card>
+                </div>
+              )}
+              
+              <p style={{ fontSize: 12, color: "#8b8265", textAlign: "center", marginTop: 10 }}>
+                To strengthen the weak/missing planet itself, a complementary remedy (Rudraksha / gemstone / mantra) can support you — reply on WhatsApp for a personalised recommendation.
+              </p>
+            </div>,
+            "Practical steps to harmonize your mobile number's numerological vibration"
+          );
+
+          /* 11 — Recommendations (Original - kept for values) */
+          add(
+            "Numerology Recommendations",
             <div className="mreport-stack">
               {report.recommendations.map((r, i) => (
                 <Card key={i} tone="benefic">
@@ -495,7 +538,7 @@ export default function MobileCompatibility() {
               <Card tone="gold">
                 <p className="mreport-cardlabel" style={{ marginBottom: 12 }}>Ideal Mobile Totals For You</p>
                 <div className="flex gap-4 flex-wrap">
-                  {report.idealTotals.map((t) => (
+                  {idealTotals.map((t) => (
                     <div key={t} className="text-center">
                       <DigitCircle d={t} size={44} />
                       <div style={{ fontSize: 11, color: "#77704f", marginTop: 6 }}>{NUMBER_ATTRIBUTES[t]?.keywords[0]}</div>
