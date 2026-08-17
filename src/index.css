@@ -42,15 +42,18 @@
     --gold-dim: 38 60% 25%;
     --gold-glow: 43 100% 40%;
     --mystic-purple: 25 75% 30%;
+    --rose-gold: 345 35% 60%;
     --cosmic-blue: 220 30% 20%;
     --celestial: 38 30% 98%;
 
     --gradient-gold: linear-gradient(135deg, hsl(43 100% 40%), hsl(43 100% 20%));
+    --gradient-rose-gold: linear-gradient(135deg, hsl(345 35% 70%), hsl(345 35% 50%));
     --gradient-mystic: linear-gradient(135deg, hsl(25 75% 40%), hsl(25 75% 20%));
     --gradient-cosmic: linear-gradient(135deg, hsl(0 0% 100%), hsl(38 30% 95%));
     --gradient-celestial: linear-gradient(135deg, hsl(43 100% 30%), hsl(25 75% 30%));
 
     --shadow-gold: 0 10px 30px -5px hsl(43 100% 30% / 0.15);
+    --shadow-rose: 0 10px 30px -5px hsl(345 35% 60% / 0.15);
     --shadow-mystic: 0 10px 40px -10px hsl(25 75% 30% / 0.1);
     --shadow-elevated: 0 20px 60px -15px hsl(0 0% 0% / 0.1);
   }

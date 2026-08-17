@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { analyzeMarriage, NUMBER_ELEMENT, ELEMENT_COMPAT, kuaGroup, type MarriageAnalysis } from "@/lib/marriageNumerology";
+import { calculateDimensions, MARRIAGE_REMEDIES, DIMENSION_LABELS, getDimensionNarrative } from "@/lib/marriageRemedies";
 import { NUM_DATA } from "@/lib/numerology";
 import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
 import { MiniGrid } from "@/components/Grid";
@@ -11,9 +12,10 @@ import { Label } from "@/components/ui/label";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { Sparkles, Download, Heart, ArrowLeft, Loader2, AlertTriangle, CheckCircle, Sun, Moon, Smartphone, Type, BookOpen, Gem, CalendarIcon } from "lucide-react";
+import { Sparkles, Download, Heart, ArrowLeft, Loader2, AlertTriangle, CheckCircle, Sun, Moon, Smartphone, Type, BookOpen, Gem, CalendarIcon, Stars } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
 import { Link } from "react-router-dom";
@@ -94,9 +96,9 @@ export default function MarriageCompatibility() {
             </Link>
             <span className="text-border">|</span>
             <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center animate-pulse-glow">
-              <Heart className="w-4 h-4 text-primary" />
+              <Heart className="w-4 h-4 text-[#B76E79]" />
             </div>
-            <span className="font-cinzel font-bold text-primary tracking-wider text-sm">Marriage Compatibility</span>
+            <span className="font-cinzel font-bold text-[#B76E79] tracking-wider text-sm">Marriage Compatibility</span>
           </div>
           <div className="flex items-center gap-2">
             <Link to="/mobile-compatibility"><Button size="sm" variant="ghost" className="gap-1 text-muted-foreground hover:text-primary text-xs"><Smartphone className="w-3.5 h-3.5" /> Mobile</Button></Link>
@@ -105,7 +107,7 @@ export default function MarriageCompatibility() {
             <Link to="/crystal-gem"><Button size="sm" variant="ghost" className="gap-1 text-muted-foreground hover:text-primary text-xs"><Gem className="w-3.5 h-3.5" /> Crystals</Button></Link>
             {report && (
               <Button size="sm" variant="outline" onClick={handleExportPDF} disabled={exporting}
-                className="gap-1.5 border-primary/30 text-primary hover:bg-primary/10">
+                className="gap-1.5 border-[hsl(var(--rose-gold))/30] text-[hsl(var(--rose-gold))] hover:bg-[hsl(var(--rose-gold))/10]">
                 {exporting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {exportPct}%</> : <><Download className="w-3.5 h-3.5" /> PDF</>}
               </Button>
             )}
@@ -121,10 +123,10 @@ export default function MarriageCompatibility() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
-              <p className="text-primary/80 font-cinzel text-xs tracking-[0.4em] mb-2">VEDIC NUMEROLOGY</p>
-              <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-gradient-gold mb-2">Marriage Compatibility</h1>
-              <p className="text-muted-foreground text-sm max-w-md mx-auto font-cormorant text-lg">
-                Discover the cosmic harmony between two souls
+              <p className="text-[#B76E79]/80 font-cinzel text-xs tracking-[0.4em] mb-2 font-bold">VEDIC NUMEROLOGY</p>
+              <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#B76E79] mb-2">Marriage Compatibility</h1>
+              <p className="text-muted-foreground text-sm max-w-md mx-auto font-cormorant text-lg italic">
+                Discover the divine synergy between two souls
               </p>
             </motion.div>
           </div>
@@ -135,7 +137,7 @@ export default function MarriageCompatibility() {
           className="glass-gold rounded-2xl p-6 mb-8 print:hidden">
           {/* Person A */}
           <div className="mb-4">
-            <h3 className="font-cinzel text-xs font-bold text-primary mb-3 tracking-[0.15em]">♂ PARTNER A</h3>
+            <h3 className="font-cinzel text-xs font-bold text-[#B76E79] mb-3 tracking-[0.15em]">♂ PARTNER A</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Name</Label>
@@ -193,7 +195,7 @@ export default function MarriageCompatibility() {
                   {(["male", "female"] as Gender[]).map(g => (
                     <button key={g} onClick={() => setGenderA(g)}
                       className={`flex-1 py-2 rounded-lg border text-xs font-medium capitalize transition-all flex items-center justify-center gap-1
-                        ${genderA === g ? "bg-primary/15 text-primary border-primary/40" : "border-border/40 bg-muted/20 hover:bg-muted/40 text-muted-foreground"}`}>
+                        ${genderA === g ? "bg-[hsl(var(--rose-gold))/15] text-[hsl(var(--rose-gold))] border-[hsl(var(--rose-gold))/40]" : "border-border/40 bg-muted/20 hover:bg-muted/40 text-muted-foreground"}`}>
                       {g === "male" ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}{g}
                     </button>
                   ))}
@@ -205,13 +207,13 @@ export default function MarriageCompatibility() {
           {/* Divider */}
           <div className="flex items-center gap-3 my-4">
             <div className="flex-1 h-px bg-border/30" />
-            <Heart className="w-5 h-5 text-primary/50" />
+            <Heart className="w-5 h-5 text-[#B76E79]/50" />
             <div className="flex-1 h-px bg-border/30" />
           </div>
 
           {/* Person B */}
           <div className="mb-4">
-            <h3 className="font-cinzel text-xs font-bold text-primary mb-3 tracking-[0.15em]">♀ PARTNER B</h3>
+            <h3 className="font-cinzel text-xs font-bold text-[#B76E79] mb-3 tracking-[0.15em]">♀ PARTNER B</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Name</Label>
@@ -269,7 +271,7 @@ export default function MarriageCompatibility() {
                   {(["male", "female"] as Gender[]).map(g => (
                     <button key={g} onClick={() => setGenderB(g)}
                       className={`flex-1 py-2 rounded-lg border text-xs font-medium capitalize transition-all flex items-center justify-center gap-1
-                        ${genderB === g ? "bg-primary/15 text-primary border-primary/40" : "border-border/40 bg-muted/20 hover:bg-muted/40 text-muted-foreground"}`}>
+                        ${genderB === g ? "bg-[hsl(var(--rose-gold))/15] text-[hsl(var(--rose-gold))] border-[hsl(var(--rose-gold))/40]" : "border-border/40 bg-muted/20 hover:bg-muted/40 text-muted-foreground"}`}>
                       {g === "male" ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}{g}
                     </button>
                   ))}
@@ -279,7 +281,7 @@ export default function MarriageCompatibility() {
           </div>
 
           {err && <p className="text-sm text-destructive mb-3">{err}</p>}
-          <Button className="w-full gap-2 text-base py-5 bg-gradient-to-r from-primary to-gold-dim hover:brightness-110 text-primary-foreground font-cinzel tracking-wider"
+          <Button className="w-full gap-2 text-base py-5 bg-gradient-to-r from-[#B76E79] to-[#8E4D57] hover:brightness-110 text-white font-cinzel tracking-wider shadow-lg shadow-[#B76E79]/20"
             onClick={generate}>
             <Heart className="w-4 h-4" /> Check Marriage Compatibility
           </Button>
@@ -287,80 +289,164 @@ export default function MarriageCompatibility() {
 
         {/* REPORT */}
         {report && (
-          <div id="marriage-rpt" ref={reportRef} className="space-y-0">
-            {/* COVER PAGE */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 glow-gold-intense print:rounded-none print:border-0 print:mb-0" style={{ pageBreakAfter: "always" }}>
-              <img src={heroBg} alt="Marriage Compatibility" className="w-full h-48 sm:h-56 object-cover print:h-[30vh]" />
-              <div className="bg-gradient-to-t from-card via-card/90 to-transparent p-8 flex flex-col items-center text-center print:from-white print:via-white print:bg-white">
-                <img src={ankLogo} alt="Ank Darppan" className="w-20 h-20 mb-3" loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-2 print:text-gray-500">MARRIAGE COMPATIBILITY REPORT</p>
-                <div className="flex items-center gap-4 mb-2">
-                  <div className="text-center">
-                    <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-gradient-gold print:text-gray-900">{report.personA.name}</h2>
-                    <p className="text-xs text-muted-foreground print:text-gray-500">DOB: {report.personA.dob.split("-").reverse().join("-")}</p>
+          <div id="marriage-rpt" ref={reportRef} className="space-y-0 text-[#1A1508]">
+            {/* FLAGSHIP COVER PAGE */}
+            <div data-pdf-section="cover" className="report-page relative flex flex-col items-center justify-between py-16 px-8 min-h-[800px] print:min-h-[297mm] overflow-hidden bg-[#FBF8F1]" style={{ pageBreakAfter: "always" }}>
+              {/* Background Ornamentation */}
+              <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+                <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] border-[2px] border-[#B76E79] rounded-full" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] border-[2px] border-[#B76E79] rounded-full" />
+              </div>
+
+              {/* Logo & Header */}
+              <div className="relative z-10 flex flex-col items-center gap-4">
+                <div className="w-24 h-24 p-2 bg-white rounded-full shadow-xl shadow-[#B76E79]/10 border border-[#B76E79]/20">
+                  <img src={premiumLogo.url} alt="Ank Darppan" className="w-full h-full object-contain" />
+                </div>
+                <div className="h-px w-24 bg-gradient-to-r from-transparent via-[#B76E79]/40 to-transparent" />
+                <span className="font-cinzel text-xs tracking-[0.5em] text-[#B76E79] uppercase font-bold">Marriage Compatibility Report</span>
+              </div>
+
+              {/* Central Union Design */}
+              <div className="relative z-10 flex flex-col items-center py-12">
+                <div className="relative mb-8">
+                  <div className="absolute inset-0 animate-pulse-glow rounded-full bg-[#B76E79]/5 blur-2xl" />
+                  <div className="relative w-48 h-48 border-2 border-[#B76E79]/30 rounded-full flex items-center justify-center p-4">
+                    <div className="w-full h-full border border-[#B76E79]/20 rounded-full flex items-center justify-center bg-white/50 backdrop-blur-sm">
+                      <Heart className="w-16 h-16 text-[#B76E79] fill-[#B76E79]/10" />
+                    </div>
                   </div>
-                  <Heart className="w-8 h-8 text-primary shrink-0" />
-                  <div className="text-center">
-                    <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-gradient-gold print:text-gray-900">{report.personB.name}</h2>
-                    <p className="text-xs text-muted-foreground print:text-gray-500">DOB: {report.personB.dob.split("-").reverse().join("-")}</p>
+                  {/* Score Medallion */}
+                  <div className="absolute bottom-0 right-0 translate-x-1/4 w-20 h-20 rounded-full bg-gradient-to-br from-[#B76E79] to-[#8E4D57] shadow-xl flex flex-col items-center justify-center text-white border-4 border-[#FBF8F1]">
+                    <span className="text-lg font-cinzel font-bold">{report.overallScore}%</span>
+                    <span className="text-[8px] uppercase tracking-tighter opacity-80">Match</span>
                   </div>
                 </div>
-                <div className={`text-4xl font-cinzel font-bold mt-3 ${scoreColor(report.overallScore)}`}>{report.overallScore}%</div>
-                <div className={`text-sm font-cinzel font-semibold ${scoreColor(report.overallScore)}`}>{report.scoreLabel} Match</div>
-                <div className="border-t border-border/30 pt-3 mt-4 print:border-gray-300">
-                  <p className="font-cinzel text-lg font-bold text-primary tracking-[0.2em] print:text-gray-800">Ank Darppan</p>
-                  <p className="text-xs text-muted-foreground font-cinzel tracking-wider print:text-gray-500">Aapke Ank</p>
+
+                <h1 className="font-cinzel text-4xl sm:text-5xl font-bold text-center leading-tight mb-4 tracking-tight text-[#1A1508]">
+                  The Divine Union of<br/>
+                  <span className="text-[#B76E79]">{report.personA.name} & {report.personB.name}</span>
+                </h1>
+                
+                <div className="flex items-center gap-6 mt-4">
+                  <div className="text-center">
+                    <p className="text-[10px] uppercase tracking-widest text-[#B76E79]/60 font-bold mb-1">{report.personA.name}</p>
+                    <p className="font-cinzel text-sm">{report.personA.dob.split("-").reverse().join("/")}</p>
+                  </div>
+                  <div className="w-1 h-1 rounded-full bg-[#B76E79]/40" />
+                  <div className="text-center">
+                    <p className="text-[10px] uppercase tracking-widest text-[#B76E79]/60 font-bold mb-1">{report.personB.name}</p>
+                    <p className="font-cinzel text-sm">{report.personB.dob.split("-").reverse().join("/")}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="relative z-10 flex flex-col items-center gap-2">
+                <div className="font-cinzel text-2xl font-bold tracking-[0.3em] text-[#B76E79]">ANK DARPPAN</div>
+                <div className="text-[10px] tracking-[0.4em] text-[#B76E79]/60 uppercase font-semibold">Aapke Ank — Premium Flagship Report</div>
+                <div className="mt-6 text-[9px] max-w-xs text-center text-[#B76E79]/40 italic">
+                  A comprehensive numerological analysis of relationship harmony, cosmic alignment, and shared destiny.
                 </div>
               </div>
             </div>
 
-            {/* 1. OVERALL SCORE */}
-            <Section no={1} title="OVERALL COMPATIBILITY SCORE" colorClass={SECTION_COLORS[0]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="flex flex-col items-center py-4">
-                <div className={`text-6xl font-cinzel font-bold ${scoreColor(report.overallScore)} mb-2`}>{report.overallScore}%</div>
-                <div className={`text-lg font-cinzel font-semibold ${scoreColor(report.overallScore)}`}>{report.scoreLabel} Match</div>
-                <Bar pct={report.overallScore} colorClass={report.overallScore >= 75 ? "bg-emerald-500" : report.overallScore >= 60 ? "bg-blue-500" : report.overallScore >= 50 ? "bg-amber-500" : "bg-red-500"} />
-                <p className="text-sm text-muted-foreground mt-3 text-center max-w-md">
-                  Scoring: 75+ Excellent | 60-74 Good | 50-59 Average | Below 50 Challenging
-                </p>
-              </div>
-              {/* Score breakdown */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">
-                {[
-                  { label: "Moolank", score: report.moolankScore, weight: "25%" },
-                  { label: "Bhagyank", score: report.bhagyankScore, weight: "25%" },
-                  { label: "Element", score: report.elementScore, weight: "15%" },
-                  { label: "Kua", score: report.kuaScore, weight: "15%" },
-                  { label: "Grid", score: report.gridScore, weight: "20%" },
-                ].map(s => (
-                  <div key={s.label} className="text-center p-3 rounded-xl bg-muted/20 border border-border/30">
-                    <div className={`text-xl font-cinzel font-bold ${scoreColor(s.score)}`}>{s.score}</div>
-                    <div className="text-xs text-muted-foreground">{s.label}</div>
-                    <div className="text-xs text-muted-foreground/60">{s.weight}</div>
+            {/* PAGE 1: 6-DIMENSIONAL ANALYSIS */}
+            <Section no={1} title="6-DIMENSIONAL COMPATIBILITY" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center py-6">
+                <div className="space-y-6">
+                  {Object.entries(calculateDimensions(report)).map(([key, score]) => (
+                    <div key={key} className="space-y-1.5 pdf-keep-together">
+                      <div className="flex justify-between items-end">
+                        <span className="font-cinzel text-sm font-bold text-[#1A1508] uppercase tracking-wider">
+                          {DIMENSION_LABELS[key as keyof typeof DIMENSION_LABELS]}
+                        </span>
+                        <span className="text-xs font-bold text-[#B76E79]">{score}%</span>
+                      </div>
+                      <div className="h-1.5 w-full bg-[#B76E79]/10 rounded-full overflow-hidden">
+                        <motion.div 
+                          initial={{ width: 0 }}
+                          animate={{ width: `${score}%` }}
+                          className="h-full bg-gradient-to-r from-[#B76E79] to-[#D4A5AB] rounded-full"
+                        />
+                      </div>
+                      <p className="text-[10px] text-muted-foreground italic leading-tight">
+                        {getDimensionNarrative(key as keyof typeof DIMENSION_LABELS, score)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="relative aspect-square flex items-center justify-center p-8 bg-white/50 rounded-full border border-[#B76E79]/10 shadow-inner">
+                  <div className="absolute inset-0 opacity-[0.05] pointer-events-none p-12">
+                     {/* Decorative mandala-like element */}
+                     <Stars className="w-full h-full text-[#B76E79]" />
                   </div>
-                ))}
+                  <div className="text-center z-10">
+                    <div className="text-5xl font-cinzel font-bold text-[#B76E79] mb-1">{report.overallScore}%</div>
+                    <div className="text-[10px] font-bold text-[#1A1508] tracking-[0.3em] uppercase opacity-60">Composite Harmony</div>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-8 p-4 bg-[#B76E79]/5 rounded-xl border border-[#B76E79]/10 text-center italic text-sm text-[#8E4D57]">
+                "A union is not just the meeting of two people, but the blending of two cosmic frequencies into a unique third melody."
               </div>
             </Section>
 
-            {/* 2. PARTNER PROFILES */}
-            <Section no={2} title="PARTNER PROFILES" colorClass={SECTION_COLORS[1]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            {/* PAGE 2: PARTNER PROFILES */}
+            <Section no={2} title="COSMIC PROFILES" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 {[report.personA, report.personB].map((p, idx) => (
-                  <div key={idx} className="p-4 rounded-xl border bg-muted/20 border-border/30">
-                    <h3 className="text-xs font-bold text-primary mb-3 uppercase tracking-wider font-cinzel">{p.name}</h3>
-                    <div className="space-y-1.5">
-                      <InfoRow label="Date of Birth" val={p.dob.split("-").reverse().join("-")} />
-                      <InfoRow label="Moolank" val={`${p.moolank} — ${NUM_DATA[p.moolank]?.planet}`} />
-                      <InfoRow label="Bhagyank" val={`${p.bhagyank} — ${NUM_DATA[p.bhagyank]?.planet}`} />
-                      <InfoRow label="Kua Number" val={`${p.kua} (${p.kuaGroup} Group)`} />
-                      <InfoRow label="Element" val={p.element} />
-                      <InfoRow label="Present Numbers" val={p.grid.present.join(", ")} />
-                      <InfoRow label="Missing Numbers" val={p.grid.missing.length > 0 ? p.grid.missing.join(", ") : "None"} />
+                  <div key={idx} className="relative p-6 rounded-2xl border border-[#B76E79]/20 bg-white/40 shadow-sm pdf-keep-together">
+                    {/* Corner Ornament */}
+                    <div className="absolute top-0 right-0 p-2 opacity-10">
+                      <Stars className="w-6 h-6 text-[#B76E79]" />
+                    </div>
+                    
+                    <h3 className="font-cinzel text-xs font-bold text-[#B76E79] mb-4 uppercase tracking-[0.2em] border-b border-[#B76E79]/10 pb-2">
+                      {p.name}
+                    </h3>
+                    
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Birth Number (Moolank)</span>
+                        <div className="flex items-center gap-2">
+                           <span className="font-cinzel font-bold text-[#1A1508]">{p.moolank}</span>
+                           <span className="text-[10px] text-[#B76E79]/60">({NUM_DATA[p.moolank]?.planet})</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Destiny Number (Bhagyank)</span>
+                        <div className="flex items-center gap-2">
+                           <span className="font-cinzel font-bold text-[#1A1508]">{p.bhagyank}</span>
+                           <span className="text-[10px] text-[#B76E79]/60">({NUM_DATA[p.bhagyank]?.planet})</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Kua Energy Group</span>
+                        <span className="font-cinzel font-bold text-[#1A1508]">{p.kuaGroup}</span>
+                      </div>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Primary Element</span>
+                        <span className="font-cinzel font-bold text-[#1A1508]">{p.element}</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#B76E79]/5">
+                      <p className="text-[9px] uppercase tracking-widest text-[#B76E79]/40 font-bold mb-2">Grid Vibrations</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {p.grid.present.map(n => (
+                          <span key={n} className="w-6 h-6 rounded-md bg-[#B76E79]/5 border border-[#B76E79]/10 flex items-center justify-center text-[10px] font-bold text-[#B76E79]">
+                            {n}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
             </Section>
+
 
             {/* 3. MOOLANK COMPATIBILITY */}
             <Section no={3} title="MOOLANK (BIRTH NUMBER) COMPATIBILITY" colorClass={SECTION_COLORS[2]} clientName={`${report.personA.name} & ${report.personB.name}`}>
@@ -472,135 +558,134 @@ export default function MarriageCompatibility() {
               <div className="mt-3"><Bar pct={report.kuaScore} colorClass={report.kuaScore >= 70 ? "bg-emerald-500" : "bg-amber-500"} /></div>
             </Section>
 
-            {/* 7. LO SHU GRID COMPARISON */}
-            <Section no={7} title="LO SHU GRID COMPARISON" colorClass={SECTION_COLORS[6]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <h3 className="text-xs font-bold text-primary mb-2 uppercase tracking-wider font-cinzel text-center">{report.personA.name}'s Grid</h3>
-                  <MiniGrid report={{ grid: report.personA.grid, digits: report.personA.digits } as any} highlight={report.personA.grid.present} />
+            {/* 4. HARMONY PRESCRIPTIONS */}
+            <Section no={4} title="HARMONY PRESCRIPTIONS" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="space-y-8">
+                <p className="text-sm text-muted-foreground italic text-center mb-6">
+                  "Remedies are not just solutions; they are cosmic alignments to bridge the gaps between your combined energies."
+                </p>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {[report.personA, report.personB].map((p, idx) => {
+                    const remedy = MARRIAGE_REMEDIES[p.moolank];
+                    return (
+                      <div key={idx} className="p-6 rounded-2xl border border-[#B76E79]/20 bg-white/40 shadow-sm pdf-keep-together">
+                        <div className="flex items-center gap-3 mb-4">
+                           <div className="w-8 h-8 rounded-full bg-[#B76E79]/10 flex items-center justify-center text-[#B76E79]">
+                              {idx === 0 ? "A" : "B"}
+                           </div>
+                           <h5 className="font-cinzel text-xs font-bold text-[#1A1508] uppercase tracking-widest">{p.name}'s Remedy</h5>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div>
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Empowering Stone</span>
+                             <p className="text-sm font-medium text-[#1A1508]">{remedy.gemstone}</p>
+                             <p className="text-[10px] text-muted-foreground italic">To balance {remedy.planet} vibrations.</p>
+                          </div>
+                          <div>
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Sacred Rudraksha</span>
+                             <p className="text-sm font-medium text-[#1A1508]">{remedy.rudraksha}</p>
+                          </div>
+                          <div>
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Daily Alignment Practice</span>
+                             <p className="text-xs text-muted-foreground">{remedy.practice}</p>
+                          </div>
+                          <div className="pt-2">
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Harmony Mantra</span>
+                             <p className="text-xs font-cinzel italic text-[#8E4D57]">"{remedy.mantra}"</p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-                <div>
-                  <h3 className="text-xs font-bold text-primary mb-2 uppercase tracking-wider font-cinzel text-center">{report.personB.name}'s Grid</h3>
-                  <MiniGrid report={{ grid: report.personB.grid, digits: report.personB.digits } as any} highlight={report.personB.grid.present} />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-800/40 text-center">
-                  <div className="text-xs font-bold text-emerald-400 mb-1 uppercase">Shared Numbers</div>
-                  <div className="text-lg font-cinzel font-bold text-emerald-400">{report.gridOverlap.shared.join(", ") || "None"}</div>
-                </div>
-                <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-800/40 text-center">
-                  <div className="text-xs font-bold text-amber-400 mb-1 uppercase">Only {report.personA.name}</div>
-                  <div className="text-lg font-cinzel font-bold text-amber-400">{report.gridOverlap.onlyA.join(", ") || "None"}</div>
-                </div>
-                <div className="p-3 rounded-xl bg-blue-950/30 border border-blue-800/40 text-center">
-                  <div className="text-xs font-bold text-blue-400 mb-1 uppercase">Only {report.personB.name}</div>
-                  <div className="text-lg font-cinzel font-bold text-blue-400">{report.gridOverlap.onlyB.join(", ") || "None"}</div>
-                </div>
-              </div>
-              <div className="mt-4">
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-muted-foreground">Grid Complement Score</span>
-                </div>
-                <Bar pct={report.gridOverlap.complement} colorClass={report.gridOverlap.complement >= 70 ? "bg-emerald-500" : report.gridOverlap.complement >= 50 ? "bg-amber-500" : "bg-red-500"} />
-                <p className="text-xs text-muted-foreground mt-1 text-center">How well you fill each other's missing number energies</p>
-              </div>
-            </Section>
 
-            {/* 8. FRIENDSHIP CHART */}
-            <Section no={8} title="NUMBER FRIENDSHIP CHART" colorClass={SECTION_COLORS[7]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr className="bg-muted/30">
-                      <th className="text-left p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">Aspect</th>
-                      <th className="text-center p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">{report.personA.name}</th>
-                      <th className="text-center p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">{report.personB.name}</th>
-                      <th className="text-center p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/30">
-                    {[
-                      { aspect: "Moolank", a: report.personA.moolank, b: report.personB.moolank, status: report.moolankRelation },
-                      { aspect: "Bhagyank", a: report.personA.bhagyank, b: report.personB.bhagyank, status: report.bhagyankRelation },
-                      { aspect: "Element", a: report.personA.element, b: report.personB.element, status: report.elementRelation },
-                      { aspect: "Kua Group", a: report.personA.kuaGroup, b: report.personB.kuaGroup, status: report.kuaMatch ? "match" : "mismatch" },
-                    ].map(row => (
-                      <tr key={row.aspect} className="hover:bg-muted/20 transition-colors">
-                        <td className="p-2.5 text-muted-foreground">{row.aspect}</td>
-                        <td className="p-2.5 text-center font-cinzel font-bold text-primary">{row.a}</td>
-                        <td className="p-2.5 text-center font-cinzel font-bold text-primary">{row.b}</td>
-                        <td className={`p-2.5 text-center font-bold text-xs uppercase ${
-                          row.status === "friendly" || row.status === "supportive" || row.status === "match" ? "text-emerald-400" :
-                          row.status === "enemy" || row.status === "destructive" || row.status === "mismatch" ? "text-red-400" : "text-amber-400"
-                        }`}>{row.status}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </Section>
-
-            {/* 9. WARNINGS */}
-            {report.warnings.length > 0 && (
-              <Section no={9} title="WARNINGS & CAUTIONS" colorClass={SECTION_COLORS[8]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-                <div className="space-y-2">
-                  {report.warnings.map((w, i) => (
-                    <div key={i} className="flex gap-3 p-3 rounded-xl bg-red-950/20 border border-red-800/30 pdf-keep-together">
-                      <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                      <p className="text-sm text-muted-foreground">{w}</p>
+                {/* Additional Combined Remedies */}
+                <div className="p-6 rounded-2xl bg-[#B76E79]/5 border border-[#B76E79]/10 pdf-keep-together">
+                  <h5 className="font-cinzel text-xs font-bold text-[#B76E79] uppercase tracking-[0.2em] mb-4 text-center underline underline-offset-8 decoration-[#B76E79]/30">
+                    Joint Vastu & Spiritual Prescriptions
+                  </h5>
+                  <div className="space-y-3">
+                    {report.moolankRelation === "enemy" || report.bhagyankRelation === "enemy" ? (
+                      <div className="flex gap-3 items-start">
+                        <CheckCircle className="w-4 h-4 text-[#B76E79] shrink-0 mt-0.5" />
+                        <p className="text-xs text-muted-foreground">Place a <span className="text-[#1A1508] font-medium italic">Budh Yantra</span> in the North-East zone of your shared living space to harmonize intellectual frequencies.</p>
+                      </div>
+                    ) : null}
+                    {!report.kuaMatch && (
+                      <div className="flex gap-3 items-start">
+                        <CheckCircle className="w-4 h-4 text-[#B76E79] shrink-0 mt-0.5" />
+                        <p className="text-xs text-muted-foreground">Synchronize sleeping directions by positioning the head towards the <span className="text-[#1A1508] font-medium italic">South</span> (balanced direction for both East/West groups).</p>
+                      </div>
+                    )}
+                    <div className="flex gap-3 items-start">
+                      <CheckCircle className="w-4 h-4 text-[#B76E79] shrink-0 mt-0.5" />
+                      <p className="text-xs text-muted-foreground">Dedicate 5 minutes each Friday evening to <span className="text-[#1A1508] font-medium italic">Gratitude Meditation</span> together to strengthen the Venusian bond.</p>
                     </div>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-            {/* 10. RECOMMENDATIONS & REMEDIES */}
-            <Section no={10} title="RECOMMENDATIONS & REMEDIES" colorClass={SECTION_COLORS[9]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="space-y-2">
-                {report.recommendations.map((r, i) => (
-                  <div key={i} className="flex gap-3 p-3 rounded-xl bg-emerald-950/20 border border-emerald-800/30 pdf-keep-together">
-                    <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                    <p className="text-sm text-muted-foreground">{r}</p>
                   </div>
-                ))}
+                </div>
               </div>
             </Section>
 
-            {/* 11. ELEMENT CHART REFERENCE */}
-            <Section no={11} title="ELEMENT COMPATIBILITY REFERENCE" colorClass={SECTION_COLORS[10]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <p className="text-sm text-muted-foreground mb-3">Reference chart showing how elements interact with each other:</p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr className="bg-muted/30">
-                      <th className="p-2 text-left font-cinzel text-xs text-primary/80"></th>
-                      {["Fire 🔥", "Water 💧", "Earth 🌍", "Air 💨"].map(e => (
-                        <th key={e} className="p-2 text-center font-cinzel text-xs text-primary/80">{e}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/30">
-                    {(["Fire", "Water", "Earth", "Air"] as const).map(row => (
-                      <tr key={row}>
-                        <td className="p-2 font-cinzel text-xs text-primary/80 font-semibold">{row} {row === "Fire" ? "🔥" : row === "Water" ? "💧" : row === "Earth" ? "🌍" : "💨"}</td>
-                        {(["Fire", "Water", "Earth", "Air"] as const).map(col => {
-                          const rel = ELEMENT_COMPAT[row]?.[col] || "neutral";
-                          return (
-                            <td key={col} className={`p-2 text-center text-xs font-semibold ${
-                              rel === "supportive" ? "text-emerald-400" : rel === "destructive" ? "text-red-400" : "text-amber-400"
-                            }`}>{rel === "supportive" ? "✓ Support" : rel === "destructive" ? "✗ Destruct" : "~ Neutral"}</td>
-                          );
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="mt-3 text-xs text-muted-foreground">
-                <p><span className="font-bold">Numbers by Element:</span> Fire (1,3,9) · Water (2,7) · Earth (5,6,8) · Air (4)</p>
+            {/* PAGE 5: FINAL VERDICT & BLESSING */}
+            <Section no={5} title="THE SOULMATE VERDICT" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="flex flex-col items-center py-8 text-center">
+                <div className="relative mb-10">
+                  <div className="absolute inset-0 animate-pulse-glow rounded-full bg-[#B76E79]/5 blur-3xl" />
+                  <div className="relative w-32 h-32 flex items-center justify-center">
+                     <div className="absolute inset-0 border-2 border-[#B76E79]/20 rounded-full animate-spin-[20s_linear_infinite]" />
+                     <Stars className="w-12 h-12 text-[#B76E79]" />
+                  </div>
+                </div>
+
+                <h3 className="font-cinzel text-2xl font-bold text-[#1A1508] mb-6 tracking-tight">
+                  {report.overallScore >= 75 ? "A Match Made in the Stars" :
+                   report.overallScore >= 60 ? "A Journey of Beautiful Harmony" :
+                   report.overallScore >= 50 ? "A Balanced Path of Growth" :
+                   "A Divine Learning Experience"}
+                </h3>
+
+                <div className="max-w-xl space-y-4 mb-10 text-sm text-muted-foreground leading-relaxed">
+                  <p>
+                    The union of <span className="text-[#B76E79] font-bold">{report.personA.name}</span> and <span className="text-[#B76E79] font-bold">{report.personB.name}</span> carries a combined frequency of <span className="text-[#1A1508] font-bold">{report.overallScore}%</span>. 
+                    In the eyes of Vedic Numerology, your relationship is a tapestry of strengths and opportunities for growth.
+                  </p>
+                  
+                  {report.overallScore < 60 ? (
+                    <p>
+                      While the path ahead may present challenges in {report.moolankRelation === 'enemy' ? 'personality' : 'destiny'} alignment, these are merely invitations to deepen your understanding. By embracing the remedies provided and focusing on your shared {calculateDimensions(report).spiritual > 60 ? 'spiritual' : 'emotional'} connection, you can transcend these limitations.
+                    </p>
+                  ) : (
+                    <p>
+                      Your natural synergy provides a powerful foundation for a lasting partnership. The alignment of your numbers suggests a path of mutual support, where each partner's presence magnifies the other's potential.
+                    </p>
+                  )}
+                  
+                  <p className="italic text-[#8E4D57]">
+                    "Love is not about being perfect, but about two imperfect souls embarking on a journey towards a shared light."
+                  </p>
+                </div>
+
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-[#B76E79]/20 to-transparent mb-10" />
+
+                <div className="space-y-4">
+                  <h4 className="font-cinzel text-xs font-bold text-[#B76E79] uppercase tracking-[0.4em]">Final Blessing</h4>
+                  <div className="p-8 rounded-3xl bg-white border border-[#B76E79]/10 shadow-xl shadow-[#B76E79]/5 relative">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FBF8F1] px-4 py-1 border border-[#B76E79]/20 rounded-full text-[8px] font-bold text-[#B76E79] uppercase tracking-[0.2em]">
+                      Aapke Ank
+                    </div>
+                    <p className="font-cormorant text-xl text-[#1A1508] italic leading-relaxed">
+                      "May the celestial energies that brought you together continue to guide your path. May your home be filled with the warmth of the Sun, the calm of the Moon, and the wisdom of the Heavens. Be each other's strength, each other's peace, and each other's home."
+                    </p>
+                    <div className="mt-6 font-cinzel text-xs font-bold text-[#B76E79] tracking-[0.3em] uppercase">
+                      — Team Ank Darppan
+                    </div>
+                  </div>
+                </div>
               </div>
             </Section>
+
           </div>
         )}
       </main>

@@ -70,8 +70,8 @@ export async function exportReportPDF(
 
   if (sections.length === 0) return;
 
-  const isMarriage = sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.includes("MARRIAGE"));
-  const isLoshu = sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.includes("LOSHU"));
+  const isMarriage = sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.toLowerCase().includes("marriage"));
+  const isLoshu = sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.toLowerCase().includes("loshu"));
 
   let pageNum = 1;
 
