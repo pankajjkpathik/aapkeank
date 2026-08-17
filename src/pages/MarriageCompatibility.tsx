@@ -393,53 +393,60 @@ export default function MarriageCompatibility() {
             </Section>
 
 
-            {/* 1. OVERALL SCORE */}
-            <Section no={1} title="OVERALL COMPATIBILITY SCORE" colorClass={SECTION_COLORS[0]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="flex flex-col items-center py-4">
-                <div className={`text-6xl font-cinzel font-bold ${scoreColor(report.overallScore)} mb-2`}>{report.overallScore}%</div>
-                <div className={`text-lg font-cinzel font-semibold ${scoreColor(report.overallScore)}`}>{report.scoreLabel} Match</div>
-                <Bar pct={report.overallScore} colorClass={report.overallScore >= 75 ? "bg-emerald-500" : report.overallScore >= 60 ? "bg-blue-500" : report.overallScore >= 50 ? "bg-amber-500" : "bg-red-500"} />
-                <p className="text-sm text-muted-foreground mt-3 text-center max-w-md">
-                  Scoring: 75+ Excellent | 60-74 Good | 50-59 Average | Below 50 Challenging
-                </p>
-              </div>
-              {/* Score breakdown */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">
-                {[
-                  { label: "Moolank", score: report.moolankScore, weight: "25%" },
-                  { label: "Bhagyank", score: report.bhagyankScore, weight: "25%" },
-                  { label: "Element", score: report.elementScore, weight: "15%" },
-                  { label: "Kua", score: report.kuaScore, weight: "15%" },
-                  { label: "Grid", score: report.gridScore, weight: "20%" },
-                ].map(s => (
-                  <div key={s.label} className="text-center p-3 rounded-xl bg-muted/20 border border-border/30">
-                    <div className={`text-xl font-cinzel font-bold ${scoreColor(s.score)}`}>{s.score}</div>
-                    <div className="text-xs text-muted-foreground">{s.label}</div>
-                    <div className="text-xs text-muted-foreground/60">{s.weight}</div>
-                  </div>
-                ))}
-              </div>
-            </Section>
-
-            {/* 2. PARTNER PROFILES */}
-            <Section no={2} title="PARTNER PROFILES" colorClass={SECTION_COLORS[1]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* PAGE 2: PARTNER PROFILES */}
+            <Section no={2} title="COSMIC PROFILES" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 {[report.personA, report.personB].map((p, idx) => (
-                  <div key={idx} className="p-4 rounded-xl border bg-muted/20 border-border/30">
-                    <h3 className="text-xs font-bold text-primary mb-3 uppercase tracking-wider font-cinzel">{p.name}</h3>
-                    <div className="space-y-1.5">
-                      <InfoRow label="Date of Birth" val={p.dob.split("-").reverse().join("-")} />
-                      <InfoRow label="Moolank" val={`${p.moolank} — ${NUM_DATA[p.moolank]?.planet}`} />
-                      <InfoRow label="Bhagyank" val={`${p.bhagyank} — ${NUM_DATA[p.bhagyank]?.planet}`} />
-                      <InfoRow label="Kua Number" val={`${p.kua} (${p.kuaGroup} Group)`} />
-                      <InfoRow label="Element" val={p.element} />
-                      <InfoRow label="Present Numbers" val={p.grid.present.join(", ")} />
-                      <InfoRow label="Missing Numbers" val={p.grid.missing.length > 0 ? p.grid.missing.join(", ") : "None"} />
+                  <div key={idx} className="relative p-6 rounded-2xl border border-[#B76E79]/20 bg-white/40 shadow-sm pdf-keep-together">
+                    {/* Corner Ornament */}
+                    <div className="absolute top-0 right-0 p-2 opacity-10">
+                      <Stars className="w-6 h-6 text-[#B76E79]" />
+                    </div>
+                    
+                    <h3 className="font-cinzel text-xs font-bold text-[#B76E79] mb-4 uppercase tracking-[0.2em] border-b border-[#B76E79]/10 pb-2">
+                      {p.name}
+                    </h3>
+                    
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Birth Number (Moolank)</span>
+                        <div className="flex items-center gap-2">
+                           <span className="font-cinzel font-bold text-[#1A1508]">{p.moolank}</span>
+                           <span className="text-[10px] text-[#B76E79]/60">({NUM_DATA[p.moolank]?.planet})</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Destiny Number (Bhagyank)</span>
+                        <div className="flex items-center gap-2">
+                           <span className="font-cinzel font-bold text-[#1A1508]">{p.bhagyank}</span>
+                           <span className="text-[10px] text-[#B76E79]/60">({NUM_DATA[p.bhagyank]?.planet})</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Kua Energy Group</span>
+                        <span className="font-cinzel font-bold text-[#1A1508]">{p.kuaGroup}</span>
+                      </div>
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="text-muted-foreground uppercase tracking-wider">Primary Element</span>
+                        <span className="font-cinzel font-bold text-[#1A1508]">{p.element}</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#B76E79]/5">
+                      <p className="text-[9px] uppercase tracking-widest text-[#B76E79]/40 font-bold mb-2">Grid Vibrations</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {p.grid.present.map(n => (
+                          <span key={n} className="w-6 h-6 rounded-md bg-[#B76E79]/5 border border-[#B76E79]/10 flex items-center justify-center text-[10px] font-bold text-[#B76E79]">
+                            {n}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
             </Section>
+
 
             {/* 3. MOOLANK COMPATIBILITY */}
             <Section no={3} title="MOOLANK (BIRTH NUMBER) COMPATIBILITY" colorClass={SECTION_COLORS[2]} clientName={`${report.personA.name} & ${report.personB.name}`}>
