@@ -344,20 +344,27 @@ export default function MobileCompatibility() {
             add(
               "Digit Pair Combinations",
               <div className="mreport-stack">
-                {report.pairReadings.map((pr) => (
-                  <Card key={pr.pair}>
-                    <div className="flex items-center gap-3 mb-3 flex-wrap">
-                      <div className="flex gap-1.5">
-                        {pr.pair.split("").map((d, i) => (
-                          <DigitCircle key={i} d={d} size={32} />
-                        ))}
+                {report.pairReadings.map((pr) => {
+                  const combo = pr.pair;
+                  const isMalefic = ["14", "41", "16", "61", "18", "81", "26", "62", "34", "43", "45", "54", "48", "84", "68", "86"].includes(combo);
+                  const isBenefic = ["13", "31", "15", "51", "17", "71", "19", "91", "25", "52", "37", "73", "47", "74", "57", "75"].includes(combo);
+                  const toneVal = isMalefic ? "malefic" : isBenefic ? "benefic" : "neutral";
+
+                  return (
+                    <Card key={pr.pair} tone={toneVal}>
+                      <div className="flex items-center gap-3 mb-3 flex-wrap">
+                        <div className="flex gap-1.5">
+                          {pr.pair.split("").map((d, i) => (
+                            <DigitCircle key={i} d={d} size={32} />
+                          ))}
+                        </div>
+                        <h3 className="mreport-cardtitle">Combination {pr.pair}</h3>
+                        <StatusTag tone={toneVal} label={toneVal} />
                       </div>
-                      <h3 className="mreport-cardtitle">Combination {pr.pair}</h3>
-                      <StatusTag tone={tone(pr.type)} label={pr.type} />
-                    </div>
-                    <List items={pr.readings} />
-                  </Card>
-                ))}
+                      <List items={pr.readings} />
+                    </Card>
+                  );
+                })}
               </div>,
               "Analysis of consecutive digit pairs found in your mobile number"
             );
