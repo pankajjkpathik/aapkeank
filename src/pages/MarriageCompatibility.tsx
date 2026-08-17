@@ -289,32 +289,109 @@ export default function MarriageCompatibility() {
 
         {/* REPORT */}
         {report && (
-          <div id="marriage-rpt" ref={reportRef} className="space-y-0">
-            {/* COVER PAGE */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 glow-gold-intense print:rounded-none print:border-0 print:mb-0" style={{ pageBreakAfter: "always" }}>
-              <img src={heroBg} alt="Marriage Compatibility" className="w-full h-48 sm:h-56 object-cover print:h-[30vh]" />
-              <div className="bg-gradient-to-t from-card via-card/90 to-transparent p-8 flex flex-col items-center text-center print:from-white print:via-white print:bg-white">
-                <img src={ankLogo} alt="Ank Darppan" className="w-20 h-20 mb-3" loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-2 print:text-gray-500">MARRIAGE COMPATIBILITY REPORT</p>
-                <div className="flex items-center gap-4 mb-2">
-                  <div className="text-center">
-                    <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-gradient-gold print:text-gray-900">{report.personA.name}</h2>
-                    <p className="text-xs text-muted-foreground print:text-gray-500">DOB: {report.personA.dob.split("-").reverse().join("-")}</p>
+          <div id="marriage-rpt" ref={reportRef} className="space-y-0 text-[#1A1508]">
+            {/* FLAGSHIP COVER PAGE */}
+            <div data-pdf-section="cover" className="report-page relative flex flex-col items-center justify-between py-16 px-8 min-h-[800px] print:min-h-[297mm] overflow-hidden bg-[#FBF8F1]" style={{ pageBreakAfter: "always" }}>
+              {/* Background Ornamentation */}
+              <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+                <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] border-[2px] border-[#B76E79] rounded-full" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] border-[2px] border-[#B76E79] rounded-full" />
+              </div>
+
+              {/* Logo & Header */}
+              <div className="relative z-10 flex flex-col items-center gap-4">
+                <div className="w-24 h-24 p-2 bg-white rounded-full shadow-xl shadow-[#B76E79]/10 border border-[#B76E79]/20">
+                  <img src={premiumLogo.url} alt="Ank Darppan" className="w-full h-full object-contain" />
+                </div>
+                <div className="h-px w-24 bg-gradient-to-r from-transparent via-[#B76E79]/40 to-transparent" />
+                <span className="font-cinzel text-xs tracking-[0.5em] text-[#B76E79] uppercase font-bold">Marriage Compatibility Report</span>
+              </div>
+
+              {/* Central Union Design */}
+              <div className="relative z-10 flex flex-col items-center py-12">
+                <div className="relative mb-8">
+                  <div className="absolute inset-0 animate-pulse-glow rounded-full bg-[#B76E79]/5 blur-2xl" />
+                  <div className="relative w-48 h-48 border-2 border-[#B76E79]/30 rounded-full flex items-center justify-center p-4">
+                    <div className="w-full h-full border border-[#B76E79]/20 rounded-full flex items-center justify-center bg-white/50 backdrop-blur-sm">
+                      <Heart className="w-16 h-16 text-[#B76E79] fill-[#B76E79]/10" />
+                    </div>
                   </div>
-                  <Heart className="w-8 h-8 text-primary shrink-0" />
-                  <div className="text-center">
-                    <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-gradient-gold print:text-gray-900">{report.personB.name}</h2>
-                    <p className="text-xs text-muted-foreground print:text-gray-500">DOB: {report.personB.dob.split("-").reverse().join("-")}</p>
+                  {/* Score Medallion */}
+                  <div className="absolute bottom-0 right-0 translate-x-1/4 w-20 h-20 rounded-full bg-gradient-to-br from-[#B76E79] to-[#8E4D57] shadow-xl flex flex-col items-center justify-center text-white border-4 border-[#FBF8F1]">
+                    <span className="text-lg font-cinzel font-bold">{report.overallScore}%</span>
+                    <span className="text-[8px] uppercase tracking-tighter opacity-80">Match</span>
                   </div>
                 </div>
-                <div className={`text-4xl font-cinzel font-bold mt-3 ${scoreColor(report.overallScore)}`}>{report.overallScore}%</div>
-                <div className={`text-sm font-cinzel font-semibold ${scoreColor(report.overallScore)}`}>{report.scoreLabel} Match</div>
-                <div className="border-t border-border/30 pt-3 mt-4 print:border-gray-300">
-                  <p className="font-cinzel text-lg font-bold text-primary tracking-[0.2em] print:text-gray-800">Ank Darppan</p>
-                  <p className="text-xs text-muted-foreground font-cinzel tracking-wider print:text-gray-500">Aapke Ank</p>
+
+                <h1 className="font-cinzel text-4xl sm:text-5xl font-bold text-center leading-tight mb-4 tracking-tight text-[#1A1508]">
+                  The Divine Union of<br/>
+                  <span className="text-[#B76E79]">{report.personA.name} & {report.personB.name}</span>
+                </h1>
+                
+                <div className="flex items-center gap-6 mt-4">
+                  <div className="text-center">
+                    <p className="text-[10px] uppercase tracking-widest text-[#B76E79]/60 font-bold mb-1">{report.personA.name}</p>
+                    <p className="font-cinzel text-sm">{report.personA.dob.split("-").reverse().join("/")}</p>
+                  </div>
+                  <div className="w-1 h-1 rounded-full bg-[#B76E79]/40" />
+                  <div className="text-center">
+                    <p className="text-[10px] uppercase tracking-widest text-[#B76E79]/60 font-bold mb-1">{report.personB.name}</p>
+                    <p className="font-cinzel text-sm">{report.personB.dob.split("-").reverse().join("/")}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="relative z-10 flex flex-col items-center gap-2">
+                <div className="font-cinzel text-2xl font-bold tracking-[0.3em] text-[#B76E79]">ANK DARPPAN</div>
+                <div className="text-[10px] tracking-[0.4em] text-[#B76E79]/60 uppercase font-semibold">Aapke Ank — Premium Flagship Report</div>
+                <div className="mt-6 text-[9px] max-w-xs text-center text-[#B76E79]/40 italic">
+                  A comprehensive numerological analysis of relationship harmony, cosmic alignment, and shared destiny.
                 </div>
               </div>
             </div>
+
+            {/* PAGE 1: 6-DIMENSIONAL ANALYSIS */}
+            <Section no={1} title="6-DIMENSIONAL COMPATIBILITY" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center py-6">
+                <div className="space-y-6">
+                  {Object.entries(calculateDimensions(report)).map(([key, score]) => (
+                    <div key={key} className="space-y-1.5 pdf-keep-together">
+                      <div className="flex justify-between items-end">
+                        <span className="font-cinzel text-sm font-bold text-[#1A1508] uppercase tracking-wider">
+                          {DIMENSION_LABELS[key as keyof typeof DIMENSION_LABELS]}
+                        </span>
+                        <span className="text-xs font-bold text-[#B76E79]">{score}%</span>
+                      </div>
+                      <div className="h-1.5 w-full bg-[#B76E79]/10 rounded-full overflow-hidden">
+                        <motion.div 
+                          initial={{ width: 0 }}
+                          animate={{ width: `${score}%` }}
+                          className="h-full bg-gradient-to-r from-[#B76E79] to-[#D4A5AB] rounded-full"
+                        />
+                      </div>
+                      <p className="text-[10px] text-muted-foreground italic leading-tight">
+                        {getDimensionNarrative(key as keyof typeof DIMENSION_LABELS, score)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="relative aspect-square flex items-center justify-center p-8 bg-white/50 rounded-full border border-[#B76E79]/10 shadow-inner">
+                  <div className="absolute inset-0 opacity-[0.05] pointer-events-none p-12">
+                     {/* Decorative mandala-like element */}
+                     <Stars className="w-full h-full text-[#B76E79]" />
+                  </div>
+                  <div className="text-center z-10">
+                    <div className="text-5xl font-cinzel font-bold text-[#B76E79] mb-1">{report.overallScore}%</div>
+                    <div className="text-[10px] font-bold text-[#1A1508] tracking-[0.3em] uppercase opacity-60">Composite Harmony</div>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-8 p-4 bg-[#B76E79]/5 rounded-xl border border-[#B76E79]/10 text-center italic text-sm text-[#8E4D57]">
+                "A union is not just the meeting of two people, but the blending of two cosmic frequencies into a unique third melody."
+              </div>
+            </Section>
+
 
             {/* 1. OVERALL SCORE */}
             <Section no={1} title="OVERALL COMPATIBILITY SCORE" colorClass={SECTION_COLORS[0]} clientName={`${report.personA.name} & ${report.personB.name}`}>
