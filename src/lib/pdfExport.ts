@@ -13,27 +13,33 @@ function drawHeader(pdf: jsPDF, clientName: string, dob: string) {
   const y = MARGIN;
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(8);
-  pdf.setTextColor(100, 100, 100);
-  pdf.text(clientName, MARGIN, y + 4);
-  pdf.text(`Dob: ${dob}`, A4_W - MARGIN, y + 4, { align: "right" });
-  pdf.setDrawColor(200, 160, 60);
-  pdf.setLineWidth(0.5);
+  pdf.setTextColor(184, 134, 11); // Gold-deep color
+  pdf.text(clientName.toUpperCase(), MARGIN, y + 4);
+  pdf.setFont("helvetica", "normal");
+  pdf.setTextColor(139, 130, 101); // Muted color
+  pdf.text(`DOB ${dob}`, A4_W - MARGIN, y + 4, { align: "right" });
+  pdf.setDrawColor(232, 223, 201); // --line color
+  pdf.setLineWidth(0.2);
   pdf.line(MARGIN, y + 6, A4_W - MARGIN, y + 6);
 }
 
 function drawFooter(pdf: jsPDF, pageNum: number) {
-  const y = A4_H - MARGIN - 2;
-  pdf.setDrawColor(200, 160, 60);
-  pdf.setLineWidth(0.5);
-  pdf.line(MARGIN, y - 4, A4_W - MARGIN, y - 4);
+  const y = A4_H - MARGIN + 4;
+  pdf.setDrawColor(232, 223, 201); // --line color
+  pdf.setLineWidth(0.2);
+  pdf.line(MARGIN, y - 6, A4_W - MARGIN, y - 6);
+  
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(7);
-  pdf.setTextColor(140, 110, 30);
-  pdf.text("Ank Darppan", MARGIN, y);
-  pdf.setFont("helvetica", "bold");
-  pdf.setTextColor(100, 100, 100);
-  pdf.text("Aapke Ank", A4_W / 2, y, { align: "center" });
-  pdf.text(`Page ${pageNum}`, A4_W - MARGIN, y, { align: "right" });
+  pdf.setTextColor(184, 134, 11); // Gold-deep
+  pdf.text("ANK DARPPAN", MARGIN, y - 2);
+  
+  pdf.setFont("helvetica", "normal");
+  pdf.setTextColor(160, 154, 133); // --tagline color
+  pdf.text("AAPKE ANK", A4_W / 2, y - 2, { align: "center" });
+  
+  pdf.setTextColor(160, 154, 133);
+  pdf.text(`Page ${pageNum}`, A4_W - MARGIN, y - 2, { align: "right" });
 }
 
 export async function exportReportPDF(
@@ -62,17 +68,18 @@ export async function exportReportPDF(
       pageNum++;
     }
 
-    // Temporarily force white background and dark text for capture
+    // Temporarily force styles for capture
     const origBg = section.style.background;
     const origColor = section.style.color;
-    section.style.background = "white";
-    section.style.color = "#1a1a1a";
+    // We keep the ivory background for the premium feel
+    section.style.background = "#FBF8F1";
+    section.style.color = "#1A1508";
     section.classList.add("pdf-capture-mode");
 
     const canvas = await html2canvas(section, {
       scale: 2,
       useCORS: true,
-      backgroundColor: "#ffffff",
+      backgroundColor: "#FBF8F1",
       logging: false,
       width: section.scrollWidth,
       height: section.scrollHeight,
@@ -166,5 +173,5 @@ export async function exportReportPDF(
     onProgress?.(Math.round(((i + 1) / sections.length) * 100));
   }
 
-  pdf.save(`${clientName.replace(/\s+/g, "_")}_Numerology_Report.pdf`);
+  pdf.save(`${clientName.replace(/\s+/g, "_")}_Mobile_Compatibility_Report.pdf`);
 }

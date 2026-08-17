@@ -205,6 +205,8 @@ export default function MobileCompatibility() {
             ])
           ).sort((a, b) => a - b);
 
+          const idealTotals = report.idealTotals || [1, 3, 5, 6];
+
           type Page = { title: string; subtitle?: string; content: ReactNode };
           const pages: Page[] = [];
           const add = (title: string, content: ReactNode, subtitle?: string) => {
@@ -342,19 +344,27 @@ export default function MobileCompatibility() {
             add(
               "Digit Pair Combinations",
               <div className="mreport-stack">
-                {report.pairReadings.map((pr) => (
-                  <Card key={pr.pair}>
-                    <div className="flex items-center gap-3 mb-3 flex-wrap">
-                      <div className="flex gap-1.5">
-                        {pr.pair.split("").map((d, i) => (
-                          <DigitCircle key={i} d={d} size={32} />
-                        ))}
+                {report.pairReadings.map((pr) => {
+                  const combo = pr.pair;
+                  const isMalefic = ["14", "41", "16", "61", "18", "81", "26", "62", "34", "43", "45", "54", "48", "84", "68", "86"].includes(combo);
+                  const isBenefic = ["13", "31", "15", "51", "17", "71", "19", "91", "25", "52", "37", "73", "47", "74", "57", "75"].includes(combo);
+                  const toneVal = isMalefic ? "malefic" : isBenefic ? "benefic" : "neutral";
+
+                  return (
+                    <Card key={pr.pair} tone={toneVal}>
+                      <div className="flex items-center gap-3 mb-3 flex-wrap">
+                        <div className="flex gap-1.5">
+                          {pr.pair.split("").map((d, i) => (
+                            <DigitCircle key={i} d={d} size={32} />
+                          ))}
+                        </div>
+                        <h3 className="mreport-cardtitle">Combination {pr.pair}</h3>
+                        <StatusTag tone={toneVal} label={toneVal} />
                       </div>
-                      <h3 className="mreport-cardtitle">Combination {pr.pair}</h3>
-                    </div>
-                    <List items={pr.readings} />
-                  </Card>
-                ))}
+                      <List items={pr.readings} />
+                    </Card>
+                  );
+                })}
               </div>,
               "Analysis of consecutive digit pairs found in your mobile number"
             );
@@ -478,9 +488,52 @@ export default function MobileCompatibility() {
             );
           }
 
-          /* 10 — Recommendations */
+          /* 10 — How to Fix / Improve Your Number */
+          const missingPlanets = report.missingNumbers.map(n => `${n} (${NUM_DATA[n]?.planet})`).join(", ");
+          const maleficRepetitions = report.repetitions.filter(r => [4, 7, 8].includes(r.digit)).map(r => r.digit);
+          
           add(
-            "Recommendations",
+            "How to Fix / Improve Your Number",
+            <div className="mreport-stack">
+              {report.isNumberSuitable ? (
+                <Banner tone="benefic">
+                  Your number is well-aligned — maintain it
+                </Banner>
+              ) : (
+                <div className="mreport-stack">
+                  <Card tone="malefic">
+                    <h3 className="mreport-cardtitle mb-3">Actionable Steps to Align Your Mobile Energy</h3>
+                    <List items={[
+                      `Aim for a beneficial total: Your current total is ${report.mobileTotalSingle}. The most supportive totals for your DOB are ${idealTotals.join(", ")}. Choose or adjust a number that reduces to one of these.`,
+                      report.missingNumbers.length > 0 
+                        ? `Cover your missing planets: Your birth chart is missing ${missingPlanets}. Prefer a mobile number that includes these digits to balance your grid.`
+                        : "Your DOB grid is complete, but ensure your mobile total remains harmonious.",
+                      `Avoid malefic patterns: Reduce repetition of digits like 4, 7, and 8. ${maleficRepetitions.length > 0 ? `(You currently have ${maleficRepetitions.join(", ")})` : ""} Avoid malefic internal pairs and extra zeros, especially in the center or at the end.`
+                    ]} />
+                  </Card>
+                  
+                  <Card tone="gold">
+                    <div className="flex flex-col items-center text-center gap-3">
+                      <h3 className="mreport-cardtitle">Want it done for you?</h3>
+                      <p style={{ fontSize: 13, color: "#4f4a36" }}>
+                        Get a hand-picked Lucky Mobile Number aligned to your DOB — professional Mobile Number Suggestion service.
+                      </p>
+                      <GoldButton href={BRAND_LINKS.booking}>Get Lucky Number Suggestion →</GoldButton>
+                    </div>
+                  </Card>
+                </div>
+              )}
+              
+              <p style={{ fontSize: 12, color: "#8b8265", textAlign: "center", marginTop: 10 }}>
+                To strengthen the weak/missing planet itself, a complementary remedy (Rudraksha / gemstone / mantra) can support you — reply on WhatsApp for a personalised recommendation.
+              </p>
+            </div>,
+            "Practical steps to harmonize your mobile number's numerological vibration"
+          );
+
+          /* 11 — Recommendations (Original - kept for values) */
+          add(
+            "Numerology Recommendations",
             <div className="mreport-stack">
               {report.recommendations.map((r, i) => (
                 <Card key={i} tone="benefic">
@@ -493,7 +546,7 @@ export default function MobileCompatibility() {
               <Card tone="gold">
                 <p className="mreport-cardlabel" style={{ marginBottom: 12 }}>Ideal Mobile Totals For You</p>
                 <div className="flex gap-4 flex-wrap">
-                  {report.idealTotals.map((t) => (
+                  {idealTotals.map((t) => (
                     <div key={t} className="text-center">
                       <DigitCircle d={t} size={44} />
                       <div style={{ fontSize: 11, color: "#77704f", marginTop: 6 }}>{NUMBER_ATTRIBUTES[t]?.keywords[0]}</div>
@@ -699,14 +752,6 @@ export default function MobileCompatibility() {
                   </Card>
                 ))}
               </div>
-              <Card tone={report.isNumberSuitable ? "plain" : "gold"}>
-                <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <h3 className="mreport-cardtitle">{LUCKY_NUMBER_OFFER.title}</h3>
-                  {!report.isNumberSuitable && <StatusTag tone="malefic" label="Recommended for you" />}
-                </div>
-                <p style={{ margin: "8px 0 12px", fontSize: 13, color: "#4f4a36" }}>{LUCKY_NUMBER_OFFER.desc}</p>
-                <GoldButton href={LUCKY_NUMBER_OFFER.url}>{LUCKY_NUMBER_OFFER.cta} →</GoldButton>
-              </Card>
               <Card>
                 <p className="mreport-cardlabel" style={{ marginBottom: 10 }}>Stay Connected</p>
                 <p style={{ margin: "0 0 6px", fontSize: 13, color: "#4f4a36" }}>
@@ -776,13 +821,18 @@ export default function MobileCompatibility() {
                 <p className="mreport-tag-line">A personalised numerological analysis of your mobile number.</p>
               </ReportPage>
 
-              {pages.map((p, i) => (
-                <ReportPage key={p.title} pageNumber={i + 2} clientName={clientName} dob={dobFmt}>
-                  <SectionTitle no={i + 1} title={p.title} subtitle={p.subtitle} />
-                  <div className="mreport-hairline" />
-                  {p.content}
-                </ReportPage>
-              ))}
+              {pages.map((p, i) => {
+                if (!p.content) return null;
+                // If content is an empty array or something that renders nothing, we should handle it.
+                // React children can be tricky to detect if they will result in 0 height.
+                return (
+                  <ReportPage key={p.title} pageNumber={i + 2} clientName={clientName} dob={dobFmt}>
+                    <SectionTitle no={i + 1} title={p.title} subtitle={p.subtitle} />
+                    <div className="mreport-hairline" />
+                    {p.content}
+                  </ReportPage>
+                );
+              })}
             </div>
           );
         })()}
