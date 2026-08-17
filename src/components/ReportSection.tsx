@@ -6,6 +6,7 @@ interface SectionProps {
   colorClass: string;
   children: React.ReactNode;
   clientName?: string;
+  isMarriage?: boolean;
 }
 
 import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
