@@ -813,13 +813,18 @@ export default function MobileCompatibility() {
                 <p className="mreport-tag-line">A personalised numerological analysis of your mobile number.</p>
               </ReportPage>
 
-              {pages.map((p, i) => (
-                <ReportPage key={p.title} pageNumber={i + 2} clientName={clientName} dob={dobFmt}>
-                  <SectionTitle no={i + 1} title={p.title} subtitle={p.subtitle} />
-                  <div className="mreport-hairline" />
-                  {p.content}
-                </ReportPage>
-              ))}
+              {pages.map((p, i) => {
+                if (!p.content) return null;
+                // If content is an empty array or something that renders nothing, we should handle it.
+                // React children can be tricky to detect if they will result in 0 height.
+                return (
+                  <ReportPage key={p.title} pageNumber={i + 2} clientName={clientName} dob={dobFmt}>
+                    <SectionTitle no={i + 1} title={p.title} subtitle={p.subtitle} />
+                    <div className="mreport-hairline" />
+                    {p.content}
+                  </ReportPage>
+                );
+              })}
             </div>
           );
         })()}
