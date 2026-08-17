@@ -173,5 +173,5 @@ export async function exportReportPDF(
     onProgress?.(Math.round(((i + 1) / sections.length) * 100));
   }
 
-  pdf.save(`${clientName.replace(/\s+/g, "_")}_Numerology_Report.pdf`);
+  pdf.save(`${clientName.replace(/\s+/g, "_")}_Mobile_Compatibility_Report.pdf`);
 }
