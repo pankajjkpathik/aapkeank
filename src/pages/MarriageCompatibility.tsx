@@ -195,7 +195,7 @@ export default function MarriageCompatibility() {
                   {(["male", "female"] as Gender[]).map(g => (
                     <button key={g} onClick={() => setGenderA(g)}
                       className={`flex-1 py-2 rounded-lg border text-xs font-medium capitalize transition-all flex items-center justify-center gap-1
-                        ${genderA === g ? "bg-primary/15 text-primary border-primary/40" : "border-border/40 bg-muted/20 hover:bg-muted/40 text-muted-foreground"}`}>
+                        ${genderA === g ? "bg-[hsl(var(--rose-gold))/15] text-[hsl(var(--rose-gold))] border-[hsl(var(--rose-gold))/40]" : "border-border/40 bg-muted/20 hover:bg-muted/40 text-muted-foreground"}`}>
                       {g === "male" ? <Sun className="w-3 h-3" /> : <Moon className="w-3 h-3" />}{g}
                     </button>
                   ))}
