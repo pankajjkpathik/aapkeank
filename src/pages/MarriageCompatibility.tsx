@@ -207,7 +207,7 @@ export default function MarriageCompatibility() {
           {/* Divider */}
           <div className="flex items-center gap-3 my-4">
             <div className="flex-1 h-px bg-border/30" />
-            <Heart className="w-5 h-5 text-primary/50" />
+            <Heart className="w-5 h-5 text-[#B76E79]/50" />
             <div className="flex-1 h-px bg-border/30" />
           </div>
 
