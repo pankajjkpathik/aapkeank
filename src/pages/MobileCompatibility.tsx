@@ -353,6 +353,7 @@ export default function MobileCompatibility() {
                         ))}
                       </div>
                       <h3 className="mreport-cardtitle">Combination {pr.pair}</h3>
+                      <StatusTag tone={tone(pr.type)} label={pr.type} />
                     </div>
                     <List items={pr.readings} />
                   </Card>
