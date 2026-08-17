@@ -96,9 +96,9 @@ export default function MarriageCompatibility() {
             </Link>
             <span className="text-border">|</span>
             <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center animate-pulse-glow">
-              <Heart className="w-4 h-4 text-primary" />
+              <Heart className="w-4 h-4 text-[#B76E79]" />
             </div>
-            <span className="font-cinzel font-bold text-primary tracking-wider text-sm">Marriage Compatibility</span>
+            <span className="font-cinzel font-bold text-[#B76E79] tracking-wider text-sm">Marriage Compatibility</span>
           </div>
           <div className="flex items-center gap-2">
             <Link to="/mobile-compatibility"><Button size="sm" variant="ghost" className="gap-1 text-muted-foreground hover:text-primary text-xs"><Smartphone className="w-3.5 h-3.5" /> Mobile</Button></Link>
