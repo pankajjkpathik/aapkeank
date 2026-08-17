@@ -1,9 +1,16 @@
-import { useState, useRef } from "react";
+import { useState, useRef, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { analyzeMobileNumber, NUMBER_ATTRIBUTES, BENEFICIAL_TOTALS, NEUTRAL_TOTALS, MALEFIC_TOTALS, PLANET_ROLE, type MobileAnalysis } from "@/lib/mobileNumerology";
 import { NUM_DATA } from "@/lib/numerology";
-import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
+import {
+  ReportPage, SectionTitle, Card, StatusTag, DigitCircle, Pill, GoldButton,
+  Banner, List, Row, ScoreRing, StatChip, Logo,
+} from "@/components/mobile-report/ReportKit";
+import {
+  REMEDY_CONFIG, REMEDY_NOTE, BRAND_LINKS, CROSS_SELL, LUCKY_NUMBER_OFFER,
+  TESTIMONIALS, REFERRAL_TEXT,
+} from "@/lib/mobileRemedies";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,12 +26,6 @@ import hanumanFull from "@/assets/hanuman-ji-full.png.asset.json";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
 import { Link } from "react-router-dom";
-
-const SECTION_COLORS = [
-  "bg-section-amber", "bg-section-violet", "bg-section-blue", "bg-section-emerald",
-  "bg-section-rose", "bg-section-cyan", "bg-section-orange", "bg-section-amber",
-  "bg-section-violet", "bg-section-emerald",
-];
 
 export default function MobileCompatibility() {
   const [name, setName] = useState("");
@@ -187,443 +188,604 @@ export default function MobileCompatibility() {
         </motion.div>
 
         {/* REPORT */}
-        {report && (
-          <div id="mobile-rpt" ref={reportRef} className="space-y-0 print:bg-white print:text-gray-900">
-            {/* COVER PAGE */}
-            <div data-pdf-section="cover" className="cover-page relative rounded-3xl overflow-hidden mb-6 border border-primary/20 shadow-2xl print:rounded-none print:border-0 print:mb-0 print:shadow-none print:bg-white" style={{ pageBreakAfter: "always" }}>
-              <div className="relative h-64 sm:h-80 w-full">
-                <img src={heroBg} alt="Mobile Numerology" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <img src={hanumanFull.url} alt="Hanuman Ji" className="h-[80%] w-auto object-contain drop-shadow-2xl opacity-90" />
+        {report && (() => {
+          const dobFmt = report.dob.split("-").reverse().join("/");
+          const clientName = name || "Client";
+          const tone = (t: string): "benefic" | "neutral" | "malefic" =>
+            t === "beneficial" || t === "good" ? "benefic" : t === "malefic" || t === "bad" ? "malefic" : "neutral";
+          const rel = (n: number, friendly: number[], enemy: number[]) =>
+            friendly.includes(n) ? "FRIENDLY" : enemy.includes(n) ? "ENEMY" : "NEUTRAL";
+          const relTone = (n: number, friendly: number[], enemy: number[]): "benefic" | "neutral" | "malefic" =>
+            friendly.includes(n) ? "benefic" : enemy.includes(n) ? "malefic" : "neutral";
+
+          const remedyNumbers = Array.from(
+            new Set([
+              ...report.missingNumbers,
+              ...report.mobileDigits.filter((d) => MALEFIC_TOTALS.includes(d)),
+            ])
+          ).sort((a, b) => a - b);
+
+          type Page = { title: string; subtitle?: string; content: ReactNode };
+          const pages: Page[] = [];
+          const add = (title: string, content: ReactNode, subtitle?: string) => {
+            pages.push({ title, content, subtitle });
+          };
+
+          /* 1 — Overall score */
+          add(
+            "Overall Compatibility Score",
+            <div className="flex flex-col items-center text-center gap-4">
+              <ScoreRing score={report.overallScore} size={200} label={scoreLabel(report.overallScore)} idSuffix="-page" />
+              <Banner tone={report.overallScore >= 70 ? "benefic" : report.overallScore >= 40 ? "gold" : "malefic"}>
+                {scoreLabel(report.overallScore)} Compatibility
+              </Banner>
+              <p className="mreport-intro" style={{ maxWidth: 460, marginBottom: 0 }}>
+                This score evaluates how well your mobile number {report.mobileNumber} aligns with your Moolank ({report.moolank})
+                and Bhagyank ({report.bhagyank}).
+              </p>
+            </div>,
+            "How your number resonates with your birth energies"
+          );
+
+          /* 2 — Basic analysis */
+          add(
+            "Basic Number Analysis",
+            <div className="mreport-stack">
+              <Card>
+                <Row label="Mobile Number" val={report.mobileNumber} />
+                <Row label="Mobile Total" val={`${report.mobileTotal} → ${report.mobileTotalSingle}`} />
+                <Row label="Moolank (Birth Number)" val={`${report.moolank} — ${NUM_DATA[report.moolank]?.planet}`} />
+                <Row label="Bhagyank (Destiny Number)" val={`${report.bhagyank} — ${NUM_DATA[report.bhagyank]?.planet}`} />
+                <Row label="Total Category" val={report.totalCompatibility.toUpperCase()} />
+              </Card>
+              <Card tone="gold">
+                <div className="flex items-center gap-3 mb-3">
+                  <DigitCircle d={report.mobileTotalSingle} size={38} />
+                  <h3 className="mreport-cardtitle">Number {report.mobileTotalSingle} Attributes</h3>
+                  <StatusTag tone={tone(report.totalCompatibility)} label={report.totalCompatibility} />
                 </div>
-              </div>
-              <div className="bg-card p-8 flex flex-col items-center text-center print:bg-white print:pt-4">
-                <img src={premiumLogo.url} alt="Ank Darppan" className="w-28 h-28 mb-4" loading="lazy" />
-                <p className="text-primary/60 font-cinzel text-xs tracking-[0.4em] mb-3 print:text-primary font-bold">MOBILE NUMBER COMPATIBILITY REPORT</p>
-                <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-primary mb-2 print:text-primary">{name || "Client"}</h2>
-                <p className="text-muted-foreground text-sm mb-3 print:text-gray-500">DOB: {report.dob.split("-").reverse().join("-")}</p>
-                <p className="text-primary font-cinzel font-bold text-2xl mb-6 bg-primary/5 px-6 py-2 rounded-full border border-primary/20 shadow-inner">📱 {report.mobileNumber}</p>
-                
-                <div className="flex justify-center gap-8 flex-wrap mb-8">
-                  {[
-                    { l: "Moolank", v: report.moolank },
-                    { l: "Bhagyank", v: report.bhagyank },
-                    { l: "Mobile Total", v: report.mobileTotalSingle },
-                    { l: "Score", v: `${report.overallScore}%` },
-                  ].map(x => (
-                    <div key={x.l} className="text-center group">
-                      <div className="text-2xl font-cinzel font-bold text-primary w-14 h-14 rounded-full bg-primary/5 border border-primary/20 flex items-center justify-center mx-auto transition-transform group-hover:scale-110 shadow-inner">{x.v}</div>
-                      <div className="text-[10px] text-muted-foreground mt-2 font-cinzel tracking-wider font-bold uppercase">{x.l}</div>
-                    </div>
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {report.totalAttributes.keywords.map((k) => (
+                    <Pill key={k}>{k}</Pill>
                   ))}
                 </div>
-                
-                <div className="w-20 h-px bg-primary/20 mb-6" />
-                <div className="flex flex-col items-center gap-1">
-                  <p className="font-cinzel text-xl font-bold text-primary tracking-[0.3em]">Ank Darppan</p>
-                  <p className="text-[10px] text-muted-foreground font-cinzel tracking-[0.4em] font-bold">AAPKE ANK</p>
-                </div>
-              </div>
+                <List items={report.totalAttributes.areas} />
+              </Card>
             </div>
+          );
 
-            {/* 1. OVERALL SCORE */}
-            <Section no={1} title="OVERALL COMPATIBILITY SCORE" colorClass={SECTION_COLORS[0]} clientName={name}>
-              <div className="flex flex-col items-center py-4">
-                <div className={`text-6xl font-cinzel font-bold ${scoreColor(report.overallScore)} mb-2`}>
-                  {report.overallScore}%
-                </div>
-                <div className={`text-lg font-cinzel font-semibold ${scoreColor(report.overallScore)}`}>
-                  {scoreLabel(report.overallScore)} Compatibility
-                </div>
-                <Bar pct={report.overallScore} colorClass={report.overallScore >= 70 ? "bg-emerald-500" : report.overallScore >= 40 ? "bg-amber-500" : "bg-red-500"} />
-                <p className="text-sm text-muted-foreground mt-3 text-center max-w-md">
-                  This score evaluates how well your mobile number {report.mobileNumber} aligns with your Moolank ({report.moolank}) and Bhagyank ({report.bhagyank}).
-                </p>
-              </div>
-            </Section>
-
-            {/* 2. BASIC ANALYSIS */}
-            <Section no={2} title="BASIC NUMBER ANALYSIS" colorClass={SECTION_COLORS[1]} clientName={name}>
-              <div className="space-y-2">
-                <InfoRow label="Mobile Number" val={report.mobileNumber} />
-                <InfoRow label="Mobile Total" val={`${report.mobileTotal} → ${report.mobileTotalSingle}`} />
-                <InfoRow label="Moolank (Birth Number)" val={`${report.moolank} — ${NUM_DATA[report.moolank]?.planet}`} />
-                <InfoRow label="Bhagyank (Destiny Number)" val={`${report.bhagyank} — ${NUM_DATA[report.bhagyank]?.planet}`} />
-                <InfoRow label="Total Category" val={report.totalCompatibility.toUpperCase()} />
-              </div>
-              <div className="mt-4 p-4 rounded-xl border bg-muted/20 border-border/30">
-                <h3 className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">Number {report.mobileTotalSingle} Attributes</h3>
-                <div className="flex flex-wrap gap-1.5 mb-2">
-                  {report.totalAttributes.keywords.map(k => (
-                    <span key={k} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">{k}</span>
+          /* 3 — Friendship */
+          add(
+            "Number Friendship Analysis",
+            <div className="mreport-grid2">
+              {[
+                {
+                  head: `Moolank ${report.moolank} (${NUM_DATA[report.moolank]?.planet})`,
+                  f: report.friendshipAnalysis.moolankFriendly,
+                  e: report.friendshipAnalysis.moolankEnemy,
+                  n: report.friendshipAnalysis.moolankNeutral,
+                  base: "Moolank",
+                },
+                {
+                  head: `Bhagyank ${report.bhagyank} (${NUM_DATA[report.bhagyank]?.planet})`,
+                  f: report.friendshipAnalysis.bhagyankFriendly,
+                  e: report.friendshipAnalysis.bhagyankEnemy,
+                  n: report.friendshipAnalysis.bhagyankNeutral,
+                  base: "Bhagyank",
+                },
+              ].map((b) => (
+                <Card key={b.base} tone={relTone(report.mobileTotalSingle, b.f, b.e)}>
+                  <p className="mreport-cardlabel" style={{ marginBottom: 12 }}>{b.head}</p>
+                  {[
+                    { l: "Friendly", nums: b.f, t: "benefic" as const },
+                    { l: "Enemy", nums: b.e, t: "malefic" as const },
+                    { l: "Neutral", nums: b.n, t: "neutral" as const },
+                  ].map((g) => (
+                    <div key={g.l} className="flex items-center gap-2 mb-2 flex-wrap">
+                      <StatusTag tone={g.t} label={g.l} />
+                      <div className="flex gap-1.5 flex-wrap">
+                        {g.nums.length ? (
+                          g.nums.map((n) => <DigitCircle key={n} d={n} size={26} />)
+                        ) : (
+                          <span style={{ fontSize: 12, color: "#8b8265" }}>None</span>
+                        )}
+                      </div>
+                    </div>
                   ))}
-                </div>
-                <Bullet items={report.totalAttributes.areas} />
-              </div>
-            </Section>
+                  <div style={{ borderTop: "1px solid var(--line)", marginTop: 12, paddingTop: 10, fontSize: 12.5 }}>
+                    Mobile total {report.mobileTotalSingle} is{" "}
+                    <StatusTag tone={relTone(report.mobileTotalSingle, b.f, b.e)} label={rel(report.mobileTotalSingle, b.f, b.e)} />{" "}
+                    to {b.base}.
+                  </div>
+                </Card>
+              ))}
+            </div>
+          );
 
-            {/* 3. FRIENDSHIP CHART ANALYSIS */}
-            <Section no={3} title="NUMBER FRIENDSHIP ANALYSIS" colorClass={SECTION_COLORS[2]} clientName={name}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl border bg-muted/20 border-border/30">
-                  <h3 className="text-xs font-bold text-primary mb-3 uppercase tracking-wider">Moolank {report.moolank} ({NUM_DATA[report.moolank]?.planet})</h3>
-                  <div className="space-y-2">
-                    <div>
-                      <span className="text-xs text-emerald-400 font-semibold">Friendly: </span>
-                      <span className="text-sm text-muted-foreground">{report.friendshipAnalysis.moolankFriendly.join(", ")}</span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-red-400 font-semibold">Enemy: </span>
-                      <span className="text-sm text-muted-foreground">{report.friendshipAnalysis.moolankEnemy.join(", ") || "None"}</span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-amber-400 font-semibold">Neutral: </span>
-                      <span className="text-sm text-muted-foreground">{report.friendshipAnalysis.moolankNeutral.join(", ")}</span>
-                    </div>
-                  </div>
-                  <div className="mt-2 pt-2 border-t border-border/30">
-                    <span className="text-xs text-muted-foreground">Mobile total {report.mobileTotalSingle} is </span>
-                    <span className={`text-xs font-bold ${
-                      report.friendshipAnalysis.moolankFriendly.includes(report.mobileTotalSingle) ? "text-emerald-400" :
-                      report.friendshipAnalysis.moolankEnemy.includes(report.mobileTotalSingle) ? "text-red-400" : "text-amber-400"
-                    }`}>
-                      {report.friendshipAnalysis.moolankFriendly.includes(report.mobileTotalSingle) ? "FRIENDLY" :
-                       report.friendshipAnalysis.moolankEnemy.includes(report.mobileTotalSingle) ? "ENEMY" : "NEUTRAL"}
-                    </span>
-                    <span className="text-xs text-muted-foreground"> to Moolank</span>
-                  </div>
-                </div>
-                <div className="p-4 rounded-xl border bg-muted/20 border-border/30">
-                  <h3 className="text-xs font-bold text-primary mb-3 uppercase tracking-wider">Bhagyank {report.bhagyank} ({NUM_DATA[report.bhagyank]?.planet})</h3>
-                  <div className="space-y-2">
-                    <div>
-                      <span className="text-xs text-emerald-400 font-semibold">Friendly: </span>
-                      <span className="text-sm text-muted-foreground">{report.friendshipAnalysis.bhagyankFriendly.join(", ")}</span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-red-400 font-semibold">Enemy: </span>
-                      <span className="text-sm text-muted-foreground">{report.friendshipAnalysis.bhagyankEnemy.join(", ") || "None"}</span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-amber-400 font-semibold">Neutral: </span>
-                      <span className="text-sm text-muted-foreground">{report.friendshipAnalysis.bhagyankNeutral.join(", ")}</span>
-                    </div>
-                  </div>
-                  <div className="mt-2 pt-2 border-t border-border/30">
-                    <span className="text-xs text-muted-foreground">Mobile total {report.mobileTotalSingle} is </span>
-                    <span className={`text-xs font-bold ${
-                      report.friendshipAnalysis.bhagyankFriendly.includes(report.mobileTotalSingle) ? "text-emerald-400" :
-                      report.friendshipAnalysis.bhagyankEnemy.includes(report.mobileTotalSingle) ? "text-red-400" : "text-amber-400"
-                    }`}>
-                      {report.friendshipAnalysis.bhagyankFriendly.includes(report.mobileTotalSingle) ? "FRIENDLY" :
-                       report.friendshipAnalysis.bhagyankEnemy.includes(report.mobileTotalSingle) ? "ENEMY" : "NEUTRAL"}
-                    </span>
-                    <span className="text-xs text-muted-foreground"> to Bhagyank</span>
-                  </div>
-                </div>
-              </div>
-            </Section>
-
-            {/* 4. MOBILE TOTAL CATEGORY */}
-            <Section no={4} title="MOBILE TOTAL CATEGORY" colorClass={SECTION_COLORS[3]} clientName={name}>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          /* 4 — Total category */
+          add(
+            "Mobile Total Category",
+            <div className="mreport-stack">
+              <div className="mreport-grid3">
                 {[
-                  { title: "Beneficial", nums: BENEFICIAL_TOTALS, bg: "bg-emerald-950/30 border-emerald-800/40", numBg: "bg-emerald-600", titleCls: "text-emerald-400" },
-                  { title: "Neutral", nums: NEUTRAL_TOTALS, bg: "bg-amber-950/30 border-amber-800/40", numBg: "bg-amber-600", titleCls: "text-amber-400" },
-                  { title: "Malefic", nums: MALEFIC_TOTALS, bg: "bg-red-950/30 border-red-800/40", numBg: "bg-red-600", titleCls: "text-red-400" },
-                ].map(x => (
-                  <div key={x.title} className={`p-3 rounded-xl border ${x.bg}`}>
-                    <div className={`text-xs font-bold ${x.titleCls} mb-2 uppercase tracking-wide`}>{x.title}</div>
-                    <div className="flex gap-2 flex-wrap">
-                      {x.nums.map(n => (
-                        <span key={n} className={`w-9 h-9 rounded-full ${x.numBg} text-foreground flex items-center justify-center font-cinzel font-bold text-sm ${n === report.mobileTotalSingle ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}`}>{n}</span>
+                  { title: "Beneficial", nums: BENEFICIAL_TOTALS, t: "benefic" as const },
+                  { title: "Neutral", nums: NEUTRAL_TOTALS, t: "neutral" as const },
+                  { title: "Malefic", nums: MALEFIC_TOTALS, t: "malefic" as const },
+                ].map((x) => (
+                  <Card key={x.title} tone={x.t}>
+                    <StatusTag tone={x.t} label={x.title} />
+                    <div className="flex gap-2 flex-wrap mt-3">
+                      {x.nums.map((n) => (
+                        <span
+                          key={n}
+                          style={
+                            n === report.mobileTotalSingle
+                              ? { borderRadius: 999, boxShadow: "0 0 0 3px rgba(184,134,11,0.35)", display: "inline-flex" }
+                              : { display: "inline-flex" }
+                          }
+                        >
+                          <DigitCircle d={n} size={32} />
+                        </span>
                       ))}
                     </div>
-                  </div>
+                  </Card>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground">
-                Your mobile total <span className="font-bold text-primary font-cinzel">{report.mobileTotalSingle}</span> falls under the{" "}
-                <span className={`font-bold ${report.totalCompatibility === "beneficial" ? "text-emerald-400" : report.totalCompatibility === "malefic" ? "text-red-400" : "text-amber-400"}`}>
-                  {report.totalCompatibility.toUpperCase()}
-                </span> category.
-              </p>
-            </Section>
+              <Banner tone={report.totalCompatibility === "beneficial" ? "benefic" : report.totalCompatibility === "malefic" ? "malefic" : "gold"}>
+                Your mobile total {report.mobileTotalSingle} falls under the {report.totalCompatibility.toUpperCase()} category.
+              </Banner>
+            </div>
+          );
 
-            {/* 5. DIGIT PAIR READINGS */}
-            {report.pairReadings.length > 0 && (
-              <Section no={5} title="DIGIT PAIR COMBINATIONS" colorClass={SECTION_COLORS[4]} clientName={name}>
-                <p className="text-sm text-muted-foreground mb-4">Analysis of consecutive digit pairs found in your mobile number:</p>
-                <div className="space-y-3">
-                  {report.pairReadings.map(pr => (
-                    <div key={pr.pair} className="rounded-xl border border-border/30 bg-muted/20 p-4 pdf-keep-together">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="flex gap-1">
-                          {pr.pair.split("").map((d, i) => (
-                            <div key={i} className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center font-cinzel font-bold text-sm text-primary">{d}</div>
-                          ))}
-                        </div>
-                        <span className="font-cinzel font-semibold text-foreground text-sm">Combination {pr.pair}</span>
+          /* 5 — Digit pair combinations */
+          if (report.pairReadings.length > 0) {
+            add(
+              "Digit Pair Combinations",
+              <div className="mreport-stack">
+                {report.pairReadings.map((pr) => (
+                  <Card key={pr.pair}>
+                    <div className="flex items-center gap-3 mb-3 flex-wrap">
+                      <div className="flex gap-1.5">
+                        {pr.pair.split("").map((d, i) => (
+                          <DigitCircle key={i} d={d} size={32} />
+                        ))}
                       </div>
-                      <Bullet items={pr.readings} />
+                      <h3 className="mreport-cardtitle">Combination {pr.pair}</h3>
                     </div>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-            {/* 6. DIGIT REPETITIONS */}
-            {report.repetitions.length > 0 && (
-              <Section no={6} title="DIGIT REPETITION ANALYSIS" colorClass={SECTION_COLORS[5]} clientName={name}>
-                <p className="text-sm text-muted-foreground mb-4">Numbers that appear multiple times in your mobile number carry amplified energy:</p>
-                <div className="space-y-3">
-                  {report.repetitions.map(r => (
-                    <div key={r.digit} className="rounded-xl border border-border/30 bg-muted/20 p-4 pdf-keep-together">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center font-cinzel font-bold text-lg text-primary">{r.digit}</div>
-                        <div>
-                          <span className="font-semibold text-foreground">Number {r.digit} × {r.count}</span>
-                          <span className="text-xs text-muted-foreground ml-2">({NUM_DATA[r.digit]?.planet})</span>
-                        </div>
-                      </div>
-                      <Bullet items={r.effects} />
-                    </div>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-            {/* 7. MISSING NUMBER COVERAGE */}
-            <Section no={7} title="MISSING NUMBER COVERAGE" colorClass={SECTION_COLORS[6]} clientName={name}>
-              <p className="text-sm text-muted-foreground mb-3">Your DOB missing numbers and whether your mobile covers them:</p>
-              {report.missingNumbers.length === 0 ? (
-                <div className="p-4 bg-emerald-950/30 rounded-xl border border-emerald-800/40 text-center">
-                  <CheckCircle className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
-                  <p className="text-emerald-400 font-semibold">No missing numbers in your DOB grid!</p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {report.missingNumbers.map(n => {
-                    const covered = report.mobileDigits.includes(n);
-                    return (
-                      <div key={n} className={`p-3 rounded-xl border text-center pdf-keep-together ${covered ? "bg-emerald-950/30 border-emerald-800/40" : "bg-red-950/30 border-red-800/40"}`}>
-                        <div className={`w-10 h-10 rounded-full mx-auto mb-1 flex items-center justify-center font-cinzel font-bold ${covered ? "bg-emerald-600" : "bg-red-600/50 border border-dashed border-red-400"}`}>{n}</div>
-                        <div className={`text-xs font-semibold ${covered ? "text-emerald-400" : "text-red-400"}`}>
-                          {covered ? "✓ Covered" : "✗ Not covered"}
-                        </div>
-                        <div className="text-xs text-muted-foreground">{NUM_DATA[n]?.planet}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </Section>
-
-            {/* 8. WARNINGS */}
-            {report.warnings.length > 0 && (
-              <Section no={8} title="WARNINGS & CAUTIONS" colorClass={SECTION_COLORS[7]} clientName={name}>
-                <div className="space-y-2">
-                  {report.warnings.map((w, i) => (
-                    <div key={i} className="flex gap-3 p-3 rounded-xl bg-red-950/20 border border-red-800/30 pdf-keep-together">
-                      <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                      <p className="text-sm text-muted-foreground">{w}</p>
-                    </div>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-            {/* 9. RECOMMENDATIONS */}
-            <Section no={9} title="RECOMMENDATIONS" colorClass={SECTION_COLORS[8]} clientName={name}>
-              <div className="space-y-2 mb-4">
-                {report.recommendations.map((r, i) => (
-                  <div key={i} className="flex gap-3 p-3 rounded-xl bg-emerald-950/20 border border-emerald-800/30 pdf-keep-together">
-                    <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                    <p className="text-sm text-muted-foreground">{r}</p>
-                  </div>
+                    <List items={pr.readings} />
+                  </Card>
                 ))}
-              </div>
-              <div className="p-4 glass-gold rounded-xl">
-                <h3 className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">Ideal Mobile Totals For You</h3>
-                <div className="flex gap-3 flex-wrap">
-                  {report.idealTotals.map(t => (
-                    <div key={t} className="text-center">
-                      <div className="w-12 h-12 rounded-full bg-emerald-600 text-foreground flex items-center justify-center font-cinzel font-bold text-lg mx-auto">{t}</div>
-                      <div className="text-xs text-muted-foreground mt-1">{NUMBER_ATTRIBUTES[t]?.keywords[0]}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Section>
+              </div>,
+              "Analysis of consecutive digit pairs found in your mobile number"
+            );
+          }
 
-            {/* 10. NUMBER ATTRIBUTES GUIDE */}
-            <Section no={10} title="NUMBER ATTRIBUTES GUIDE" colorClass={SECTION_COLORS[9]} clientName={name}>
-              <p className="text-sm text-muted-foreground mb-4">Choose your mobile total based on what you want to attract in life:</p>
-              <div className="space-y-3">
-                {[1, 3, 5, 6, 9].map(n => {
-                  const attr = NUMBER_ATTRIBUTES[n];
+          /* 6 — Repetitions */
+          if (report.repetitions.length > 0) {
+            add(
+              "Digit Repetition Analysis",
+              <div className="mreport-stack">
+                {report.repetitions.map((r) => (
+                  <Card key={r.digit}>
+                    <div className="flex items-center gap-3 mb-3 flex-wrap">
+                      <DigitCircle d={r.digit} size={38} />
+                      <div>
+                        <h3 className="mreport-cardtitle">Number {r.digit} × {r.count}</h3>
+                        <p className="mreport-sub">{NUM_DATA[r.digit]?.planet}</p>
+                      </div>
+                    </div>
+                    <List items={r.effects} />
+                  </Card>
+                ))}
+              </div>,
+              "Numbers appearing multiple times carry amplified energy"
+            );
+          }
+
+          /* 7 — Missing number coverage */
+          add(
+            "Missing Number Coverage",
+            report.missingNumbers.length === 0 ? (
+              <Card tone="benefic">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="w-6 h-6" style={{ color: "var(--benefic)" }} />
+                  <h3 className="mreport-cardtitle">No missing numbers in your DOB grid.</h3>
+                </div>
+              </Card>
+            ) : (
+              <div className="mreport-grid3">
+                {report.missingNumbers.map((n) => {
+                  const covered = report.mobileDigits.includes(n);
                   return (
-                    <div key={n} className="rounded-xl border border-border/30 bg-muted/20 p-4 pdf-keep-together">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-9 h-9 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center font-cinzel font-bold text-primary">{n}</div>
+                    <Card key={n} tone={covered ? "benefic" : "malefic"}>
+                      <div className="flex items-center gap-3">
+                        <DigitCircle d={n} size={36} />
                         <div>
-                          <span className="font-semibold text-foreground text-sm">{NUM_DATA[n]?.planet} — {NUM_DATA[n]?.title}</span>
-                          <div className="flex gap-1.5 mt-0.5">
-                            {attr?.keywords.map(k => (
-                              <span key={k} className="text-xs px-1.5 py-0.5 rounded bg-primary/10 text-primary/80">{k}</span>
-                            ))}
+                          <h3 className="mreport-cardtitle" style={{ fontSize: 14 }}>{NUM_DATA[n]?.planet}</h3>
+                          <div className="flex items-center gap-1.5 mt-1">
+                            {covered ? (
+                              <CheckCircle className="w-4 h-4" style={{ color: "var(--benefic)" }} />
+                            ) : (
+                              <XCircle className="w-4 h-4" style={{ color: "var(--malefic)" }} />
+                            )}
+                            <StatusTag tone={covered ? "benefic" : "malefic"} label={covered ? "Covered" : "Not covered"} />
                           </div>
                         </div>
                       </div>
-                      <Bullet items={attr?.areas || []} />
-                    </div>
+                    </Card>
                   );
                 })}
               </div>
-            </Section>
+            ),
+            "Numbers absent from your DOB grid and whether your mobile covers them"
+          );
 
-            {/* 11. LUCKY / UNLUCKY / NEUTRAL NUMBERS */}
-            <Section no={11} title="LUCKY, UNLUCKY & NEUTRAL NUMBERS" colorClass={SECTION_COLORS[0]} clientName={name}>
-              <p className="text-sm text-muted-foreground mb-4">
-                Derived from the compatibility table by taking the numbers common to your Moolank {report.moolank} and Bhagyank {report.bhagyank}.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          /* 8 — Warnings */
+          if (report.warnings.length > 0) {
+            add(
+              "Warnings & Cautions",
+              <div className="mreport-stack">
+                {report.warnings.map((w, i) => (
+                  <Card key={i} tone="malefic">
+                    <div className="flex gap-3">
+                      <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: "var(--malefic)" }} />
+                      <p style={{ margin: 0, fontSize: 13, color: "#4f4a36" }}>{w}</p>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            );
+          }
+
+          /* 9 — Personalised remedies */
+          if (remedyNumbers.length > 0) {
+            add(
+              "Your Personalised Remedies",
+              <div className="mreport-stack">
+                {remedyNumbers.map((n) => {
+                  const rem = REMEDY_CONFIG[n];
+                  if (!rem) return null;
+                  const isMissing = report.missingNumbers.includes(n);
+                  const isMalefic = report.mobileDigits.includes(n) && MALEFIC_TOTALS.includes(n);
+                  const reason = isMissing && isMalefic
+                    ? "Missing in your DOB grid and present as a malefic digit in your mobile number."
+                    : isMissing
+                    ? "Missing in your DOB grid — this energy needs strengthening."
+                    : "Present as a malefic digit in your mobile number — this energy needs balancing.";
+                  return (
+                    <Card key={n} tone="gold">
+                      <div className="flex items-center gap-3 mb-2 flex-wrap">
+                        <DigitCircle d={n} size={38} />
+                        <h3 className="mreport-cardtitle">{n} — {rem.planet}</h3>
+                        <StatusTag tone={isMissing ? "malefic" : "neutral"} label={isMissing ? "Missing" : "Malefic"} />
+                      </div>
+                      <p style={{ margin: "0 0 12px", fontSize: 12.5, color: "#77704f" }}>{reason}</p>
+                      <div className="mreport-grid2">
+                        <Row label="Rudraksha" val={rem.rudraksha} />
+                        <Row label="Gemstone" val={rem.gem} />
+                        <Row label="Mantra" val={rem.mantra} />
+                        <Row label="Lucky Colour" val={rem.colour} />
+                      </div>
+                      <div className="mt-4">
+                        <GoldButton href={rem.productUrl}>Get this Rudraksha →</GoldButton>
+                      </div>
+                    </Card>
+                  );
+                })}
+                <Banner tone="gold">{REMEDY_NOTE}</Banner>
+              </div>,
+              "Balancing the energies that are missing or malefic for you"
+            );
+          }
+
+          /* 10 — Recommendations */
+          add(
+            "Recommendations",
+            <div className="mreport-stack">
+              {report.recommendations.map((r, i) => (
+                <Card key={i} tone="benefic">
+                  <div className="flex gap-3">
+                    <CheckCircle className="w-5 h-5 shrink-0" style={{ color: "var(--benefic)" }} />
+                    <p style={{ margin: 0, fontSize: 13, color: "#4f4a36" }}>{r}</p>
+                  </div>
+                </Card>
+              ))}
+              <Card tone="gold">
+                <p className="mreport-cardlabel" style={{ marginBottom: 12 }}>Ideal Mobile Totals For You</p>
+                <div className="flex gap-4 flex-wrap">
+                  {report.idealTotals.map((t) => (
+                    <div key={t} className="text-center">
+                      <DigitCircle d={t} size={44} />
+                      <div style={{ fontSize: 11, color: "#77704f", marginTop: 6 }}>{NUMBER_ATTRIBUTES[t]?.keywords[0]}</div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </div>
+          );
+
+          /* 11 — Attributes guide */
+          add(
+            "Number Attributes Guide",
+            <div className="mreport-stack">
+              {[1, 3, 5, 6, 9].map((n) => {
+                const attr = NUMBER_ATTRIBUTES[n];
+                return (
+                  <Card key={n}>
+                    <div className="flex items-center gap-3 mb-3 flex-wrap">
+                      <DigitCircle d={n} size={34} />
+                      <h3 className="mreport-cardtitle">{NUM_DATA[n]?.planet} — {NUM_DATA[n]?.title}</h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {attr?.keywords.map((k) => (
+                        <Pill key={k}>{k}</Pill>
+                      ))}
+                    </div>
+                    <List items={attr?.areas || []} />
+                  </Card>
+                );
+              })}
+            </div>,
+            "Choose your mobile total based on what you want to attract in life"
+          );
+
+          /* 12 — Lucky / neutral / unlucky */
+          add(
+            "Lucky, Unlucky & Neutral Numbers",
+            <div className="mreport-stack">
+              <div className="mreport-grid3">
                 {[
-                  { t: "Lucky Numbers", nums: report.luckyNumbers, bg: "bg-emerald-950/30 border-emerald-800/40", chip: "bg-emerald-600", cls: "text-emerald-400" },
-                  { t: "Neutral Numbers", nums: report.neutralNumbers, bg: "bg-amber-950/30 border-amber-800/40", chip: "bg-amber-600", cls: "text-amber-400" },
-                  { t: "Unlucky Numbers", nums: report.unluckyNumbers, bg: "bg-red-950/30 border-red-800/40", chip: "bg-red-600", cls: "text-red-400" },
-                ].map(x => (
-                  <div key={x.t} className={`p-3 rounded-xl border ${x.bg}`}>
-                    <div className={`text-xs font-bold ${x.cls} mb-2 uppercase tracking-wide`}>{x.t}</div>
-                    <div className="flex gap-2 flex-wrap">
-                      {x.nums.length ? x.nums.map(n => (
-                        <span key={n} className={`w-9 h-9 rounded-full ${x.chip} text-foreground flex items-center justify-center font-cinzel font-bold text-sm`}>{n}</span>
-                      )) : <span className="text-sm text-muted-foreground">None</span>}
+                  { t: "Lucky Numbers", nums: report.luckyNumbers, k: "benefic" as const },
+                  { t: "Neutral Numbers", nums: report.neutralNumbers, k: "neutral" as const },
+                  { t: "Unlucky Numbers", nums: report.unluckyNumbers, k: "malefic" as const },
+                ].map((x) => (
+                  <Card key={x.t} tone={x.k}>
+                    <StatusTag tone={x.k} label={x.t} />
+                    <div className="flex gap-2 flex-wrap mt-3">
+                      {x.nums.length ? (
+                        x.nums.map((n) => <DigitCircle key={n} d={n} size={32} />)
+                      ) : (
+                        <span style={{ fontSize: 12, color: "#8b8265" }}>None</span>
+                      )}
                     </div>
-                  </div>
+                  </Card>
                 ))}
               </div>
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {[report.moolank, report.bhagyank].map((n, i) => (
-                  <InfoRow key={i} label={i === 0 ? "Moolank Planet & Role" : "Bhagyank Planet & Role"} val={`${n} — ${PLANET_ROLE[n]?.planet} (${PLANET_ROLE[n]?.role})`} />
-                ))}
-              </div>
-            </Section>
+              <Card>
+                <Row label="Moolank Planet & Role" val={`${report.moolank} — ${PLANET_ROLE[report.moolank]?.planet} (${PLANET_ROLE[report.moolank]?.role})`} />
+                <Row label="Bhagyank Planet & Role" val={`${report.bhagyank} — ${PLANET_ROLE[report.bhagyank]?.planet} (${PLANET_ROLE[report.bhagyank]?.role})`} />
+              </Card>
+            </div>,
+            `Numbers common to your Moolank ${report.moolank} and Bhagyank ${report.bhagyank}`
+          );
 
-            {/* 12. INTERNAL COMBINATIONS */}
-            <Section no={12} title="INTERNAL COMBINATIONS" colorClass={SECTION_COLORS[1]} clientName={name}>
-              <p className="text-sm text-muted-foreground mb-4">
-                Zeros are excluded before pairing, exactly as the notes prescribe. Pairs: <span className="text-primary font-cinzel">{report.digitPairs.join(" • ")}</span>
-              </p>
-              <div className="space-y-3">
-                {report.bookPairReadings.map(p => (
-                  <div key={p.pair} className={`rounded-xl border p-4 pdf-keep-together ${
-                    p.type === "good" ? "bg-emerald-950/25 border-emerald-800/40" :
-                    p.type === "bad" ? "bg-red-950/25 border-red-800/40" : "bg-amber-950/20 border-amber-800/40"
-                  }`}>
-                    <div className="flex items-center gap-3 mb-1.5">
-                      <div className="w-10 h-10 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center font-cinzel font-bold text-primary">{p.pair}</div>
-                      <div>
-                        <div className="font-semibold text-foreground text-sm">{p.title}</div>
-                        <div className={`text-[10px] uppercase tracking-wider font-semibold ${
-                          p.type === "good" ? "text-emerald-400" : p.type === "bad" ? "text-red-400" : "text-amber-400"
-                        }`}>{p.label}</div>
-                      </div>
-                    </div>
-                    <p className="text-sm text-muted-foreground">{p.text}</p>
-                  </div>
-                ))}
-              </div>
-            </Section>
-
-            {/* 13. LAST 4 DIGITS DEEP DIVE */}
-            {report.last4 && (
-              <Section no={13} title="LAST 4 DIGITS — DEEP ANALYSIS" colorClass={SECTION_COLORS[2]} clientName={name}>
-                <div className="flex justify-center gap-3 mb-4">
-                  {report.last4.digits.split("").map((d, i) => (
-                    <div key={i} className="w-11 h-11 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center font-cinzel font-bold text-lg text-primary">{d}</div>
-                  ))}
-                </div>
-                <div className="space-y-2 mb-4">
-                  {report.last4.checks.map((c, i) => (
-                    <div key={i} className="rounded-xl border border-border/30 bg-muted/20 p-3 pdf-keep-together">
-                      <div className={`text-xs font-bold uppercase tracking-wide mb-1 ${c.status === "ok" ? "text-emerald-400" : c.status === "bad" ? "text-red-400" : "text-amber-400"}`}>{c.title}</div>
-                      <p className="text-sm text-muted-foreground">{c.detail}</p>
-                      <p className="text-xs text-muted-foreground/70 italic mt-0.5">{c.note}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground">{report.last4.summary}</p>
-                <div className="mt-3 print:hidden">
-                  <Link to="/last4-analyzer" className="text-xs text-primary underline">Open the standalone Last 4 Digits Analyzer →</Link>
-                </div>
-              </Section>
-            )}
-
-            {/* 14. POINTS TO REMEMBER */}
-            <Section no={14} title="POINTS TO REMEMBER — RULE CHECK" colorClass={SECTION_COLORS[3]} clientName={name}>
-              <div className="space-y-2">
-                {report.pointsToRemember.map((p, i) => (
-                  <div key={i} className={`flex gap-3 p-3 rounded-xl border pdf-keep-together ${
-                    p.status === "pass" ? "bg-emerald-950/20 border-emerald-800/30" :
-                    p.status === "fail" ? "bg-red-950/20 border-red-800/30" : "bg-amber-950/20 border-amber-800/30"
-                  }`}>
-                    {p.status === "pass" ? <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                      : p.status === "fail" ? <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                      : <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />}
-                    <div>
-                      <div className="text-sm font-semibold text-foreground">{p.rule}</div>
-                      <p className="text-sm text-muted-foreground">{p.detail}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className={`mt-4 p-4 rounded-xl text-center border ${report.isNumberSuitable ? "bg-emerald-950/25 border-emerald-800/40" : "bg-red-950/25 border-red-800/40"}`}>
-                <p className={`font-cinzel font-bold ${report.isNumberSuitable ? "text-emerald-400" : "text-red-400"}`}>
-                  {report.isNumberSuitable ? "This mobile number is suitable for you." : "This mobile number is not fully suitable — see the suggested numbers below."}
-                </p>
-              </div>
-            </Section>
-
-            {/* 15. SUGGESTED NUMBERS */}
-            {report.suggestions.length > 0 && (
-              <Section no={15} title="SUGGESTED NUMBERS (LAST SIX DIGITS)" colorClass={SECTION_COLORS[4]} clientName={name}>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Your operator prefix is kept intact and only the last six digits are re-designed so that the mobile total,
-                  internal pairs and repetition rules all work in your favour. Ask your operator for a number matching either pattern.
-                </p>
-                <div className="space-y-4">
-                  {report.suggestions.map((s, i) => (
-                    <div key={s.full} className="rounded-xl border border-primary/30 bg-primary/5 p-4 pdf-keep-together">
-                      <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-                        <div>
-                          <div className="text-[10px] uppercase tracking-wider text-primary/70 font-semibold">Suggestion {i + 1}</div>
-                          <div className="font-cinzel text-xl font-bold text-primary tracking-wider">
-                            <span className="text-muted-foreground">{s.prefix}</span>{s.lastSix}
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-xs text-muted-foreground">Total {s.total} → <span className="text-primary font-bold">{s.totalSingle}</span></div>
-                          <div className="text-xs text-emerald-400">{s.goodPairs} benefic • {s.neutralPairs} neutral pairs</div>
-                        </div>
-                      </div>
-                      <Bullet items={s.why} />
-                      <div className="flex gap-1.5 flex-wrap mt-3">
-                        {s.pairs.map((p, j) => (
-                          <span key={j} className={`text-xs px-2 py-0.5 rounded-full border ${
-                            p.type === "good" ? "border-emerald-700/50 text-emerald-400" : "border-amber-700/50 text-amber-400"
-                          }`}>{p.pair}</span>
+          /* 13 — Internal combinations */
+          if (report.bookPairReadings.length > 0) {
+            add(
+              "Internal Combinations",
+              <div className="mreport-stack">
+                {report.bookPairReadings.map((p) => (
+                  <Card key={p.pair} tone={tone(p.type)}>
+                    <div className="flex items-center gap-3 mb-2 flex-wrap">
+                      <div className="flex gap-1.5">
+                        {p.pair.split("").map((d, i) => (
+                          <DigitCircle key={i} d={d} size={32} />
                         ))}
                       </div>
+                      <h3 className="mreport-cardtitle">{p.title}</h3>
+                      <StatusTag tone={tone(p.type)} label={p.label} />
                     </div>
+                    <p style={{ margin: 0, fontSize: 13, color: "#4f4a36" }}>{p.text}</p>
+                  </Card>
+                ))}
+              </div>,
+              `Zeros excluded before pairing — pairs: ${report.digitPairs.join(" • ")}`
+            );
+          }
+
+          /* 14 — Last 4 */
+          if (report.last4) {
+            const l4 = report.last4;
+            add(
+              "Last 4 Digits — Deep Analysis",
+              <div className="mreport-stack">
+                <div className="flex justify-center gap-3">
+                  {l4.digits.split("").map((d, i) => (
+                    <DigitCircle key={i} d={d} size={46} />
                   ))}
                 </div>
-              </Section>
-            )}
+                {l4.checks.map((c, i) => (
+                  <Card key={i} tone={tone(c.status === "ok" ? "good" : c.status === "bad" ? "bad" : "neutral")}>
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
+                      {c.status === "ok" ? (
+                        <CheckCircle className="w-4 h-4" style={{ color: "var(--benefic)" }} />
+                      ) : c.status === "bad" ? (
+                        <XCircle className="w-4 h-4" style={{ color: "var(--malefic)" }} />
+                      ) : (
+                        <AlertTriangle className="w-4 h-4" style={{ color: "var(--neutral)" }} />
+                      )}
+                      <h3 className="mreport-cardtitle" style={{ fontSize: 14 }}>{c.title}</h3>
+                    </div>
+                    <p style={{ margin: 0, fontSize: 13, color: "#4f4a36" }}>{c.detail}</p>
+                    <p style={{ margin: "4px 0 0", fontSize: 12, color: "#8b8265", fontStyle: "italic" }}>{c.note}</p>
+                  </Card>
+                ))}
+                <Banner tone="gold">{l4.summary}</Banner>
+                <div className="print:hidden">
+                  <Link to="/last4-analyzer" className="mreport-btn mreport-btn--ghost">
+                    Open the standalone Last 4 Digits Analyzer →
+                  </Link>
+                </div>
+              </div>
+            );
+          }
 
-          </div>
-        )}
+          /* 15 — Points to remember */
+          add(
+            "Points to Remember — Rule Check",
+            <div className="mreport-stack">
+              {report.pointsToRemember.map((p, i) => (
+                <Card key={i} tone={p.status === "pass" ? "benefic" : p.status === "fail" ? "malefic" : "neutral"}>
+                  <div className="flex gap-3">
+                    {p.status === "pass" ? (
+                      <CheckCircle className="w-5 h-5 shrink-0" style={{ color: "var(--benefic)" }} />
+                    ) : p.status === "fail" ? (
+                      <XCircle className="w-5 h-5 shrink-0" style={{ color: "var(--malefic)" }} />
+                    ) : (
+                      <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: "var(--neutral)" }} />
+                    )}
+                    <div>
+                      <h3 className="mreport-cardtitle" style={{ fontSize: 14 }}>{p.rule}</h3>
+                      <p style={{ margin: "2px 0 0", fontSize: 13, color: "#4f4a36" }}>{p.detail}</p>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+              <Banner tone={report.isNumberSuitable ? "benefic" : "malefic"}>
+                {report.isNumberSuitable
+                  ? "This mobile number is suitable for you."
+                  : "This mobile number is not fully suitable — see the suggested numbers below."}
+              </Banner>
+            </div>
+          );
+
+          /* 16 — Suggested numbers */
+          if (report.suggestions.length > 0) {
+            add(
+              "Suggested Numbers (Last Six Digits)",
+              <div className="mreport-stack">
+                {report.suggestions.map((s, i) => (
+                  <Card key={s.full} tone="gold">
+                    <div className="flex items-start justify-between flex-wrap gap-3 mb-3">
+                      <div>
+                        <p className="mreport-cardlabel">Suggestion {i + 1}</p>
+                        <p className="mreport-serif" style={{ fontSize: 24, fontWeight: 700, margin: "4px 0 0", letterSpacing: "0.06em" }}>
+                          <span style={{ color: "#8b8265" }}>{s.prefix}</span>
+                          <span style={{ color: "var(--gold-deep)" }}>{s.lastSix}</span>
+                        </p>
+                      </div>
+                      <div style={{ textAlign: "right", fontSize: 12, color: "#77704f" }}>
+                        <div>Total {s.total} → <strong style={{ color: "var(--gold-deep)" }}>{s.totalSingle}</strong></div>
+                        <div style={{ color: "var(--benefic)" }}>{s.goodPairs} benefic • {s.neutralPairs} neutral pairs</div>
+                      </div>
+                    </div>
+                    <List items={s.why} />
+                    <div className="flex gap-2 flex-wrap mt-3">
+                      {s.pairs.map((p, j) => (
+                        <StatusTag key={j} tone={p.type === "good" ? "benefic" : "neutral"} label={p.pair} />
+                      ))}
+                    </div>
+                  </Card>
+                ))}
+              </div>,
+              "Your operator prefix stays intact — only the last six digits are re-designed"
+            );
+          }
+
+          /* 17 — What's next */
+          add(
+            "What's Next for You",
+            <div className="mreport-stack">
+              <div className="mreport-grid2">
+                {CROSS_SELL.map((c) => (
+                  <Card key={c.title} tone="gold">
+                    <h3 className="mreport-cardtitle">{c.title}</h3>
+                    <p style={{ margin: "8px 0 12px", fontSize: 13, color: "#4f4a36" }}>{c.desc}</p>
+                    <p className="mreport-serif" style={{ fontSize: 26, fontWeight: 700, color: "var(--gold-deep)", margin: "0 0 12px" }}>
+                      {c.price}{" "}
+                      {c.was && <span style={{ fontSize: 14, color: "#a09a85", textDecoration: "line-through" }}>{c.was}</span>}
+                    </p>
+                    <GoldButton href={c.url}>{c.cta} →</GoldButton>
+                  </Card>
+                ))}
+              </div>
+              <Card tone={report.isNumberSuitable ? "plain" : "gold"}>
+                <div className="flex items-center gap-2 flex-wrap mb-1">
+                  <h3 className="mreport-cardtitle">{LUCKY_NUMBER_OFFER.title}</h3>
+                  {!report.isNumberSuitable && <StatusTag tone="malefic" label="Recommended for you" />}
+                </div>
+                <p style={{ margin: "8px 0 12px", fontSize: 13, color: "#4f4a36" }}>{LUCKY_NUMBER_OFFER.desc}</p>
+                <GoldButton href={LUCKY_NUMBER_OFFER.url}>{LUCKY_NUMBER_OFFER.cta} →</GoldButton>
+              </Card>
+              <Card>
+                <p className="mreport-cardlabel" style={{ marginBottom: 10 }}>Stay Connected</p>
+                <p style={{ margin: "0 0 6px", fontSize: 13, color: "#4f4a36" }}>
+                  Follow {BRAND_LINKS.instagramHandle} for daily numerology.
+                </p>
+                <p style={{ margin: "0 0 14px", fontSize: 13, color: "#4f4a36" }}>
+                  Questions about this report? WhatsApp us: {BRAND_LINKS.whatsappDisplay}
+                </p>
+                <div className="flex gap-3 flex-wrap">
+                  <GoldButton href={BRAND_LINKS.instagram}>Instagram</GoldButton>
+                  <GoldButton href={BRAND_LINKS.whatsapp}>WhatsApp</GoldButton>
+                </div>
+              </Card>
+            </div>,
+            "Go deeper with Ank Darppan"
+          );
+
+          /* 18 — Referral + testimonials */
+          add(
+            "Referral & What Our Clients Say",
+            <div className="mreport-stack">
+              <Banner tone="gold">{REFERRAL_TEXT}</Banner>
+              <div className="mreport-stack">
+                {TESTIMONIALS.map((t) => (
+                  <Card key={t.author}>
+                    <p className="mreport-serif" style={{ margin: 0, fontSize: 15, fontStyle: "italic", color: "var(--ink)" }}>
+                      “{t.quote}”
+                    </p>
+                    <p style={{ margin: "8px 0 0", fontSize: 12, color: "#8b8265", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                      {t.author} · {t.city}
+                    </p>
+                  </Card>
+                ))}
+              </div>
+              <Card tone="gold" className="text-center">
+                <p style={{ margin: 0, fontSize: 22, letterSpacing: "0.2em", color: "var(--gold)" }}>★★★★★</p>
+                <p className="mreport-serif" style={{ margin: "8px 0 14px", fontSize: 16, fontWeight: 700, color: "var(--gold-deep)" }}>
+                  1000+ Reports Delivered · 5+ Years
+                </p>
+                <GoldButton href={BRAND_LINKS.whatsapp}>Talk to us on WhatsApp →</GoldButton>
+              </Card>
+            </div>
+          );
+
+          return (
+            <div id="mobile-rpt" ref={reportRef} className="mreport">
+              {/* COVER — page 1 */}
+              <ReportPage variant="cover" pageNumber={1} clientName={clientName} dob={dobFmt}>
+                <Logo className="mreport-coverlogo" />
+                <div className="mreport-arch">
+                  <img src={hanumanFull.url} alt="Hanuman Ji" />
+                </div>
+                <p className="mreport-eyebrow">Mobile Number Compatibility Report</p>
+                <h1 className="mreport-covername">{clientName}</h1>
+                <div className="flex justify-center gap-3 flex-wrap">
+                  <Pill>DOB {dobFmt}</Pill>
+                  <Pill>{report.mobileNumber}</Pill>
+                </div>
+                <div className="flex justify-center mt-6">
+                  <ScoreRing score={report.overallScore} size={172} label="Score" idSuffix="-cover" />
+                </div>
+                <div className="mreport-coverstats">
+                  <StatChip label="Moolank" value={report.moolank} />
+                  <StatChip label="Bhagyank" value={report.bhagyank} />
+                  <StatChip label="Mobile Total" value={report.mobileTotalSingle} />
+                </div>
+                <p className="mreport-tag-line">A personalised numerological analysis of your mobile number.</p>
+              </ReportPage>
+
+              {pages.map((p, i) => (
+                <ReportPage key={p.title} pageNumber={i + 2} clientName={clientName} dob={dobFmt}>
+                  <SectionTitle no={i + 1} title={p.title} subtitle={p.subtitle} />
+                  <div className="mreport-hairline" />
+                  {p.content}
+                </ReportPage>
+              ))}
+            </div>
+          );
+        })()}
       </main>
     </div>
   );
