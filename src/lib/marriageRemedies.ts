@@ -168,3 +168,19 @@ export const MARRIAGE_REMEDIES: Record<number, MarriageRemedy> = {
     itemUrl: "/shop/mars-remedy"
   }
 };
+
+export const DIMENSION_LABELS: Record<keyof MarriageDimensions, string> = {
+  emotional: "Emotional",
+  mental: "Mental",
+  physical: "Physical/Passion",
+  financial: "Financial",
+  communication: "Communication",
+  spiritual: "Spiritual"
+};
+
+export function getDimensionNarrative(dim: keyof MarriageDimensions, score: number): string {
+  if (score >= 80) return "Exceptional alignment and natural flow of energy in this area.";
+  if (score >= 60) return "Healthy and supportive interaction with minor adjustments needed.";
+  if (score >= 40) return "Moderate connection; requires conscious awareness and effort.";
+  return "Challenging area; needs focused remedies and better understanding.";
+}
