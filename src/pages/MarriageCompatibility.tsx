@@ -137,7 +137,7 @@ export default function MarriageCompatibility() {
           className="glass-gold rounded-2xl p-6 mb-8 print:hidden">
           {/* Person A */}
           <div className="mb-4">
-            <h3 className="font-cinzel text-xs font-bold text-primary mb-3 tracking-[0.15em]">♂ PARTNER A</h3>
+            <h3 className="font-cinzel text-xs font-bold text-[#B76E79] mb-3 tracking-[0.15em]">♂ PARTNER A</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <Label className="text-xs font-medium mb-1 block text-muted-foreground uppercase tracking-wider">Name</Label>
