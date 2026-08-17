@@ -1,0 +1,508 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Premium Mobile Number Compatibility report — design system.
+   Scoped entirely under .mreport so no other page/report is affected.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.mreport {
+  --ink: #1a1508;
+  --gold: #b8860b;
+  --gold-deep: #8a6508;
+  --gold-bright: #e7c871;
+  --ivory: #fbf8f1;
+  --card: #ffffff;
+  --line: #e8dfc9;
+  --benefic: #2e7d52;
+  --neutral: #c9821a;
+  --malefic: #c0392b;
+  --gold-grad: linear-gradient(135deg, #e7c871, #b8860b);
+
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.mreport h1,
+.mreport h2,
+.mreport h3,
+.mreport .mreport-serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* ── Page shell ─────────────────────────────────────────────────────────── */
+.mreport-page {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.mreport-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.mreport-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  transform: translate(-50%, -50%);
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mreport-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.mreport-header-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+}
+.mreport-header-dob {
+  color: #8b8265;
+}
+
+.mreport-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.mreport-brand {
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+.mreport-tagline {
+  color: #a09a85;
+}
+.mreport-pageno {
+  color: #a09a85;
+}
+
+/* ── Section head ───────────────────────────────────────────────────────── */
+.mreport-sectionhead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.mreport-medallion {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.14);
+}
+.mreport-h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.mreport-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #77704f;
+}
+.mreport-sectionhead + * {
+  margin-top: 0;
+}
+.mreport-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(184, 134, 11, 0));
+  margin: 10px 0 22px;
+}
+
+.mreport-intro {
+  font-size: 13px;
+  color: #5c563f;
+  margin: 0 0 18px;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.mreport-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.mreport-card--benefic {
+  border-left: 4px solid var(--benefic);
+}
+.mreport-card--neutral {
+  border-left: 4px solid var(--neutral);
+}
+.mreport-card--malefic {
+  border-left: 4px solid var(--malefic);
+}
+.mreport-card--gold {
+  border: 1px solid rgba(184, 134, 11, 0.4);
+  background: linear-gradient(180deg, #fffdf6, #fff);
+}
+.mreport-stack > * + * {
+  margin-top: 14px;
+}
+.mreport-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.mreport-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 640px) {
+  .mreport-grid2,
+  .mreport-grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mreport-cardtitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mreport-cardlabel {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+
+/* ── Bits ───────────────────────────────────────────────────────────────── */
+.mreport-tag {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.mreport-tag--benefic {
+  color: var(--benefic);
+  background: rgba(46, 125, 82, 0.08);
+}
+.mreport-tag--neutral {
+  color: var(--neutral);
+  background: rgba(201, 130, 26, 0.08);
+}
+.mreport-tag--malefic {
+  color: var(--malefic);
+  background: rgba(192, 57, 43, 0.08);
+}
+
+.mreport-digit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.12);
+}
+.mreport-digit--muted {
+  background: #efe9d8;
+  color: var(--gold-deep);
+}
+
+.mreport-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  background: #fffdf6;
+  font-size: 13px;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+
+.mreport-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(184, 134, 11, 0.25);
+}
+.mreport-btn--ghost {
+  background: #fff;
+  color: var(--gold-deep) !important;
+  border: 1px solid rgba(184, 134, 11, 0.45);
+  box-shadow: none;
+}
+
+.mreport-banner {
+  border-radius: 14px;
+  padding: 18px 22px;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 15px;
+  break-inside: avoid;
+}
+.mreport-banner--gold {
+  border: 2px solid var(--gold);
+  background: #fffdf6;
+  color: var(--gold-deep);
+}
+.mreport-banner--benefic {
+  border: 2px solid var(--benefic);
+  background: rgba(46, 125, 82, 0.06);
+  color: var(--benefic);
+}
+.mreport-banner--malefic {
+  border: 2px solid var(--malefic);
+  background: rgba(192, 57, 43, 0.06);
+  color: var(--malefic);
+}
+
+.mreport-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mreport-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: #4f4a36;
+}
+.mreport-list li + li {
+  margin-top: 7px;
+}
+.mreport-bullet {
+  color: var(--gold);
+  flex: 0 0 auto;
+}
+
+.mreport-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.mreport-row:last-child {
+  border-bottom: 0;
+}
+.mreport-row-label {
+  color: #77704f;
+}
+.mreport-row-val {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  color: var(--gold-deep);
+  text-align: right;
+}
+
+/* ── Score ring ─────────────────────────────────────────────────────────── */
+.mreport-ring {
+  position: relative;
+  display: inline-block;
+}
+.mreport-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.mreport-ring-value {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: var(--gold-deep);
+  line-height: 1;
+}
+.mreport-ring-value em {
+  font-style: normal;
+  font-size: 0.45em;
+  margin-left: 2px;
+}
+.mreport-ring-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8b8265;
+}
+
+.mreport-statchip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 92px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+.mreport-statchip-value {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--gold-deep);
+  line-height: 1;
+}
+.mreport-statchip-label {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b8265;
+}
+
+/* ── Cover ──────────────────────────────────────────────────────────────── */
+.mreport-cover {
+  padding: 0;
+  background: var(--ivory);
+}
+.mreport-cover .mreport-body {
+  margin: 14px;
+  padding: 30px 26px 26px;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  outline: 1px solid rgba(184, 134, 11, 0.35);
+  outline-offset: 5px;
+  text-align: center;
+}
+.mreport-cover .mreport-footer {
+  margin: 0 24px 16px;
+  border-top: 0;
+}
+.mreport-arch {
+  width: 210px;
+  height: 260px;
+  margin: 0 auto 18px;
+  border: 2px solid var(--gold);
+  border-radius: 105px 105px 14px 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffdf6, #f6efdd);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(184, 134, 11, 0.18);
+}
+.mreport-arch img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.mreport-eyebrow {
+  font-family: "Playfair Display", serif;
+  font-variant: small-caps;
+  font-size: 14px;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+.mreport-covername {
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 12px;
+  line-height: 1.15;
+}
+.mreport-tag-line {
+  font-size: 12.5px;
+  color: #77704f;
+  margin: 14px 0 0;
+}
+.mreport-coverstats {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.mreport-coverlogo {
+  width: 86px;
+  height: auto;
+  margin: 0 auto 14px;
+  display: block;
+}
+
+/* ── Print / PDF ────────────────────────────────────────────────────────── */
+@media print {
+  .mreport-page {
+    break-before: page;
+    page-break-before: always;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 15mm;
+    min-height: 297mm;
+  }
+  .mreport-page:first-child {
+    break-before: auto;
+    page-break-before: auto;
+  }
+  .mreport-card,
+  .mreport-banner,
+  .mreport-statchip {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
