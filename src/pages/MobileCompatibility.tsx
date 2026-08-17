@@ -744,14 +744,6 @@ export default function MobileCompatibility() {
                   </Card>
                 ))}
               </div>
-              <Card tone={report.isNumberSuitable ? "plain" : "gold"}>
-                <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <h3 className="mreport-cardtitle">{LUCKY_NUMBER_OFFER.title}</h3>
-                  {!report.isNumberSuitable && <StatusTag tone="malefic" label="Recommended for you" />}
-                </div>
-                <p style={{ margin: "8px 0 12px", fontSize: 13, color: "#4f4a36" }}>{LUCKY_NUMBER_OFFER.desc}</p>
-                <GoldButton href={LUCKY_NUMBER_OFFER.url}>{LUCKY_NUMBER_OFFER.cta} →</GoldButton>
-              </Card>
               <Card>
                 <p className="mreport-cardlabel" style={{ marginBottom: 10 }}>Stay Connected</p>
                 <p style={{ margin: "0 0 6px", fontSize: 13, color: "#4f4a36" }}>
