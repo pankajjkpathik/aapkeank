@@ -110,6 +110,28 @@ export async function exportReportPDF(
       } else {
         // Multi-page section: tile across pages
         const srcPageH = USABLE_H / scale; // height in source pixels per page
+
+        // Collect card boundaries (in source pixels) so slices never cut a card
+        const sectionTop = section.getBoundingClientRect().top;
+        const pxScale = canvas.width / section.scrollWidth;
+        const blocks = Array.from(
+          section.querySelectorAll(".mreport-card, .mreport-banner, .mreport-statchip")
+        ).map((el) => {
+          const r = (el as HTMLElement).getBoundingClientRect();
+          return { top: (r.top - sectionTop) * pxScale, bottom: (r.bottom - sectionTop) * pxScale };
+        });
+
+        // Given a proposed cut, pull it up to the top of any block it would split
+        const safeCut = (cut: number, from: number) => {
+          let best = cut;
+          for (const b of blocks) {
+            if (b.top < cut && b.bottom > cut && b.top > from + 20) {
+              best = Math.min(best, b.top);
+            }
+          }
+          return best;
+        };
+
         let srcY = 0;
         let firstSlice = true;
 
@@ -121,7 +143,10 @@ export async function exportReportPDF(
             drawFooter(pdf, pageNum);
           }
 
-          const sliceH = Math.min(srcPageH, imgH - srcY);
+          let sliceH = Math.min(srcPageH, imgH - srcY);
+          if (srcY + sliceH < imgH) {
+            sliceH = Math.max(safeCut(srcY + sliceH, srcY) - srcY, srcPageH * 0.25);
+          }
           const sliceCanvas = document.createElement("canvas");
           sliceCanvas.width = imgW;
           sliceCanvas.height = sliceH;
