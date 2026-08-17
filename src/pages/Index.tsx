@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import {
@@ -9,16 +9,23 @@ import {
   type FullReport, type Gender,
 } from "@/lib/numerology";
 import { Section, Bar, InfoRow, Bullet } from "@/components/ReportSection";
-import { FullGrid, MiniGrid } from "@/components/Grid";
+import { FullGrid, MiniGrid, PremiumHeroGrid } from "@/components/Grid";
+import {
+  ReportPage, SectionTitle, Card, StatusTag, DigitCircle, Pill, GoldButton,
+  Banner, List, Row, ScoreRing, StatChip, Logo,
+} from "@/components/mobile-report/ReportKit";
+import { LOSHU_REMEDY_CONFIG, LOSHU_YOGA_DESC, PRODUCT_STRIP } from "@/lib/loshuRemedies";
+import {
+  REMEDY_NOTE, BRAND_LINKS, CROSS_SELL, 
+  TESTIMONIALS, REFERRAL_TEXT,
+} from "@/lib/mobileRemedies";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { Sparkles, Download, Star, Sun, Moon, Loader2, Type, BookOpen, Gem, CalendarIcon } from "lucide-react";
-import { Smartphone } from "lucide-react";
-import { Heart } from "lucide-react";
+import { Sparkles, Download, Star, Sun, Moon, Loader2, Type, BookOpen, Gem, CalendarIcon, Smartphone, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
@@ -27,6 +34,7 @@ import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
 import hanumanFull from "@/assets/hanuman-ji-full.png.asset.json";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
+
 
 const PLANET_GRAD: Record<number, string> = {
   1: "from-yellow-500 to-orange-500", 2: "from-slate-400 to-blue-400", 3: "from-yellow-400 to-amber-500",
