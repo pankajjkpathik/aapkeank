@@ -281,7 +281,7 @@ export default function MarriageCompatibility() {
           </div>
 
           {err && <p className="text-sm text-destructive mb-3">{err}</p>}
-          <Button className="w-full gap-2 text-base py-5 bg-gradient-to-r from-primary to-gold-dim hover:brightness-110 text-primary-foreground font-cinzel tracking-wider"
+          <Button className="w-full gap-2 text-base py-5 bg-gradient-to-r from-[#B76E79] to-[#8E4D57] hover:brightness-110 text-white font-cinzel tracking-wider shadow-lg shadow-[#B76E79]/20"
             onClick={generate}>
             <Heart className="w-4 h-4" /> Check Marriage Compatibility
           </Button>
