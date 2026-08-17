@@ -269,6 +269,30 @@ export default function Home() {
           </Button>
         </motion.div>
 
+        {/* PREVIEW BUTTONS - Visible only after report is generated */}
+        {report && (
+          <div className="flex flex-col sm:flex-row gap-3 mb-8 print:hidden">
+            <Button 
+              className="flex-1 gap-2 text-base py-6 bg-white border-2 border-primary/20 hover:bg-primary/5 text-primary font-cinzel tracking-wider shadow-sm"
+              variant="outline"
+              onClick={handleExportPDF}
+              disabled={exporting}
+            >
+              {exporting ? (
+                <><Loader2 className="w-5 h-5 animate-spin" /> Preparing Preview {exportPct}%</>
+              ) : (
+                <><BookOpen className="w-5 h-5" /> Preview Full A4 Report</>
+              )}
+            </Button>
+            <Button 
+              className="flex-1 gap-2 text-base py-6 bg-gradient-to-r from-primary to-gold-dim hover:brightness-110 text-primary-foreground font-cinzel tracking-wider shadow-lg"
+              onClick={() => window.open('https://ankdarppan.com/shop', '_blank')}
+            >
+              <Sparkles className="w-5 h-5" /> Order Premium Hardcopy
+            </Button>
+          </div>
+        )}
+
         {/* REPORT */}
         {report && (
           <div id="rpt" ref={reportRef} className="space-y-0">
