@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { LO_SHU_LAYOUT, type FullReport } from "@/lib/numerology";
+import { DigitCircle } from "./mobile-report/ReportKit";
 
 export function FullGrid({ report, showDefault = false }: { report: FullReport; showDefault?: boolean }) {
   const cols = ["THOUGHT", "WILL", "ACTION"];
@@ -31,22 +32,24 @@ export function FullGrid({ report, showDefault = false }: { report: FullReport; 
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: idx * 0.06, duration: 0.4 }}
-                className={`aspect-square rounded-xl border-2 flex flex-col items-center justify-center transition-all
+                className={`aspect-square rounded-xl border flex flex-col items-center justify-center transition-all
                   ${showDefault
-                    ? "border-border/30 bg-muted/20"
+                    ? "border-[#E8DFC9] bg-white shadow-sm"
                     : miss
-                      ? "border-dashed border-destructive/40 bg-destructive/5"
-                      : rep
-                        ? "border-primary/60 bg-primary/10 glow-gold"
-                        : "border-border/50 bg-card/50"
+                      ? "border-dashed border-[#C0392B]/30 bg-[#FBF8F1]"
+                      : "border-[#E8DFC9] bg-white shadow-sm"
                   }`}
               >
                 {showDefault ? (
-                  <span className="font-cinzel text-2xl font-bold text-muted-foreground/30">{n}</span>
+                  <span className="font-playfair text-2xl font-bold text-[#1A1508]/20">{n}</span>
                 ) : cnt > 0 ? (
-                  <span className="font-cinzel text-xl font-bold text-primary">{Array(cnt).fill(n).join("")}</span>
+                  <span className="flex gap-0.5">
+                     {Array.from({length: cnt}).map((_, i) => (
+                       <DigitCircle key={i} d={n} size={idx === 4 ? 40 : 34} />
+                     ))}
+                  </span>
                 ) : (
-                  <span className="font-cinzel text-sm text-muted-foreground/20">{n}</span>
+                  <span className="font-playfair text-sm text-[#1A1508]/10">{n}</span>
                 )}
               </motion.div>
             );
@@ -57,16 +60,39 @@ export function FullGrid({ report, showDefault = false }: { report: FullReport; 
   );
 }
 
+export function PremiumHeroGrid({ report }: { report: FullReport }) {
+  return (
+    <div className="grid grid-cols-3 gap-2 w-full max-w-[320px] mx-auto pdf-grid-block">
+      {LO_SHU_LAYOUT.flat().map((n) => {
+        const cnt = report.grid.counts[n];
+        const isMissing = report.grid.missing.includes(n);
+        return (
+          <div key={n} className={`aspect-square rounded-xl border flex items-center justify-center font-playfair font-bold text-xl
+            ${cnt > 0 ? "border-[#B8860B] bg-gradient-to-br from-[#FBF8F1] to-white shadow-sm" : "border-[#E8DFC9] bg-[#FBF8F1]/50 text-[#1A1508]/10"}`}>
+            {cnt > 0 ? (
+              <div className="flex gap-0.5">
+                {Array.from({length: cnt}).map((_, i) => (
+                  <DigitCircle key={i} d={n} size={32} />
+                ))}
+              </div>
+            ) : n}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function MiniGrid({ report, highlight }: { report: FullReport; highlight: number[] }) {
   return (
-    <div className="grid grid-cols-3 gap-1.5 w-48 mx-auto my-3 pdf-mini-grid pdf-keep-together">
+    <div className="grid grid-cols-3 gap-1.5 w-40 mx-auto my-3 pdf-mini-grid pdf-keep-together">
       {LO_SHU_LAYOUT.flat().map(n => {
         const cnt = report.grid.counts[n];
         const isH = highlight.includes(n);
         const isMissing = report.grid.missing.includes(n);
         return (
-          <div key={n} className={`aspect-square rounded-lg border-2 flex items-center justify-center font-cinzel font-bold text-base
-            ${isH && cnt > 0 ? "border-primary bg-primary/15 text-primary" : isH && isMissing ? "border-dashed border-destructive/40 bg-destructive/5 text-destructive/60" : "border-border/20 bg-muted/10 text-muted-foreground/20"}`}>
+          <div key={n} className={`aspect-square rounded-lg border flex items-center justify-center font-playfair font-bold text-sm
+            ${isH && cnt > 0 ? "border-[#B8860B] bg-[#B8860B]/10 text-[#B8860B]" : isH && isMissing ? "border-dashed border-[#C0392B]/40 bg-[#C0392B]/5 text-[#C0392B]/60" : "border-[#E8DFC9]/40 bg-[#FBF8F1]/50 text-[#1A1508]/10"}`}>
             {isH ? (cnt > 0 ? Array(cnt).fill(n).join("") : n) : ""}
           </div>
         );
