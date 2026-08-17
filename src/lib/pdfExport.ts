@@ -79,7 +79,7 @@ export async function exportReportPDF(
     const canvas = await html2canvas(section, {
       scale: 2,
       useCORS: true,
-      backgroundColor: "#ffffff",
+      backgroundColor: "#FBF8F1",
       logging: false,
       width: section.scrollWidth,
       height: section.scrollHeight,
