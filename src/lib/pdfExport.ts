@@ -9,7 +9,7 @@ const HEADER_H = 8;
 const FOOTER_H = 8;
 const USABLE_H = A4_H - MARGIN * 2 - HEADER_H - FOOTER_H;
 
-function drawHeader(pdf: jsPDF, clientName: string, dob: string) {
+function drawHeader(pdf: jsPDF, clientName: string, dob: string, isMarriage: boolean = false) {
   const y = MARGIN;
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(8);
@@ -18,14 +18,27 @@ function drawHeader(pdf: jsPDF, clientName: string, dob: string) {
   pdf.setFont("helvetica", "normal");
   pdf.setTextColor(139, 130, 101); // Muted color
   pdf.text(`DOB ${dob}`, A4_W - MARGIN, y + 4, { align: "right" });
-  pdf.setDrawColor(232, 223, 201); // --line color
+  
+  // Use rose color for marriage report hairline if specified
+  if (isMarriage) {
+    pdf.setDrawColor(183, 110, 121); // --rose color
+  } else {
+    pdf.setDrawColor(232, 223, 201); // --line color
+  }
+  
   pdf.setLineWidth(0.2);
   pdf.line(MARGIN, y + 6, A4_W - MARGIN, y + 6);
 }
 
-function drawFooter(pdf: jsPDF, pageNum: number) {
+function drawFooter(pdf: jsPDF, pageNum: number, isMarriage: boolean = false) {
   const y = A4_H - MARGIN + 4;
-  pdf.setDrawColor(232, 223, 201); // --line color
+  
+  if (isMarriage) {
+    pdf.setDrawColor(183, 110, 121); // --rose color
+  } else {
+    pdf.setDrawColor(232, 223, 201); // --line color
+  }
+  
   pdf.setLineWidth(0.2);
   pdf.line(MARGIN, y - 6, A4_W - MARGIN, y - 6);
   
@@ -56,6 +69,9 @@ export async function exportReportPDF(
   ) as HTMLElement[];
 
   if (sections.length === 0) return;
+
+  const isMarriage = sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.includes("MARRIAGE"));
+  const isLoshu = sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.includes("LOSHU"));
 
   let pageNum = 1;
 
@@ -106,8 +122,8 @@ export async function exportReportPDF(
       pdf.addImage(imgData, "JPEG", cx, cy, coverW, coverH);
     } else {
       // Regular page with header + footer
-      drawHeader(pdf, clientName, dob);
-      drawFooter(pdf, pageNum);
+      drawHeader(pdf, clientName, dob, isMarriage);
+      drawFooter(pdf, pageNum, isMarriage);
 
       const contentY = MARGIN + HEADER_H;
 
@@ -122,7 +138,7 @@ export async function exportReportPDF(
         const sectionTop = section.getBoundingClientRect().top;
         const pxScale = canvas.width / section.scrollWidth;
         const blocks = Array.from(
-          section.querySelectorAll(".mreport-card, .mreport-banner, .mreport-statchip")
+          section.querySelectorAll(".mreport-card, .mreport-banner, .mreport-statchip, .pdf-keep-together")
         ).map((el) => {
           const r = (el as HTMLElement).getBoundingClientRect();
           return { top: (r.top - sectionTop) * pxScale, bottom: (r.bottom - sectionTop) * pxScale };
@@ -146,8 +162,8 @@ export async function exportReportPDF(
           if (!firstSlice) {
             pdf.addPage();
             pageNum++;
-            drawHeader(pdf, clientName, dob);
-            drawFooter(pdf, pageNum);
+            drawHeader(pdf, clientName, dob, isMarriage);
+            drawFooter(pdf, pageNum, isMarriage);
           }
 
           let sliceH = Math.min(srcPageH, imgH - srcY);
@@ -173,6 +189,10 @@ export async function exportReportPDF(
     onProgress?.(Math.round(((i + 1) / sections.length) * 100));
   }
 
-  const filename = clientName.replace(/\s+/g, "_") + (sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.includes("LOSHU")) ? "_Loshu_Grid_Report.pdf" : "_Mobile_Compatibility_Report.pdf");
+  let suffix = "_Mobile_Compatibility_Report.pdf";
+  if (isMarriage) suffix = "_Marriage_Compatibility_Report.pdf";
+  else if (isLoshu) suffix = "_Loshu_Grid_Report.pdf";
+
+  const filename = clientName.replace(/\s+/g, "_") + suffix;
   pdf.save(filename);
 }
