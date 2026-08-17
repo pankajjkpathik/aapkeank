@@ -123,7 +123,7 @@ export default function MarriageCompatibility() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
-              <p className="text-primary/80 font-cinzel text-xs tracking-[0.4em] mb-2">VEDIC NUMEROLOGY</p>
+              <p className="text-[#B76E79]/80 font-cinzel text-xs tracking-[0.4em] mb-2 font-bold">VEDIC NUMEROLOGY</p>
               <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#B76E79] mb-2">Marriage Compatibility</h1>
               <p className="text-muted-foreground text-sm max-w-md mx-auto font-cormorant text-lg italic">
                 Discover the divine synergy between two souls
