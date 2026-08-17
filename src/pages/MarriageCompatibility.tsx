@@ -107,7 +107,7 @@ export default function MarriageCompatibility() {
             <Link to="/crystal-gem"><Button size="sm" variant="ghost" className="gap-1 text-muted-foreground hover:text-primary text-xs"><Gem className="w-3.5 h-3.5" /> Crystals</Button></Link>
             {report && (
               <Button size="sm" variant="outline" onClick={handleExportPDF} disabled={exporting}
-                className="gap-1.5 border-primary/30 text-primary hover:bg-primary/10">
+                className="gap-1.5 border-[hsl(var(--rose-gold))/30] text-[hsl(var(--rose-gold))] hover:bg-[hsl(var(--rose-gold))/10]">
                 {exporting ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {exportPct}%</> : <><Download className="w-3.5 h-3.5" /> PDF</>}
               </Button>
             )}
