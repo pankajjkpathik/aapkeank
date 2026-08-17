@@ -558,135 +558,134 @@ export default function MarriageCompatibility() {
               <div className="mt-3"><Bar pct={report.kuaScore} colorClass={report.kuaScore >= 70 ? "bg-emerald-500" : "bg-amber-500"} /></div>
             </Section>
 
-            {/* 7. LO SHU GRID COMPARISON */}
-            <Section no={7} title="LO SHU GRID COMPARISON" colorClass={SECTION_COLORS[6]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <h3 className="text-xs font-bold text-primary mb-2 uppercase tracking-wider font-cinzel text-center">{report.personA.name}'s Grid</h3>
-                  <MiniGrid report={{ grid: report.personA.grid, digits: report.personA.digits } as any} highlight={report.personA.grid.present} />
+            {/* 4. HARMONY PRESCRIPTIONS */}
+            <Section no={4} title="HARMONY PRESCRIPTIONS" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="space-y-8">
+                <p className="text-sm text-muted-foreground italic text-center mb-6">
+                  "Remedies are not just solutions; they are cosmic alignments to bridge the gaps between your combined energies."
+                </p>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {[report.personA, report.personB].map((p, idx) => {
+                    const remedy = MARRIAGE_REMEDIES[p.moolank];
+                    return (
+                      <div key={idx} className="p-6 rounded-2xl border border-[#B76E79]/20 bg-white/40 shadow-sm pdf-keep-together">
+                        <div className="flex items-center gap-3 mb-4">
+                           <div className="w-8 h-8 rounded-full bg-[#B76E79]/10 flex items-center justify-center text-[#B76E79]">
+                              {idx === 0 ? "A" : "B"}
+                           </div>
+                           <h5 className="font-cinzel text-xs font-bold text-[#1A1508] uppercase tracking-widest">{p.name}'s Remedy</h5>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div>
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Empowering Stone</span>
+                             <p className="text-sm font-medium text-[#1A1508]">{remedy.gemstone}</p>
+                             <p className="text-[10px] text-muted-foreground italic">To balance {remedy.planet} vibrations.</p>
+                          </div>
+                          <div>
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Sacred Rudraksha</span>
+                             <p className="text-sm font-medium text-[#1A1508]">{remedy.rudraksha}</p>
+                          </div>
+                          <div>
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Daily Alignment Practice</span>
+                             <p className="text-xs text-muted-foreground">{remedy.practice}</p>
+                          </div>
+                          <div className="pt-2">
+                             <span className="text-[10px] font-bold text-[#B76E79] uppercase tracking-wider block mb-1">Harmony Mantra</span>
+                             <p className="text-xs font-cinzel italic text-[#8E4D57]">"{remedy.mantra}"</p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-                <div>
-                  <h3 className="text-xs font-bold text-primary mb-2 uppercase tracking-wider font-cinzel text-center">{report.personB.name}'s Grid</h3>
-                  <MiniGrid report={{ grid: report.personB.grid, digits: report.personB.digits } as any} highlight={report.personB.grid.present} />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-800/40 text-center">
-                  <div className="text-xs font-bold text-emerald-400 mb-1 uppercase">Shared Numbers</div>
-                  <div className="text-lg font-cinzel font-bold text-emerald-400">{report.gridOverlap.shared.join(", ") || "None"}</div>
-                </div>
-                <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-800/40 text-center">
-                  <div className="text-xs font-bold text-amber-400 mb-1 uppercase">Only {report.personA.name}</div>
-                  <div className="text-lg font-cinzel font-bold text-amber-400">{report.gridOverlap.onlyA.join(", ") || "None"}</div>
-                </div>
-                <div className="p-3 rounded-xl bg-blue-950/30 border border-blue-800/40 text-center">
-                  <div className="text-xs font-bold text-blue-400 mb-1 uppercase">Only {report.personB.name}</div>
-                  <div className="text-lg font-cinzel font-bold text-blue-400">{report.gridOverlap.onlyB.join(", ") || "None"}</div>
-                </div>
-              </div>
-              <div className="mt-4">
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-muted-foreground">Grid Complement Score</span>
-                </div>
-                <Bar pct={report.gridOverlap.complement} colorClass={report.gridOverlap.complement >= 70 ? "bg-emerald-500" : report.gridOverlap.complement >= 50 ? "bg-amber-500" : "bg-red-500"} />
-                <p className="text-xs text-muted-foreground mt-1 text-center">How well you fill each other's missing number energies</p>
-              </div>
-            </Section>
 
-            {/* 8. FRIENDSHIP CHART */}
-            <Section no={8} title="NUMBER FRIENDSHIP CHART" colorClass={SECTION_COLORS[7]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr className="bg-muted/30">
-                      <th className="text-left p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">Aspect</th>
-                      <th className="text-center p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">{report.personA.name}</th>
-                      <th className="text-center p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">{report.personB.name}</th>
-                      <th className="text-center p-2.5 font-semibold text-primary/80 font-cinzel text-xs tracking-wider">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/30">
-                    {[
-                      { aspect: "Moolank", a: report.personA.moolank, b: report.personB.moolank, status: report.moolankRelation },
-                      { aspect: "Bhagyank", a: report.personA.bhagyank, b: report.personB.bhagyank, status: report.bhagyankRelation },
-                      { aspect: "Element", a: report.personA.element, b: report.personB.element, status: report.elementRelation },
-                      { aspect: "Kua Group", a: report.personA.kuaGroup, b: report.personB.kuaGroup, status: report.kuaMatch ? "match" : "mismatch" },
-                    ].map(row => (
-                      <tr key={row.aspect} className="hover:bg-muted/20 transition-colors">
-                        <td className="p-2.5 text-muted-foreground">{row.aspect}</td>
-                        <td className="p-2.5 text-center font-cinzel font-bold text-primary">{row.a}</td>
-                        <td className="p-2.5 text-center font-cinzel font-bold text-primary">{row.b}</td>
-                        <td className={`p-2.5 text-center font-bold text-xs uppercase ${
-                          row.status === "friendly" || row.status === "supportive" || row.status === "match" ? "text-emerald-400" :
-                          row.status === "enemy" || row.status === "destructive" || row.status === "mismatch" ? "text-red-400" : "text-amber-400"
-                        }`}>{row.status}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </Section>
-
-            {/* 9. WARNINGS */}
-            {report.warnings.length > 0 && (
-              <Section no={9} title="WARNINGS & CAUTIONS" colorClass={SECTION_COLORS[8]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-                <div className="space-y-2">
-                  {report.warnings.map((w, i) => (
-                    <div key={i} className="flex gap-3 p-3 rounded-xl bg-red-950/20 border border-red-800/30 pdf-keep-together">
-                      <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                      <p className="text-sm text-muted-foreground">{w}</p>
+                {/* Additional Combined Remedies */}
+                <div className="p-6 rounded-2xl bg-[#B76E79]/5 border border-[#B76E79]/10 pdf-keep-together">
+                  <h5 className="font-cinzel text-xs font-bold text-[#B76E79] uppercase tracking-[0.2em] mb-4 text-center underline underline-offset-8 decoration-[#B76E79]/30">
+                    Joint Vastu & Spiritual Prescriptions
+                  </h5>
+                  <div className="space-y-3">
+                    {report.moolankRelation === "enemy" || report.bhagyankRelation === "enemy" ? (
+                      <div className="flex gap-3 items-start">
+                        <CheckCircle className="w-4 h-4 text-[#B76E79] shrink-0 mt-0.5" />
+                        <p className="text-xs text-muted-foreground">Place a <span className="text-[#1A1508] font-medium italic">Budh Yantra</span> in the North-East zone of your shared living space to harmonize intellectual frequencies.</p>
+                      </div>
+                    ) : null}
+                    {!report.kuaMatch && (
+                      <div className="flex gap-3 items-start">
+                        <CheckCircle className="w-4 h-4 text-[#B76E79] shrink-0 mt-0.5" />
+                        <p className="text-xs text-muted-foreground">Synchronize sleeping directions by positioning the head towards the <span className="text-[#1A1508] font-medium italic">South</span> (balanced direction for both East/West groups).</p>
+                      </div>
+                    )}
+                    <div className="flex gap-3 items-start">
+                      <CheckCircle className="w-4 h-4 text-[#B76E79] shrink-0 mt-0.5" />
+                      <p className="text-xs text-muted-foreground">Dedicate 5 minutes each Friday evening to <span className="text-[#1A1508] font-medium italic">Gratitude Meditation</span> together to strengthen the Venusian bond.</p>
                     </div>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-            {/* 10. RECOMMENDATIONS & REMEDIES */}
-            <Section no={10} title="RECOMMENDATIONS & REMEDIES" colorClass={SECTION_COLORS[9]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <div className="space-y-2">
-                {report.recommendations.map((r, i) => (
-                  <div key={i} className="flex gap-3 p-3 rounded-xl bg-emerald-950/20 border border-emerald-800/30 pdf-keep-together">
-                    <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                    <p className="text-sm text-muted-foreground">{r}</p>
                   </div>
-                ))}
+                </div>
               </div>
             </Section>
 
-            {/* 11. ELEMENT CHART REFERENCE */}
-            <Section no={11} title="ELEMENT COMPATIBILITY REFERENCE" colorClass={SECTION_COLORS[10]} clientName={`${report.personA.name} & ${report.personB.name}`}>
-              <p className="text-sm text-muted-foreground mb-3">Reference chart showing how elements interact with each other:</p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
-                  <thead>
-                    <tr className="bg-muted/30">
-                      <th className="p-2 text-left font-cinzel text-xs text-primary/80"></th>
-                      {["Fire 🔥", "Water 💧", "Earth 🌍", "Air 💨"].map(e => (
-                        <th key={e} className="p-2 text-center font-cinzel text-xs text-primary/80">{e}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/30">
-                    {(["Fire", "Water", "Earth", "Air"] as const).map(row => (
-                      <tr key={row}>
-                        <td className="p-2 font-cinzel text-xs text-primary/80 font-semibold">{row} {row === "Fire" ? "🔥" : row === "Water" ? "💧" : row === "Earth" ? "🌍" : "💨"}</td>
-                        {(["Fire", "Water", "Earth", "Air"] as const).map(col => {
-                          const rel = ELEMENT_COMPAT[row]?.[col] || "neutral";
-                          return (
-                            <td key={col} className={`p-2 text-center text-xs font-semibold ${
-                              rel === "supportive" ? "text-emerald-400" : rel === "destructive" ? "text-red-400" : "text-amber-400"
-                            }`}>{rel === "supportive" ? "✓ Support" : rel === "destructive" ? "✗ Destruct" : "~ Neutral"}</td>
-                          );
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="mt-3 text-xs text-muted-foreground">
-                <p><span className="font-bold">Numbers by Element:</span> Fire (1,3,9) · Water (2,7) · Earth (5,6,8) · Air (4)</p>
+            {/* PAGE 5: FINAL VERDICT & BLESSING */}
+            <Section no={5} title="THE SOULMATE VERDICT" colorClass="bg-[#FBF8F1]" clientName={`${report.personA.name} & ${report.personB.name}`} isMarriage>
+              <div className="flex flex-col items-center py-8 text-center">
+                <div className="relative mb-10">
+                  <div className="absolute inset-0 animate-pulse-glow rounded-full bg-[#B76E79]/5 blur-3xl" />
+                  <div className="relative w-32 h-32 flex items-center justify-center">
+                     <div className="absolute inset-0 border-2 border-[#B76E79]/20 rounded-full animate-spin-[20s_linear_infinite]" />
+                     <Stars className="w-12 h-12 text-[#B76E79]" />
+                  </div>
+                </div>
+
+                <h3 className="font-cinzel text-2xl font-bold text-[#1A1508] mb-6 tracking-tight">
+                  {report.overallScore >= 75 ? "A Match Made in the Stars" :
+                   report.overallScore >= 60 ? "A Journey of Beautiful Harmony" :
+                   report.overallScore >= 50 ? "A Balanced Path of Growth" :
+                   "A Divine Learning Experience"}
+                </h3>
+
+                <div className="max-w-xl space-y-4 mb-10 text-sm text-muted-foreground leading-relaxed">
+                  <p>
+                    The union of <span className="text-[#B76E79] font-bold">{report.personA.name}</span> and <span className="text-[#B76E79] font-bold">{report.personB.name}</span> carries a combined frequency of <span className="text-[#1A1508] font-bold">{report.overallScore}%</span>. 
+                    In the eyes of Vedic Numerology, your relationship is a tapestry of strengths and opportunities for growth.
+                  </p>
+                  
+                  {report.overallScore < 60 ? (
+                    <p>
+                      While the path ahead may present challenges in {report.moolankRelation === 'enemy' ? 'personality' : 'destiny'} alignment, these are merely invitations to deepen your understanding. By embracing the remedies provided and focusing on your shared {calculateDimensions(report).spiritual > 60 ? 'spiritual' : 'emotional'} connection, you can transcend these limitations.
+                    </p>
+                  ) : (
+                    <p>
+                      Your natural synergy provides a powerful foundation for a lasting partnership. The alignment of your numbers suggests a path of mutual support, where each partner's presence magnifies the other's potential.
+                    </p>
+                  )}
+                  
+                  <p className="italic text-[#8E4D57]">
+                    "Love is not about being perfect, but about two imperfect souls embarking on a journey towards a shared light."
+                  </p>
+                </div>
+
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-[#B76E79]/20 to-transparent mb-10" />
+
+                <div className="space-y-4">
+                  <h4 className="font-cinzel text-xs font-bold text-[#B76E79] uppercase tracking-[0.4em]">Final Blessing</h4>
+                  <div className="p-8 rounded-3xl bg-white border border-[#B76E79]/10 shadow-xl shadow-[#B76E79]/5 relative">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FBF8F1] px-4 py-1 border border-[#B76E79]/20 rounded-full text-[8px] font-bold text-[#B76E79] uppercase tracking-[0.2em]">
+                      Aapke Ank
+                    </div>
+                    <p className="font-cormorant text-xl text-[#1A1508] italic leading-relaxed">
+                      "May the celestial energies that brought you together continue to guide your path. May your home be filled with the warmth of the Sun, the calm of the Moon, and the wisdom of the Heavens. Be each other's strength, each other's peace, and each other's home."
+                    </p>
+                    <div className="mt-6 font-cinzel text-xs font-bold text-[#B76E79] tracking-[0.3em] uppercase">
+                      — Team Ank Darppan
+                    </div>
+                  </div>
+                </div>
               </div>
             </Section>
+
           </div>
         )}
       </main>
