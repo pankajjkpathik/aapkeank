@@ -205,6 +205,8 @@ export default function MobileCompatibility() {
             ])
           ).sort((a, b) => a - b);
 
+          const idealTotals = report.idealTotals || [1, 3, 5, 6];
+
           type Page = { title: string; subtitle?: string; content: ReactNode };
           const pages: Page[] = [];
           const add = (title: string, content: ReactNode, subtitle?: string) => {
