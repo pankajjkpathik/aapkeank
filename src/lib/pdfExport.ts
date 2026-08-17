@@ -68,11 +68,12 @@ export async function exportReportPDF(
       pageNum++;
     }
 
-    // Temporarily force white background and dark text for capture
+    // Temporarily force styles for capture
     const origBg = section.style.background;
     const origColor = section.style.color;
-    section.style.background = "white";
-    section.style.color = "#1a1a1a";
+    // We keep the ivory background for the premium feel
+    section.style.background = "#FBF8F1";
+    section.style.color = "#1A1508";
     section.classList.add("pdf-capture-mode");
 
     const canvas = await html2canvas(section, {
