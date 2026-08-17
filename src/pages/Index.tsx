@@ -860,34 +860,37 @@ export default function Home() {
               </div>
             </Section>
 
-            {/* 34. ALL REMEDIES */}
-            <Section no={34} title="ALL REMEDIES" colorClass={SECTION_COLORS[33]} clientName={report.name}>
-              <div className="space-y-4">
-                <div className="glass-gold rounded-xl p-4">
-                  <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">General Remedies — Moolank {report.moolank}</h3>
-                  <p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">Donation: </span>{REPEATED_DATA[report.moolank]?.donation}</p>
-                  <p className="text-xs text-muted-foreground mt-1"><span className="font-semibold text-foreground">Health Focus: </span>{HEALTH_MOOLANK[report.moolank]?.areas}</p>
-                </div>
-                {report.grid.missing.length > 0 && (
+            {/* 34. ORIGINAL REMEDIES (Hidden from PDF, shown on screen for comparison or legacy) */}
+            <div className="print:hidden">
+              <Section no={34} title="ADDITIONAL VEDIC REMEDIES" colorClass={SECTION_COLORS[33]} clientName={report.name}>
+                <div className="space-y-4">
                   <div className="glass-gold rounded-xl p-4">
-                    <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">Missing Number Remedies</h3>
-                    {report.grid.missing.map(n => (
-                      <div key={n} className="mb-3">
-                        <div className="text-xs font-bold text-emerald-400 mb-1">Number {n} ({NUM_DATA[n]?.planet}):</div>
-                        <Bullet items={MISSING_DATA[n]?.remedies || []} color="text-emerald-500/60" />
-                      </div>
-                    ))}
+                    <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">General Remedies — Moolank {report.moolank}</h3>
+                    <p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">Donation: </span>{REPEATED_DATA[report.moolank]?.donation}</p>
+                    <p className="text-xs text-muted-foreground mt-1"><span className="font-semibold text-foreground">Health Focus: </span>{HEALTH_MOOLANK[report.moolank]?.areas}</p>
                   </div>
-                )}
-                <div className="glass-gold rounded-xl p-4">
-                  <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">Lucky Color & Number Remedies</h3>
-                  <p className="text-xs text-muted-foreground">Wear: <span className="font-bold text-primary">{report.lucky.luckyColors.join(", ")}</span></p>
-                  <p className="text-xs text-muted-foreground mt-1">Use: <span className="font-bold text-primary">{report.lucky.lucky.join(", ")}</span></p>
-                  <p className="text-xs text-muted-foreground mt-1">Avoid Colors: <span className="font-bold text-destructive/70">{report.lucky.unluckyColors.join(", ")}</span></p>
-                  <p className="text-xs text-muted-foreground mt-1">Avoid Numbers: <span className="font-bold text-destructive/70">{report.lucky.unlucky.join(", ")}</span></p>
+                  {report.grid.missing.length > 0 && (
+                    <div className="glass-gold rounded-xl p-4">
+                      <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">Missing Number Remedies</h3>
+                      {report.grid.missing.map(n => (
+                        <div key={n} className="mb-3">
+                          <div className="text-xs font-bold text-emerald-400 mb-1">Number {n} ({NUM_DATA[n]?.planet}):</div>
+                          <Bullet items={MISSING_DATA[n]?.remedies || []} color="text-emerald-500/60" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="glass-gold rounded-xl p-4">
+                    <h3 className="font-semibold text-primary mb-2 text-sm font-cinzel">Lucky Color & Number Remedies</h3>
+                    <p className="text-xs text-muted-foreground">Wear: <span className="font-bold text-primary">{report.lucky.luckyColors.join(", ")}</span></p>
+                    <p className="text-xs text-muted-foreground mt-1">Use: <span className="font-bold text-primary">{report.lucky.lucky.join(", ")}</span></p>
+                    <p className="text-xs text-muted-foreground mt-1">Avoid Colors: <span className="font-bold text-destructive/70">{report.lucky.unluckyColors.join(", ")}</span></p>
+                    <p className="text-xs text-muted-foreground mt-1">Avoid Numbers: <span className="font-bold text-destructive/70">{report.lucky.unlucky.join(", ")}</span></p>
+                  </div>
                 </div>
-              </div>
-            </Section>
+              </Section>
+            </div>
+
 
             <div className="print:hidden text-center py-8">
               <Button onClick={handleExportPDF} disabled={exporting}
