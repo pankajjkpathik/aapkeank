@@ -354,65 +354,78 @@ export default function Home() {
 
 
 
-            {/* 1. DEFAULT LO-SHU GRID */}
-            <Section no={1} title="DEFAULT LO-SHU GRID" colorClass={SECTION_COLORS[0]} clientName={report.name}>
-              <p className="text-xs text-muted-foreground mb-3 text-center">Standard Lo Shu Grid showing positions of numbers 1–9</p>
-              <FullGrid report={report} showDefault />
-            </Section>
-
-            {/* 2. LO-SHU GRID */}
-            <Section no={2} title="LO-SHU GRID" colorClass={SECTION_COLORS[1]} clientName={report.name}>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <FullGrid report={report} />
-                  <div className="flex gap-3 mt-2 text-xs text-muted-foreground">
-                    <div className="flex items-center gap-1"><div className="w-3 h-3 rounded border-2 border-primary bg-primary/10" /><span>Present</span></div>
-                    <div className="flex items-center gap-1"><div className="w-3 h-3 rounded border-2 border-dashed border-destructive/40" /><span>Missing</span></div>
-                  </div>
-                  <div className="mt-2 p-2 glass rounded text-xs text-muted-foreground">
-                    Extracted digits: {report.digits.join(" · ")}
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <InfoRow label="BHAGYANK" val={report.bhagyank} />
-                  <InfoRow label="MOOLANK" val={report.moolank} />
-                  <InfoRow label="KUA NUMBER (MALE)" val={report.kuaMale} />
-                  <InfoRow label="KUA NUMBER (FEMALE)" val={report.kuaFemale} />
-                  <div className="mt-3 space-y-1.5">
-                    {planeRows.map(p => (
-                      <div key={p.key}>
-                        <div className="flex justify-between text-xs mb-0.5">
-                          <span className="text-muted-foreground">{p.label.replace(" PLANE", "").replace(" OUTLOOK ACTION", "Action")} Plane</span>
-                        </div>
-                        <Bar pct={p.pct} colorClass={PLANE_COLORS[p.key].bar} />
-                      </div>
-                    ))}
-                  </div>
+            {/* LOSHU SECTIONS WRAPPED FOR PDF */}
+            <ReportPage pageNumber={5} clientName={report.name} dob={report.dob.split("-").reverse().join("-")}>
+              <SectionTitle no={4} title="YOUR LO SHU GRID" />
+              <div className="flex flex-col items-center gap-6">
+                <FullGrid report={report} />
+                <div className="grid grid-cols-3 gap-4 w-full">
+                  <StatChip label="Driver" value={report.moolank} />
+                  <StatChip label="Conductor" value={report.bhagyank} />
+                  <StatChip label="Kua" value={report.gender === "male" ? report.kuaMale : report.kuaFemale} />
                 </div>
               </div>
-            </Section>
+            </ReportPage>
 
-            {/* 3-10. PLANES */}
-            {planeRows.map((p, idx) => {
-              const c = PLANE_COLORS[p.key];
-              const combo = p.presentStr;
-              return (
-                <Section key={p.key} no={idx + 3} title={p.label} colorClass={SECTION_COLORS[idx + 2]} clientName={report.name}>
-                  <MiniGrid report={report} highlight={p.nums} />
-                  <div className={`rounded-xl border p-4 mb-3 pdf-keep-together ${p.pct === 100 ? "bg-emerald-950/30 border-emerald-800/40" : p.pct === 0 ? "bg-red-950/30 border-red-800/40" : "bg-muted/20 border-border/30"}`}>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-                      <span className="font-medium text-foreground">Your {p.label.replace(" OUTLOOK", "")} ({p.nums.join("-")}) numbers: </span>
-                      <span className="font-cinzel font-bold text-primary">{combo || "(none present)"}</span>
-                    </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-                    <div className="mt-3">
-                      <Bar pct={p.pct} colorClass={c.bar} />
-                      <p className="text-xs font-semibold text-foreground mt-1">Your {p.label} has {p.pct}% Weightage.</p>
+            <ReportPage pageNumber={6} clientName={report.name} dob={report.dob.split("-").reverse().join("-")}>
+              <SectionTitle no={5} title="CORE NUMBER ANALYSIS" />
+              <div className="mreport-stack">
+                <Card tone="gold">
+                  <h3 className="mreport-cardtitle">Driver (Moolank) {report.moolank}</h3>
+                  <Row label="Planet" val={NUM_DATA[report.moolank].planet} />
+                  <Row label="Element" val={NUM_DATA[report.moolank].element} />
+                  <p className="text-xs text-muted-foreground mt-2">{NUM_DATA[report.moolank].meaning}</p>
+                </Card>
+                <Card tone="gold">
+                  <h3 className="mreport-cardtitle">Conductor (Bhagyank) {report.bhagyank}</h3>
+                  <Row label="Planet" val={NUM_DATA[report.bhagyank].planet} />
+                  <Row label="Element" val={NUM_DATA[report.bhagyank].element} />
+                  <p className="text-xs text-muted-foreground mt-2">{NUM_DATA[report.bhagyank].meaning}</p>
+                </Card>
+              </div>
+            </ReportPage>
+
+            <ReportPage pageNumber={7} clientName={report.name} dob={report.dob.split("-").reverse().join("-")}>
+              <SectionTitle no={6} title="NUMBER BY NUMBER ANALYSIS" />
+              <div className="mreport-stack">
+                {[1,2,3,4,5,6,7,8,9].map(n => (
+                  <Card key={n} tone={report.grid.counts[n] > 0 ? "benefic" : "malefic"} className="pdf-keep-together">
+                    <div className="flex items-center gap-3 mb-2">
+                      <DigitCircle d={n} size={30} />
+                      <h3 className="mreport-cardtitle text-sm">{NUM_DATA[n].planet}</h3>
+                      <StatusTag tone={report.grid.counts[n] > 0 ? (report.grid.counts[n] > 1 ? "neutral" : "benefic") : "malefic"} 
+                        label={report.grid.counts[n] > 0 ? (report.grid.counts[n] > 1 ? "Repeated" : "Present") : "Missing"} />
                     </div>
-                  </div>
-                </Section>
-              );
-            })}
+                    <p className="text-[11px] leading-relaxed">
+                      {report.grid.counts[n] === 0 ? MISSING_DATA[n].effects[0] : (report.grid.counts[n] === 1 ? NUM_DATA[n].times1 : NUM_DATA[n].times2plus)}
+                    </p>
+                  </Card>
+                ))}
+              </div>
+            </ReportPage>
+
+            <ReportPage pageNumber={8} clientName={report.name} dob={report.dob.split("-").reverse().join("-")}>
+              <SectionTitle no={7} title="PLANES & ARROWS" />
+              <div className="mreport-stack">
+                {planeRows.map(p => {
+                  const isYoga = p.nums.every(n => report.grid.counts[n] > 0);
+                  const isMissing = p.nums.every(n => report.grid.counts[n] === 0);
+                  return (
+                    <Card key={p.key} tone={isYoga ? "benefic" : isMissing ? "malefic" : "plain"} className="pdf-keep-together">
+                      <div className="flex justify-between items-center mb-2">
+                        <h3 className="mreport-cardtitle text-sm">{p.label}</h3>
+                        <StatusTag tone={isYoga ? "benefic" : isMissing ? "malefic" : "neutral"} label={isYoga ? "Arrow of Strength" : isMissing ? "Arrow of Weakness" : "Partial Plane"} />
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <MiniGrid report={report} highlight={p.nums} />
+                        <p className="text-[11px] flex-1">{LOSHU_YOGA_DESC[p.nums.join("-")] || p.desc}</p>
+                      </div>
+                    </Card>
+                  );
+                })}
+              </div>
+            </ReportPage>
+
 
             {/* 11. LUCKY & UNLUCKY NUMBER */}
             <Section no={11} title="LUCKY & UNLUCKY NUMBER" colorClass={SECTION_COLORS[10]} clientName={report.name}>
