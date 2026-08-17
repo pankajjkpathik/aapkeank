@@ -173,5 +173,6 @@ export async function exportReportPDF(
     onProgress?.(Math.round(((i + 1) / sections.length) * 100));
   }
 
-  pdf.save(`${clientName.replace(/\s+/g, "_")}_Mobile_Compatibility_Report.pdf`);
+  const filename = clientName.replace(/\s+/g, "_") + (sections.some(s => s.getAttribute("data-pdf-section") === "cover" && s.textContent?.includes("LOSHU")) ? "_Loshu_Grid_Report.pdf" : "_Mobile_Compatibility_Report.pdf");
+  pdf.save(filename);
 }
