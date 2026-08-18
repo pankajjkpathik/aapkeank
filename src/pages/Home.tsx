@@ -205,7 +205,7 @@ export default function Home() {
                 <Sparkles className="w-8 h-8 text-primary animate-pulse-glow" />
               </div>
               <p className="text-primary font-cinzel text-[10px] sm:text-xs tracking-[0.6em] mb-3 uppercase font-bold">Vedic Numerology Experts</p>
-              <h1 className="font-cinzel text-4xl sm:text-6xl font-black text-primary mb-4 leading-tight tracking-tight drop-shadow-sm">Ank Darppan</h1>
+              {/* Removed ank darppan front text */}
               <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto mb-6" />
               <p className="text-secondary/90 max-w-lg mx-auto font-cormorant text-xl sm:text-2xl leading-relaxed italic font-medium">
                 "Unlock the ancient wisdom of numbers. Discover your destiny through the cosmic mirror of 
