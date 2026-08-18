@@ -92,9 +92,9 @@ export default function Home() {
     <div className="min-h-screen bg-background relative">
       {/* Ambient glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px] animate-float opacity-30" />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-accent/10 rounded-full blur-[100px] animate-float opacity-30" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-primary/[0.03] rounded-full blur-[150px]" />
+        <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] animate-float opacity-50" />
+        <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-accent/20 rounded-full blur-[100px] animate-float opacity-50" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-primary/[0.05] rounded-full blur-[150px]" />
         
         {/* Sacred Geometry Pattern Background */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
@@ -165,9 +165,9 @@ export default function Home() {
               alt="Vedic Numerology" 
               className="w-full h-full object-cover"
             />
-            {/* Soft overlays for premium feel */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-background/90" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.3)_100%)]" />
+            {/* Soft overlays for readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-background" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(255,255,255,0.2)_100%)]" />
             
             {/* Animated particles/stars overlay */}
             <div className="absolute inset-0 pointer-events-none">
@@ -199,15 +199,15 @@ export default function Home() {
               initial={{ y: 20, opacity: 0 }} 
               animate={{ y: 0, opacity: 1 }} 
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="glass-gold px-8 py-10 rounded-3xl backdrop-blur-md border border-white/20 shadow-2xl max-w-2xl"
+              className="glass px-8 py-10 rounded-3xl backdrop-blur-xl border border-primary/20 shadow-2xl max-w-2xl"
             >
               <div className="w-16 h-16 mx-auto mb-6 rounded-full border border-primary/40 bg-background/30 flex items-center justify-center shadow-[0_0_20px_rgba(184,134,11,0.2)]">
                 <Sparkles className="w-8 h-8 text-primary animate-pulse-glow" />
               </div>
               <p className="text-primary font-cinzel text-[10px] sm:text-xs tracking-[0.6em] mb-3 uppercase font-bold">Vedic Numerology Experts</p>
-              <h1 className="font-cinzel text-4xl sm:text-6xl font-bold text-gradient-gold mb-4 leading-tight">Ank Darppan</h1>
+              <h1 className="font-cinzel text-4xl sm:text-6xl font-black text-primary mb-4 leading-tight tracking-tight drop-shadow-sm">Ank Darppan</h1>
               <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto mb-6" />
-              <p className="text-foreground/90 max-w-lg mx-auto font-cormorant text-xl sm:text-2xl leading-relaxed italic">
+              <p className="text-secondary/90 max-w-lg mx-auto font-cormorant text-xl sm:text-2xl leading-relaxed italic font-medium">
                 "Unlock the ancient wisdom of numbers. Discover your destiny through the cosmic mirror of 
                 <span className="text-primary font-bold not-italic"> Vedic Numerology</span>."
               </p>
