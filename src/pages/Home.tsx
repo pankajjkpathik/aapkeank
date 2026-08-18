@@ -82,7 +82,7 @@ const SERVICES = [
 ];
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
 
   async function handleLogout() {
     await supabase.auth.signOut();
@@ -120,11 +120,13 @@ export default function Home() {
                     <User className="w-3.5 h-3.5" /> Account
                   </Button>
                 </Link>
-                <Link to="/admin">
-                  <Button size="sm" variant="ghost" className="gap-1.5 text-muted-foreground hover:text-primary text-xs">
-                    <Shield className="w-3.5 h-3.5" /> Admin
-                  </Button>
-                </Link>
+                {isAdmin && (
+                  <Link to="/admin">
+                    <Button size="sm" variant="ghost" className="gap-1.5 text-muted-foreground hover:text-primary text-xs">
+                      <Shield className="w-3.5 h-3.5" /> Admin
+                    </Button>
+                  </Link>
+                )}
                 <Button size="sm" variant="ghost" onClick={handleLogout} className="gap-1.5 text-muted-foreground hover:text-primary text-xs">
                   <LogOut className="w-3.5 h-3.5" /> Logout
                 </Button>
@@ -132,7 +134,7 @@ export default function Home() {
             ) : (
               <Link to="/login">
                 <Button size="sm" variant="outline" className="gap-1.5 border-primary/30 text-primary hover:bg-primary/10 text-xs font-cinzel">
-                  <Shield className="w-3.5 h-3.5" /> Admin Login
+                  <User className="w-3.5 h-3.5" /> Login
                 </Button>
               </Link>
             )}

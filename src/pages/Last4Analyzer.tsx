@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { analyzeLast4, type Last4Analysis } from "@/lib/last4Analyzer";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,13 @@ export default function Last4Analyzer() {
   const [err, setErr] = useState("");
   const [result, setResult] = useState<Last4Analysis | null>(null);
 
-  function run() {
+  async function run() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      setErr("Please login to use the Advanced Mobile Analyzer.");
+      return;
+    }
+
     try {
       setResult(analyzeLast4(digits));
       setErr("");
