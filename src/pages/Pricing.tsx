@@ -141,17 +141,21 @@ export default function Pricing() {
                   ))}
                 </div>
 
-                <Link to="/login?redirect=pricing" className="w-full">
+                <div className="w-full">
                   <Button 
                     variant={plan.buttonVariant}
                     className={cn(
                       "w-full py-6 font-cinzel tracking-widest uppercase transition-all duration-300",
                       plan.popular ? "bg-gradient-to-r from-primary to-gold-dim hover:brightness-110" : "hover:bg-primary/10"
                     )}
+                    onClick={() => {
+                      // Redirecting to contact for manual activation as per India region context
+                      window.open(`https://wa.me/919999999999?text=I'm interested in the ${plan.name} plan for Ank Darppan`, '_blank');
+                    }}
                   >
-                    Get Started
+                    Select Plan
                   </Button>
-                </Link>
+                </div>
               </Card>
             </motion.div>
           ))}
