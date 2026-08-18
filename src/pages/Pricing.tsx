@@ -1,7 +1,11 @@
-import { motion } from "framer-motion";
-import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft, X, User, Mail, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Link, useNavigate } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { useAuth } from "@/components/AuthProvider";
