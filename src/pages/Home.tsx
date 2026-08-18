@@ -190,6 +190,8 @@ export default function Home() {
                   }}
                 />
               ))}
+            </div>
+
             {/* CTA Overlay */}
             <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 sm:pb-20 px-6">
               <motion.div 
