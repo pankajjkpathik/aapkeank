@@ -87,18 +87,41 @@ export default function Pricing() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [selectedPlan, setSelectedPlan] = useState<typeof PLANS[0] | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: user?.email || "",
+    paymentPreference: "upi"
+  });
 
-  const handleSelectPlan = async (plan: typeof PLANS[0]) => {
+  const handleSelectPlan = (plan: typeof PLANS[0]) => {
     if (!user) {
       navigate("/login?redirect=pricing");
       return;
     }
+    setSelectedPlan(plan);
+    setFormData(prev => ({ ...prev, email: user.email || "" }));
+  };
 
+  const handleSubmitRequest = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user || !selectedPlan) return;
+
+    setIsSubmitting(true);
     try {
+      // Update profile name if provided and not already set
+      if (formData.name) {
+        await supabase
+          .from("profiles")
+          .update({ full_name: formData.name } as any)
+          .eq("id", user.id);
+      }
+
       // Create a pending subscription request
       const { error } = await supabase.from("subscriptions" as any).upsert({
         user_id: user.id,
-        plan_type: plan.name.toLowerCase(),
+        plan_type: selectedPlan.name.toLowerCase(),
         status: 'pending',
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id' });
@@ -107,17 +130,22 @@ export default function Pricing() {
 
       toast({
         title: "Request Received",
-        description: "Your subscription request is pending. Please complete payment via WhatsApp.",
+        description: `Your ${selectedPlan.name} plan request has been submitted.`,
       });
 
-      // Redirect to WhatsApp for manual activation
-      window.open(`https://wa.me/919999999999?text=I've requested the ${plan.name} plan for Ank Darppan (Email: ${user.email})`, '_blank');
+      // Redirect to WhatsApp for manual activation with all details
+      const message = `Namaste! I've requested the ${selectedPlan.name} plan for Ank Darppan.\n\nDetails:\nName: ${formData.name}\nEmail: ${formData.email}\nPayment Preference: ${formData.paymentPreference.toUpperCase()}`;
+      window.open(`https://wa.me/919999999999?text=${encodeURIComponent(message)}`, '_blank');
+      
+      setSelectedPlan(null);
     } catch (err: any) {
       toast({
         variant: "destructive",
         title: "Error",
         description: err.message,
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
