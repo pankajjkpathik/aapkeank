@@ -37,8 +37,14 @@ export default function CrystalGemPage() {
     if (!report || !reportRef.current) return;
 
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) {
-      setErr("Please login to download the premium PDF report.");
+    const { data: subscription } = await supabase
+      .from('subscriptions')
+      .select('status')
+      .eq('user_id', session?.user?.id)
+      .single();
+
+    if (!session || subscription?.status !== 'active') {
+      setErr("Please subscribe to download the premium PDF report.");
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
