@@ -145,23 +145,63 @@ export default function Home() {
       <main className="max-w-6xl mx-auto px-4 py-6 relative z-10">
         {/* HERO */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative rounded-3xl overflow-hidden mb-12"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="relative rounded-[2.5rem] overflow-hidden mb-12 shadow-2xl border border-primary/20"
         >
-          <img src={heroBg} alt="Vedic Numerology" className="w-full h-64 sm:h-80 object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
+          {/* Main Background Image */}
+          <div className="relative h-[400px] sm:h-[500px]">
+            <img 
+              src={heroAsset.url} 
+              alt="Vedic Numerology" 
+              className="w-full h-full object-cover"
+            />
+            {/* Soft overlays for premium feel */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-background/90" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.3)_100%)]" />
+            
+            {/* Animated particles/stars overlay */}
+            <div className="absolute inset-0 pointer-events-none">
+              {[...Array(20)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-1 h-1 bg-primary/40 rounded-full"
+                  style={{
+                    top: `${Math.random() * 100}%`,
+                    left: `${Math.random() * 100}%`,
+                  }}
+                  animate={{
+                    opacity: [0.2, 1, 0.2],
+                    scale: [1, 1.5, 1],
+                  }}
+                  transition={{
+                    duration: 3 + Math.random() * 4,
+                    repeat: Infinity,
+                    delay: Math.random() * 5,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Content Overlay */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
-              <div className="w-20 h-20 mx-auto mb-4 rounded-full border-2 border-primary/40 bg-background/50 backdrop-blur-sm flex items-center justify-center">
-                <Sparkles className="w-10 h-10 text-primary animate-pulse-glow" />
+            <motion.div 
+              initial={{ y: 20, opacity: 0 }} 
+              animate={{ y: 0, opacity: 1 }} 
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="glass-gold px-8 py-10 rounded-3xl backdrop-blur-md border border-white/20 shadow-2xl max-w-2xl"
+            >
+              <div className="w-16 h-16 mx-auto mb-6 rounded-full border border-primary/40 bg-background/30 flex items-center justify-center shadow-[0_0_20px_rgba(184,134,11,0.2)]">
+                <Sparkles className="w-8 h-8 text-primary animate-pulse-glow" />
               </div>
-              <p className="text-primary/80 font-cinzel text-xs tracking-[0.5em] mb-2">VEDIC NUMEROLOGY</p>
-              <h1 className="font-cinzel text-3xl sm:text-5xl font-bold text-gradient-gold mb-3">Ank Darppan</h1>
-              <p className="text-muted-foreground max-w-lg mx-auto font-cormorant text-lg sm:text-xl">
-                Unlock the ancient wisdom of numbers. Discover your destiny through 
-                <span className="text-primary"> Vedic Numerology</span>.
+              <p className="text-primary font-cinzel text-[10px] sm:text-xs tracking-[0.6em] mb-3 uppercase font-bold">Vedic Numerology Experts</p>
+              <h1 className="font-cinzel text-4xl sm:text-6xl font-bold text-gradient-gold mb-4 leading-tight">Ank Darppan</h1>
+              <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto mb-6" />
+              <p className="text-foreground/90 max-w-lg mx-auto font-cormorant text-xl sm:text-2xl leading-relaxed italic">
+                "Unlock the ancient wisdom of numbers. Discover your destiny through the cosmic mirror of 
+                <span className="text-primary font-bold not-italic"> Vedic Numerology</span>."
               </p>
             </motion.div>
           </div>
