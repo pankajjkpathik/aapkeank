@@ -2,8 +2,11 @@ import { motion } from "framer-motion";
 import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import { useAuth } from "@/components/AuthProvider";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const PLANS = [
   {
