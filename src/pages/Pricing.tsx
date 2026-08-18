@@ -332,6 +332,115 @@ export default function Pricing() {
         </div>
       </main>
 
+      {/* Checkout Modal */}
+      <AnimatePresence>
+        {selectedPlan && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedPlan(null)}
+              className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-lg overflow-hidden"
+            >
+              <Card className="border-2 border-primary/30 shadow-2xl bg-card">
+                <div className="p-6 border-b border-border/30 flex items-center justify-between bg-muted/30">
+                  <div>
+                    <h2 className="font-cinzel text-xl font-bold tracking-wider">Complete Request</h2>
+                    <p className="text-sm text-muted-foreground font-cormorant italic">Plan: {selectedPlan.name} ({selectedPlan.price})</p>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => setSelectedPlan(null)}>
+                    <X className="w-5 h-5" />
+                  </Button>
+                </div>
+
+                <form onSubmit={handleSubmitRequest} className="p-8 space-y-6">
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name" className="font-cinzel text-xs tracking-widest uppercase">Full Name</Label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                        <Input
+                          id="name"
+                          placeholder="Enter your name"
+                          className="pl-10"
+                          value={formData.name}
+                          onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="email" className="font-cinzel text-xs tracking-widest uppercase">Email Address</Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                        <Input
+                          id="email"
+                          type="email"
+                          disabled
+                          className="pl-10 bg-muted/20"
+                          value={formData.email}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <Label className="font-cinzel text-xs tracking-widest uppercase">Payment Preference</Label>
+                      <RadioGroup 
+                        value={formData.paymentPreference} 
+                        onValueChange={(val) => setFormData(prev => ({ ...prev, paymentPreference: val }))}
+                        className="grid grid-cols-2 gap-4"
+                      >
+                        <div>
+                          <RadioGroupItem value="upi" id="upi" className="peer sr-only" />
+                          <Label
+                            htmlFor="upi"
+                            className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                          >
+                            <CreditCard className="mb-2 h-6 w-6" />
+                            <span className="font-cinzel text-[10px] tracking-widest uppercase">UPI / GPay</span>
+                          </Label>
+                        </div>
+                        <div>
+                          <RadioGroupItem value="card" id="card" className="peer sr-only" />
+                          <Label
+                            htmlFor="card"
+                            className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                          >
+                            <CreditCard className="mb-2 h-6 w-6" />
+                            <span className="font-cinzel text-[10px] tracking-widest uppercase">Cards / Bank</span>
+                          </Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+                  </div>
+
+                  <div className="pt-4">
+                    <Button 
+                      type="submit" 
+                      className="w-full py-6 font-cinzel tracking-[0.2em] uppercase text-sm"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? "Submitting..." : "Submit & Pay on WhatsApp"}
+                    </Button>
+                    <p className="text-[10px] text-center text-muted-foreground mt-4 font-cormorant">
+                      By submitting, you agree to our terms. Payment is verified manually via WhatsApp.
+                    </p>
+                  </div>
+                </form>
+              </Card>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       <footer className="border-t border-border/30 pt-12 pb-8 text-center bg-card/30">
         <img src={ankLogo} alt="Ank Darppan" className="w-12 h-12 mx-auto rounded-full border border-primary/20 mb-4" />
         <p className="font-cinzel text-primary text-sm font-bold tracking-wider">Ank Darppan</p>
