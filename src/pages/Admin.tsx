@@ -115,10 +115,10 @@ export default function Admin() {
 
       <main className="max-w-6xl mx-auto px-4 py-8 relative z-10">
         <Tabs defaultValue="reports" className="w-full">
-          <TabsList className="mb-8 w-full justify-start glass-gold">
-            <TabsTrigger value="reports" className="px-6">Reports</TabsTrigger>
-            <TabsTrigger value="subscriptions" className="px-6">Subscriptions</TabsTrigger>
-          </TabsList>
+            <TabsList className="mb-8 w-full justify-start glass-gold">
+              <TabsTrigger value="reports" className="px-6">Reports</TabsTrigger>
+              <TabsTrigger value="subscriptions" className="px-6">Subscription Requests</TabsTrigger>
+            </TabsList>
 
           <TabsContent value="reports">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
