@@ -141,15 +141,17 @@ export default function Pricing() {
                   ))}
                 </div>
 
-                <Button 
-                  variant={plan.buttonVariant}
-                  className={cn(
-                    "w-full py-6 font-cinzel tracking-widest uppercase transition-all duration-300",
-                    plan.popular ? "bg-gradient-to-r from-primary to-gold-dim hover:brightness-110" : "hover:bg-primary/10"
-                  )}
-                >
-                  Get Started
-                </Button>
+                <Link to="/login?redirect=pricing" className="w-full">
+                  <Button 
+                    variant={plan.buttonVariant}
+                    className={cn(
+                      "w-full py-6 font-cinzel tracking-widest uppercase transition-all duration-300",
+                      plan.popular ? "bg-gradient-to-r from-primary to-gold-dim hover:brightness-110" : "hover:bg-primary/10"
+                    )}
+                  >
+                    Get Started
+                  </Button>
+                </Link>
               </Card>
             </motion.div>
           ))}
