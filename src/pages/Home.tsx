@@ -166,8 +166,8 @@ export default function Home() {
               className="w-full h-full object-cover"
             />
             {/* Enhanced readability overlays */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white" />
-            <div className="absolute inset-0 bg-white/10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/40 to-white/90" />
+            <div className="absolute inset-0 bg-white/5" />
             
             {/* Animated particles/stars overlay */}
             <div className="absolute inset-0 pointer-events-none">
