@@ -1,7 +1,11 @@
-import { motion } from "framer-motion";
-import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft, X, User, Mail, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Link, useNavigate } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { useAuth } from "@/components/AuthProvider";
@@ -83,18 +87,41 @@ export default function Pricing() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [selectedPlan, setSelectedPlan] = useState<typeof PLANS[0] | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: user?.email || "",
+    paymentPreference: "upi"
+  });
 
-  const handleSelectPlan = async (plan: typeof PLANS[0]) => {
+  const handleSelectPlan = (plan: typeof PLANS[0]) => {
     if (!user) {
       navigate("/login?redirect=pricing");
       return;
     }
+    setSelectedPlan(plan);
+    setFormData(prev => ({ ...prev, email: user.email || "" }));
+  };
 
+  const handleSubmitRequest = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user || !selectedPlan) return;
+
+    setIsSubmitting(true);
     try {
+      // Update profile name if provided and not already set
+      if (formData.name) {
+        await supabase
+          .from("profiles")
+          .update({ full_name: formData.name } as any)
+          .eq("id", user.id);
+      }
+
       // Create a pending subscription request
       const { error } = await supabase.from("subscriptions" as any).upsert({
         user_id: user.id,
-        plan_type: plan.name.toLowerCase(),
+        plan_type: selectedPlan.name.toLowerCase(),
         status: 'pending',
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id' });
@@ -103,17 +130,22 @@ export default function Pricing() {
 
       toast({
         title: "Request Received",
-        description: "Your subscription request is pending. Please complete payment via WhatsApp.",
+        description: `Your ${selectedPlan.name} plan request has been submitted.`,
       });
 
-      // Redirect to WhatsApp for manual activation
-      window.open(`https://wa.me/919999999999?text=I've requested the ${plan.name} plan for Ank Darppan (Email: ${user.email})`, '_blank');
+      // Redirect to WhatsApp for manual activation with all details
+      const message = `Namaste! I've requested the ${selectedPlan.name} plan for Ank Darppan.\n\nDetails:\nName: ${formData.name}\nEmail: ${formData.email}\nPayment Preference: ${formData.paymentPreference.toUpperCase()}`;
+      window.open(`https://wa.me/919999999999?text=${encodeURIComponent(message)}`, '_blank');
+      
+      setSelectedPlan(null);
     } catch (err: any) {
       toast({
         variant: "destructive",
         title: "Error",
         description: err.message,
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -299,6 +331,115 @@ export default function Pricing() {
           ))}
         </div>
       </main>
+
+      {/* Checkout Modal */}
+      <AnimatePresence>
+        {selectedPlan && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedPlan(null)}
+              className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-lg overflow-hidden"
+            >
+              <Card className="border-2 border-primary/30 shadow-2xl bg-card">
+                <div className="p-6 border-b border-border/30 flex items-center justify-between bg-muted/30">
+                  <div>
+                    <h2 className="font-cinzel text-xl font-bold tracking-wider">Complete Request</h2>
+                    <p className="text-sm text-muted-foreground font-cormorant italic">Plan: {selectedPlan.name} ({selectedPlan.price})</p>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => setSelectedPlan(null)}>
+                    <X className="w-5 h-5" />
+                  </Button>
+                </div>
+
+                <form onSubmit={handleSubmitRequest} className="p-8 space-y-6">
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name" className="font-cinzel text-xs tracking-widest uppercase">Full Name</Label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                        <Input
+                          id="name"
+                          placeholder="Enter your name"
+                          className="pl-10"
+                          value={formData.name}
+                          onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="email" className="font-cinzel text-xs tracking-widest uppercase">Email Address</Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                        <Input
+                          id="email"
+                          type="email"
+                          disabled
+                          className="pl-10 bg-muted/20"
+                          value={formData.email}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <Label className="font-cinzel text-xs tracking-widest uppercase">Payment Preference</Label>
+                      <RadioGroup 
+                        value={formData.paymentPreference} 
+                        onValueChange={(val) => setFormData(prev => ({ ...prev, paymentPreference: val }))}
+                        className="grid grid-cols-2 gap-4"
+                      >
+                        <div>
+                          <RadioGroupItem value="upi" id="upi" className="peer sr-only" />
+                          <Label
+                            htmlFor="upi"
+                            className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                          >
+                            <CreditCard className="mb-2 h-6 w-6" />
+                            <span className="font-cinzel text-[10px] tracking-widest uppercase">UPI / GPay</span>
+                          </Label>
+                        </div>
+                        <div>
+                          <RadioGroupItem value="card" id="card" className="peer sr-only" />
+                          <Label
+                            htmlFor="card"
+                            className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                          >
+                            <CreditCard className="mb-2 h-6 w-6" />
+                            <span className="font-cinzel text-[10px] tracking-widest uppercase">Cards / Bank</span>
+                          </Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+                  </div>
+
+                  <div className="pt-4">
+                    <Button 
+                      type="submit" 
+                      className="w-full py-6 font-cinzel tracking-[0.2em] uppercase text-sm"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? "Submitting..." : "Submit & Pay on WhatsApp"}
+                    </Button>
+                    <p className="text-[10px] text-center text-muted-foreground mt-4 font-cormorant">
+                      By submitting, you agree to our terms. Payment is verified manually via WhatsApp.
+                    </p>
+                  </div>
+                </form>
+              </Card>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       <footer className="border-t border-border/30 pt-12 pb-8 text-center bg-card/30">
         <img src={ankLogo} alt="Ank Darppan" className="w-12 h-12 mx-auto rounded-full border border-primary/20 mb-4" />
