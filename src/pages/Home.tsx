@@ -190,10 +190,27 @@ export default function Home() {
                   }}
                 />
               ))}
+            {/* CTA Overlay */}
+            <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 sm:pb-20 px-6">
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8, duration: 0.8 }}
+                className="flex flex-col sm:flex-row items-center gap-4 w-full max-w-lg"
+              >
+                <Link to="/loshu-grid" className="w-full sm:w-1/2">
+                  <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-white font-cinzel tracking-widest text-xs h-12 shadow-lg shadow-primary/20 rounded-full">
+                    GET FREE REPORT
+                  </Button>
+                </Link>
+                <Link to="/pricing" className="w-full sm:w-1/2">
+                  <Button size="lg" variant="outline" className="w-full border-primary/30 text-primary hover:bg-primary/5 font-cinzel tracking-widest text-xs h-12 bg-white/40 backdrop-blur-sm rounded-full">
+                    VIEW PREMIUM PLANS
+                  </Button>
+                </Link>
+              </motion.div>
             </div>
           </div>
-
-          {/* Hero image contains its own branding and text, so we keep it clean */}
         </motion.div>
 
         {/* SERVICES HEADING */}
