@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogOut, CreditCard, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroAsset from "@/assets/hero-premium.png.asset.json";
-import ankLogo from "@/assets/ank-darppan-logo.png";
+import logoPremium from "@/assets/logo-premium.png.asset.json";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
@@ -109,7 +109,7 @@ export default function Home() {
       <header className="border-b border-border/30 glass sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={ankLogo} alt="Ank Darppan" className="w-10 h-10 rounded-full border border-primary/30 bg-white" />
+            <img src={logoPremium.url} alt="Ank Darppan" className="w-12 h-12 object-contain" />
             <div>
               <span className="font-cinzel font-bold text-primary tracking-wider text-sm block leading-tight">Ank Darppan</span>
               <span className="text-muted-foreground text-[10px] tracking-[0.3em] font-cinzel">AAPKE ANK</span>
@@ -165,9 +165,9 @@ export default function Home() {
               alt="Vedic Numerology" 
               className="w-full h-full object-cover"
             />
-            {/* Soft overlays for readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-background" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(255,255,255,0.2)_100%)]" />
+            {/* Enhanced readability overlays */}
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white" />
+            <div className="absolute inset-0 bg-white/10" />
             
             {/* Animated particles/stars overlay */}
             <div className="absolute inset-0 pointer-events-none">
@@ -259,7 +259,7 @@ export default function Home() {
 
         {/* FOOTER */}
         <div className="border-t border-border/30 pt-8 pb-6 text-center">
-          <img src={ankLogo} alt="Ank Darppan" className="w-12 h-12 mx-auto rounded-full border border-primary/20 mb-3" />
+          <img src={logoPremium.url} alt="Ank Darppan" className="w-16 h-16 mx-auto object-contain mb-3" />
           <p className="font-cinzel text-primary text-sm font-bold tracking-wider">Ank Darppan</p>
           <p className="text-muted-foreground text-xs mt-1 font-cormorant text-base">Aapke Ank • Your Numbers, Your Destiny</p>
           <p className="text-muted-foreground/50 text-[10px] mt-4">© {new Date().getFullYear()} Ank Darppan. All rights reserved.</p>
