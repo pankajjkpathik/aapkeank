@@ -82,7 +82,7 @@ const SERVICES = [
 ];
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
 
   async function handleLogout() {
     await supabase.auth.signOut();
