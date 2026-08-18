@@ -204,10 +204,9 @@ export default function Home() {
               <div className="w-16 h-16 mb-6 rounded-full border border-primary/40 bg-background/30 flex items-center justify-center shadow-[0_0_20px_rgba(184,134,11,0.2)]">
                 <Sparkles className="w-8 h-8 text-primary animate-pulse-glow" />
               </div>
-              <p className="text-primary font-cinzel text-[10px] sm:text-xs tracking-[0.6em] mb-3 uppercase font-bold">Vedic Numerology Experts</p>
-              {/* Removed ank darppan front text */}
-              <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto mb-6" />
-              <p className="text-secondary/90 max-w-lg mx-auto font-cormorant text-xl sm:text-2xl leading-relaxed italic font-medium">
+              <p className="text-primary font-cinzel text-[10px] sm:text-xs tracking-[0.6em] mb-4 uppercase font-bold">Vedic Numerology Experts</p>
+              <div className="h-px w-32 bg-gradient-to-r from-transparent via-primary/50 to-transparent mb-8" />
+              <p className="text-secondary/90 max-w-lg font-cormorant text-2xl sm:text-3xl leading-relaxed italic font-medium">
                 "Unlock the ancient wisdom of numbers. Discover your destiny through the cosmic mirror of 
                 <span className="text-primary font-bold not-italic"> Vedic Numerology</span>."
               </p>
