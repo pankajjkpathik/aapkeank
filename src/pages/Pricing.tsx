@@ -77,7 +77,7 @@ export default function Pricing() {
               <span className="font-cinzel font-bold text-primary tracking-wider text-sm">Ank Darppan</span>
             </div>
           </Link>
-          <Link to="/login">
+          <Link to="/login?redirect=pricing">
             <Button size="sm" variant="ghost" className="font-cinzel text-xs tracking-widest uppercase">Login</Button>
           </Link>
         </div>
