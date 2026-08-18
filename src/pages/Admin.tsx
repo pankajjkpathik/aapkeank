@@ -162,34 +162,92 @@ export default function Admin() {
 
           <TabsContent value="subscriptions">
             <div className="glass-gold rounded-xl p-6">
-              <h3 className="font-cinzel font-bold text-foreground mb-4">Subscription Requests</h3>
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="font-cinzel font-bold text-foreground">Incoming Subscription Requests</h3>
+                <div className="flex gap-2">
+                  <StatusBadge status="pending" count={subscriptions.filter(s => s.status === 'pending').length} />
+                  <StatusBadge status="active" count={subscriptions.filter(s => s.status === 'active').length} />
+                </div>
+              </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border/30">
-                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Email</th>
-                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Plan</th>
-                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Status</th>
-                      <th className="text-right py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Action</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground text-xs uppercase tracking-wider">User</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground text-xs uppercase tracking-wider">Plan Details</th>
+                      <th className="text-left py-3 px-4 text-muted-foreground text-xs uppercase tracking-wider">Status</th>
+                      <th className="text-right py-3 px-4 text-muted-foreground text-xs uppercase tracking-wider">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {subscriptions.map(s => (
-                      <tr key={s.id} className="border-b border-border/20">
-                        <td className="py-2.5 px-3 text-foreground">{s.profiles?.email}</td>
-                        <td className="py-2.5 px-3 text-muted-foreground capitalize">{s.plan_type}</td>
-                        <td className="py-2.5 px-3">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${s.status === 'active' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-500'}`}>
+                      <tr key={s.id} className="border-b border-border/10 hover:bg-primary/5 transition-colors group">
+                        <td className="py-4 px-4">
+                          <div className="flex flex-col">
+                            <span className="text-foreground font-medium">{s.profiles?.email}</span>
+                            <span className="text-[10px] text-muted-foreground">ID: {s.user_id.slice(0, 8)}...</span>
+                          </div>
+                        </td>
+                        <td className="py-4 px-4">
+                          <div className="flex items-center gap-2">
+                            <CreditCard className="w-3.5 h-3.5 text-primary/50" />
+                            <span className="capitalize font-cinzel text-xs tracking-wider text-primary">{s.plan_type} Plan</span>
+                          </div>
+                        </td>
+                        <td className="py-4 px-4">
+                          <span className={cn(
+                            "text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-tighter shadow-sm",
+                            s.status === 'active' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 
+                            s.status === 'pending' ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20' :
+                            'bg-muted text-muted-foreground'
+                          )}>
                             {s.status}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-right">
-                          {s.status !== 'active' && (
-                            <Button size="sm" onClick={() => updateSubscriptionStatus(s.id, 'active')} className="h-7 text-xs">Activate</Button>
-                          )}
+                        <td className="py-4 px-4 text-right">
+                          <div className="flex items-center justify-end gap-2">
+                            {s.status === 'pending' && (
+                              <Button 
+                                size="sm" 
+                                onClick={() => updateSubscriptionStatus(s.id, 'active')}
+                                className="h-8 px-4 text-[10px] uppercase tracking-widest bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20"
+                              >
+                                Approve
+                              </Button>
+                            )}
+                            {s.status === 'active' && (
+                              <Button 
+                                size="sm" 
+                                variant="outline"
+                                onClick={() => updateSubscriptionStatus(s.id, 'pending')}
+                                className="h-8 px-3 text-[10px] uppercase tracking-widest border-amber-500/30 text-amber-500 hover:bg-amber-500/10"
+                              >
+                                Suspend
+                              </Button>
+                            )}
+                            <Button 
+                              size="sm" 
+                              variant="ghost" 
+                              onClick={() => {
+                                if (confirm("Delete this subscription record?")) {
+                                  supabase.from("subscriptions").delete().eq("id", s.id).then(() => loadSubscriptions());
+                                }
+                              }}
+                              className="h-8 w-8 p-0 text-destructive/50 hover:text-destructive hover:bg-destructive/10"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </Button>
+                          </div>
                         </td>
                       </tr>
                     ))}
+                    {subscriptions.length === 0 && (
+                      <tr>
+                        <td colSpan={4} className="py-12 text-center text-muted-foreground font-cormorant text-lg italic">
+                          No subscription requests found.
+                        </td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
