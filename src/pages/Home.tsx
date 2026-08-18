@@ -156,7 +156,7 @@ export default function Home() {
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="relative rounded-[2.5rem] overflow-hidden mb-12 shadow-2xl border border-primary/20"
+          className="relative rounded-[2.5rem] overflow-hidden mb-12 shadow-xl border border-primary/10"
         >
           {/* Main Background Image */}
           <div className="relative h-[450px] sm:h-[600px]">
