@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogOut, CreditCard, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroAsset from "@/assets/hero-premium.png.asset.json";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
