@@ -193,25 +193,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Content Overlay */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-            <motion.div 
-              initial={{ y: 20, opacity: 0 }} 
-              animate={{ y: 0, opacity: 1 }} 
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="glass px-10 py-12 rounded-3xl backdrop-blur-xl border border-primary/20 shadow-2xl max-w-2xl flex flex-col items-center justify-center"
-            >
-              <div className="w-16 h-16 mb-6 rounded-full border border-primary/40 bg-background/30 flex items-center justify-center shadow-[0_0_20px_rgba(184,134,11,0.2)]">
-                <Sparkles className="w-8 h-8 text-primary animate-pulse-glow" />
-              </div>
-              <p className="text-primary font-cinzel text-[10px] sm:text-xs tracking-[0.6em] mb-4 uppercase font-bold">Vedic Numerology Experts</p>
-              <div className="h-px w-32 bg-gradient-to-r from-transparent via-primary/50 to-transparent mb-8" />
-              <p className="text-secondary/90 max-w-lg font-cormorant text-2xl sm:text-3xl leading-relaxed italic font-medium">
-                "Unlock the ancient wisdom of numbers. Discover your destiny through the cosmic mirror of 
-                <span className="text-primary font-bold not-italic"> Vedic Numerology</span>."
-              </p>
-            </motion.div>
-          </div>
+          {/* Hero image contains its own branding and text, so we keep it clean */}
         </motion.div>
 
         {/* SERVICES HEADING */}
