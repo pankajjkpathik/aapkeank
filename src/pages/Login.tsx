@@ -9,7 +9,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 
+import { useSearchParams } from "react-router-dom";
+
 export default function Login() {
+  const [searchParams] = useSearchParams();
+  const isPricingRedirect = searchParams.get("redirect") === "pricing";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -33,19 +37,26 @@ export default function Login() {
       return;
     }
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error, data: authData } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       setErr(error.message);
       setLoading(false);
       return;
     }
-    // Check if user has admin role
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setErr("Login failed."); setLoading(false); return; }
+    
+    if (!authData.user) { setErr("Login failed."); setLoading(false); return; }
 
-    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", user.id);
+    // If redirected from pricing, check for customer role or just allow login to continue to pricing/checkout
+    if (isPricingRedirect) {
+      navigate("/pricing");
+      return;
+    }
+
+    // Check if user has admin role for dashboard access
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", authData.user.id);
     const isAdmin = roles?.some((r: any) => r.role === "admin");
     if (!isAdmin) {
+      // If not an admin but trying to access admin dashboard, sign out
       await supabase.auth.signOut();
       setErr("Access denied. Admin privileges required.");
       setLoading(false);
@@ -69,8 +80,12 @@ export default function Login() {
       >
         <div className="text-center mb-8">
           <img src={ankLogo} alt="Ank Darppan" className="w-16 h-16 mx-auto rounded-full border-2 border-primary/30 mb-4" />
-          <h1 className="font-cinzel text-2xl font-bold text-gradient-gold">{isSignup ? "Create Account" : "Admin Login"}</h1>
-          <p className="text-muted-foreground font-cormorant text-lg mt-1">Ank Darppan Dashboard</p>
+          <h1 className="font-cinzel text-2xl font-bold text-gradient-gold">
+            {isSignup ? "Create Account" : isPricingRedirect ? "Member Login" : "Admin Login"}
+          </h1>
+          <p className="text-muted-foreground font-cormorant text-lg mt-1">
+            {isPricingRedirect ? "Sign in to choose your plan" : "Ank Darppan Dashboard"}
+          </p>
         </div>
 
         <div className="glass-gold rounded-2xl p-8">
