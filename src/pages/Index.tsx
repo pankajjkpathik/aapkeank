@@ -1,4 +1,5 @@
 import { useState, useRef, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import {
@@ -76,6 +77,15 @@ export default function Home() {
 
   async function handleExportPDF() {
     if (!report || !reportRef.current) return;
+    
+    // Member check for PDF export
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      setErr("Please login to download the premium PDF report.");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setExporting(true);
     setExportPct(0);
     try {

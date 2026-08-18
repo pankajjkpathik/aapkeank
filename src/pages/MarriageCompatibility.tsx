@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { analyzeMarriage, NUMBER_ELEMENT, ELEMENT_COMPAT, kuaGroup, type MarriageAnalysis } from "@/lib/marriageNumerology";
@@ -52,6 +53,14 @@ export default function MarriageCompatibility() {
 
   async function handleExportPDF() {
     if (!report || !reportRef.current) return;
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      setErr("Please login to download the premium PDF report.");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setExporting(true);
     setExportPct(0);
     try {
