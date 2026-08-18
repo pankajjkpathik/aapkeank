@@ -7,6 +7,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
+
+const StatusBadge = ({ status, count }: { status: string; count: number }) => (
+  <div className={cn(
+    "flex items-center gap-2 px-3 py-1 rounded-lg border text-[10px] font-bold uppercase tracking-wider",
+    status === 'active' ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-500" : "bg-amber-500/10 border-amber-500/20 text-amber-500"
+  )}>
+    <div className={cn("w-1.5 h-1.5 rounded-full animate-pulse", status === 'active' ? "bg-emerald-500" : "bg-amber-500")} />
+    {status}: {count}
+  </div>
+);
 
 interface ReportRecord {
   id: string;
