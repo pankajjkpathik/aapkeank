@@ -159,15 +159,15 @@ export default function Home() {
           className="relative rounded-[2.5rem] overflow-hidden mb-12 shadow-2xl border border-primary/20"
         >
           {/* Main Background Image */}
-          <div className="relative h-[400px] sm:h-[500px]">
+          <div className="relative h-[450px] sm:h-[600px]">
             <img 
               src={heroAsset.url} 
-              alt="Vedic Numerology" 
-              className="w-full h-full object-cover"
+              alt="Ank Darppan Vedic Numerology" 
+              className="w-full h-full object-cover object-center"
             />
-            {/* Enhanced readability overlays */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/40 to-white/90" />
-            <div className="absolute inset-0 bg-white/5" />
+            {/* Subtle bottom fade to blend with the white page background */}
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent" />
+            
             
             {/* Animated particles/stars overlay */}
             <div className="absolute inset-0 pointer-events-none">
