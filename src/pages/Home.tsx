@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogOut, CreditCard, User, Zap, Star, Layout, PenTool } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroAsset from "@/assets/hero-vedic-v2.png.asset.json";
+import heroAsset from "@/assets/hero-vedic-v3.png.asset.json";
 import logoPremium from "@/assets/logo-branding.png.asset.json";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
