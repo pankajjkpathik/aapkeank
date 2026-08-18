@@ -126,10 +126,11 @@ export default function LalKitabPage() {
           <img src={heroBg.url} alt="Lal Kitab" className="w-full h-48 sm:h-64 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
-              <p className="text-primary/80 font-cinzel text-xs tracking-[0.4em] mb-2">VEDIC ASTROLOGY</p>
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}
+              className="bg-background/40 backdrop-blur-sm p-6 rounded-xl border border-primary/10">
+              <p className="text-primary font-cinzel text-xs tracking-[0.4em] mb-2 font-bold">VEDIC ASTROLOGY</p>
               <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-gradient-gold mb-2">Lal Kitab Predictions & Remedies</h1>
-              <p className="text-muted-foreground text-sm max-w-md mx-auto font-cormorant text-lg">
+              <p className="text-foreground text-sm max-w-md mx-auto font-cormorant text-lg font-medium">
                 Unlock powerful remedies from the ancient Red Book of astrology
               </p>
             </motion.div>

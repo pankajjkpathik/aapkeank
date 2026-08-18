@@ -137,10 +137,11 @@ export default function MarriageCompatibility() {
           <img src={heroBg.url} alt="Marriage Compatibility" className="w-full h-48 sm:h-64 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
-              <p className="text-[#B76E79]/80 font-cinzel text-xs tracking-[0.4em] mb-2 font-bold">VEDIC NUMEROLOGY</p>
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}
+              className="bg-background/40 backdrop-blur-sm p-6 rounded-xl border border-[#B76E79]/20">
+              <p className="text-[#B76E79] font-cinzel text-xs tracking-[0.4em] mb-2 font-bold">VEDIC NUMEROLOGY</p>
               <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#B76E79] mb-2">Marriage Compatibility</h1>
-              <p className="text-muted-foreground text-sm max-w-md mx-auto font-cormorant text-lg italic">
+              <p className="text-[#B76E79] text-sm max-w-md mx-auto font-cormorant text-lg italic font-medium">
                 Discover the divine synergy between two souls
               </p>
             </motion.div>
