@@ -285,21 +285,21 @@ export default function Pricing() {
                       {feature.monthly ? (
                         <Check className="w-5 h-5 text-green-500 mx-auto" />
                       ) : (
-                        <span className="text-muted-foreground/30">—</span>
+                        <Minus className="w-4 h-4 text-muted-foreground/30 mx-auto" />
                       )}
                     </td>
                     <td className="p-5 border-b border-border/10 text-center bg-primary/5">
                       {feature.yearly ? (
                         <Check className="w-5 h-5 text-primary mx-auto" />
                       ) : (
-                        <span className="text-muted-foreground/30">—</span>
+                        <Minus className="w-4 h-4 text-muted-foreground/30 mx-auto" />
                       )}
                     </td>
                     <td className="p-5 border-b border-border/10 text-center">
                       {feature.lifetime ? (
                         <Check className="w-5 h-5 text-primary mx-auto" />
                       ) : (
-                        <span className="text-muted-foreground/30">—</span>
+                        <Minus className="w-4 h-4 text-muted-foreground/30 mx-auto" />
                       )}
                     </td>
                   </tr>
