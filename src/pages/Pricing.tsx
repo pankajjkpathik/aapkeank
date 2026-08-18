@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft, X, User, Mail, CreditCard } from "lucide-react";
+import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft, X, User, Mail, CreditCard, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,7 @@ import ankLogo from "@/assets/ank-darppan-logo.png";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 const PLANS = [
   {
@@ -453,8 +454,4 @@ export default function Pricing() {
       </footer>
     </div>
   );
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(" ");
 }
