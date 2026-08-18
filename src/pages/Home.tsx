@@ -168,7 +168,6 @@ export default function Home() {
             {/* Subtle bottom fade to blend with the white page background */}
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent" />
             
-            
             {/* Animated particles/stars overlay */}
             <div className="absolute inset-0 pointer-events-none">
               {[...Array(20)].map((_, i) => (
@@ -190,8 +189,6 @@ export default function Home() {
                   }}
                 />
               ))}
-            </div>
-
             </div>
           </div>
         </motion.div>
