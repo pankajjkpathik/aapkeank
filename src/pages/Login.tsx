@@ -37,19 +37,26 @@ export default function Login() {
       return;
     }
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error, data: authData } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       setErr(error.message);
       setLoading(false);
       return;
     }
-    // Check if user has admin role
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { setErr("Login failed."); setLoading(false); return; }
+    
+    if (!authData.user) { setErr("Login failed."); setLoading(false); return; }
 
-    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", user.id);
+    // If redirected from pricing, check for customer role or just allow login to continue to pricing/checkout
+    if (isPricingRedirect) {
+      navigate("/pricing");
+      return;
+    }
+
+    // Check if user has admin role for dashboard access
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", authData.user.id);
     const isAdmin = roles?.some((r: any) => r.role === "admin");
     if (!isAdmin) {
+      // If not an admin but trying to access admin dashboard, sign out
       await supabase.auth.signOut();
       setErr("Access denied. Admin privileges required.");
       setLoading(false);
