@@ -9,52 +9,47 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 230 25% 7%;
+    --foreground: 222 47% 11%;
 
-    --card: 38 40% 98%;
-    --card-foreground: 230 25% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 230 25% 7%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 43 100% 30%; /* Dark Gold */
+    --primary: 12 85% 55%; /* Warm Coral/Red from logo */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 25 75% 30%; /* Saddle Brown */
+    --secondary: 160 20% 25%; /* Deep Green from logo */
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 38 30% 95%;
-    --muted-foreground: 230 10% 40%;
+    --muted: 38 30% 96%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 25 75% 40%; /* Chocolate */
+    --accent: 38 90% 55%; /* Golden/Orange from logo */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 38 30% 85%;
-    --input: 38 30% 85%;
-    --ring: 43 100% 30%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 12 85% 55%;
 
     --radius: 0.75rem;
 
-    --gold: 43 100% 30%;
-    --gold-dim: 38 60% 25%;
-    --gold-glow: 43 100% 40%;
-    --mystic-purple: 25 75% 30%;
+    --gold: 38 90% 50%;
+    --gold-dim: 38 70% 30%;
+    --gold-glow: 38 90% 60%;
+    --mystic-purple: 280 40% 30%;
     --rose-gold: 345 35% 60%;
     --cosmic-blue: 220 30% 20%;
     --celestial: 38 30% 98%;
 
-    --gradient-gold: linear-gradient(135deg, hsl(43 100% 40%), hsl(43 100% 20%));
-    --gradient-rose-gold: linear-gradient(135deg, hsl(345 35% 70%), hsl(345 35% 50%));
-    --gradient-mystic: linear-gradient(135deg, hsl(25 75% 40%), hsl(25 75% 20%));
-    --gradient-cosmic: linear-gradient(135deg, hsl(0 0% 100%), hsl(38 30% 95%));
-    --gradient-celestial: linear-gradient(135deg, hsl(43 100% 30%), hsl(25 75% 30%));
+    --gradient-gold: linear-gradient(135deg, hsl(38 90% 60%), hsl(38 80% 40%));
+    --gradient-logo: linear-gradient(135deg, #2D4F44, #E94E3B); /* Green to Red gradient from logo */
 
-    --shadow-gold: 0 10px 30px -5px hsl(43 100% 30% / 0.15);
-    --shadow-rose: 0 10px 30px -5px hsl(345 35% 60% / 0.15);
-    --shadow-mystic: 0 10px 40px -10px hsl(25 75% 30% / 0.1);
+    --shadow-gold: 0 10px 30px -5px hsl(38 90% 50% / 0.15);
     --shadow-elevated: 0 20px 60px -15px hsl(0 0% 0% / 0.1);
   }
 }
