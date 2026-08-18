@@ -215,7 +215,53 @@ export default function Home() {
           </div>
         </motion.div>
 
+        {/* KEY BENEFITS SECTION */}
+        <section className="mb-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            {
+              title: "Precise Vedic Algorithms",
+              desc: "Calculations based on authentic ancient scriptures and Lo Shu logic.",
+              icon: Zap,
+              color: "text-amber-600"
+            },
+            {
+              title: "Premium PDF Reports",
+              desc: "Beautifully designed 30+ page reports ready for print or sharing.",
+              icon: Layout,
+              color: "text-blue-600"
+            },
+            {
+              title: "Remedial Solutions",
+              desc: "Personalized gemstone, Rudraksha, and Lal Kitab remedies.",
+              icon: Star,
+              color: "text-rose-600"
+            },
+            {
+              title: "Name & Signature Correction",
+              desc: "Optimize your personal vibration for success and harmony.",
+              icon: PenTool,
+              color: "text-emerald-600"
+            }
+          ].map((benefit, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 * idx, duration: 0.8 }}
+              className="text-center p-4"
+            >
+              <div className={`w-12 h-12 ${benefit.color} mx-auto mb-4 bg-white shadow-sm rounded-full flex items-center justify-center border border-primary/10`}>
+                <benefit.icon className="w-6 h-6" />
+              </div>
+              <h4 className="font-cinzel font-bold text-foreground text-sm mb-2 uppercase tracking-wider">{benefit.title}</h4>
+              <p className="text-muted-foreground text-sm leading-relaxed font-cormorant">{benefit.desc}</p>
+            </motion.div>
+          ))}
+        </section>
+
         {/* SERVICES HEADING */}
+
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
