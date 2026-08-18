@@ -9,7 +9,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 
+import { useSearchParams } from "react-router-dom";
+
 export default function Login() {
+  const [searchParams] = useSearchParams();
+  const isPricingRedirect = searchParams.get("redirect") === "pricing";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
