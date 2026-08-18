@@ -62,6 +62,23 @@ const PLANS = [
   },
 ];
 
+const COMPARISON_FEATURES = [
+  { name: "Unlimited Lo Shu Grid Reports", monthly: true, yearly: true, lifetime: true },
+  { name: "Full Mobile Compatibility Analysis", monthly: true, yearly: true, lifetime: true },
+  { name: "Standard PDF Exports", monthly: true, yearly: true, lifetime: true },
+  { name: "Basic Name Correction Suggestions", monthly: true, yearly: true, lifetime: true },
+  { name: "Lal Kitab Basic Remedies", monthly: true, yearly: true, lifetime: true },
+  { name: "Premium Flagship Marriage Reports", monthly: false, yearly: true, lifetime: true },
+  { name: "Priority PDF Generation", monthly: false, yearly: true, lifetime: true },
+  { name: "Advance Lal Kitab Remedies", monthly: false, yearly: true, lifetime: true },
+  { name: "Crystal & Gemstone Mastery Guide", monthly: false, yearly: true, lifetime: true },
+  { name: "Unlimited Access Forever", monthly: false, yearly: false, lifetime: true },
+  { name: "Early Access to New Reports", monthly: false, yearly: false, lifetime: true },
+  { name: "Direct Admin Support", monthly: false, yearly: false, lifetime: true },
+  { name: "Commercial Report Usage License", monthly: false, yearly: false, lifetime: true },
+  { name: "Exclusive Vedic Masterclasses", monthly: false, yearly: false, lifetime: true },
+];
+
 export default function Pricing() {
   const { user } = useAuth();
   const navigate = useNavigate();
