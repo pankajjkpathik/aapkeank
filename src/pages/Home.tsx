@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogOut, CreditCard, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroAsset from "@/assets/hero-premium.png.asset.json";
-import logoPremium from "@/assets/logo-premium.png.asset.json";
+import heroAsset from "@/assets/hero-vedic.png.asset.json";
+import logoPremium from "@/assets/logo-branding.png.asset.json";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
@@ -166,8 +166,8 @@ export default function Home() {
               className="w-full h-full object-cover"
             />
             {/* Enhanced readability overlays */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white" />
-            <div className="absolute inset-0 bg-white/10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/40 to-white/90" />
+            <div className="absolute inset-0 bg-white/5" />
             
             {/* Animated particles/stars overlay */}
             <div className="absolute inset-0 pointer-events-none">
