@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogOut, CreditCard, User, Zap, Star, Layout, PenTool } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroAsset from "@/assets/hero-vedic-v2.png.asset.json";
+import heroAsset from "@/assets/hero-vedic-v3.png.asset.json";
 import logoPremium from "@/assets/logo-branding.png.asset.json";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
@@ -168,7 +168,6 @@ export default function Home() {
             {/* Subtle bottom fade to blend with the white page background */}
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent" />
             
-            
             {/* Animated particles/stars overlay */}
             <div className="absolute inset-0 pointer-events-none">
               {[...Array(20)].map((_, i) => (
@@ -190,27 +189,6 @@ export default function Home() {
                   }}
                 />
               ))}
-            </div>
-
-            {/* CTA Overlay */}
-            <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 sm:pb-20 px-6">
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.8 }}
-                className="flex flex-col sm:flex-row items-center gap-4 w-full max-w-lg"
-              >
-                <Link to="/loshu-grid" className="w-full sm:w-1/2">
-                  <Button size="lg" className="w-full bg-primary hover:bg-primary/90 text-white font-cinzel tracking-widest text-xs h-12 shadow-lg shadow-primary/20 rounded-full">
-                    GET FREE REPORT
-                  </Button>
-                </Link>
-                <Link to="/pricing" className="w-full sm:w-1/2">
-                  <Button size="lg" variant="outline" className="w-full border-primary/30 text-primary hover:bg-primary/5 font-cinzel tracking-widest text-xs h-12 bg-white/40 backdrop-blur-sm rounded-full">
-                    VIEW PREMIUM PLANS
-                  </Button>
-                </Link>
-              </motion.div>
             </div>
           </div>
         </motion.div>
