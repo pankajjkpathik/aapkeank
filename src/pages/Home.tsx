@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
-import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogOut } from "lucide-react";
+import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogOut, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
@@ -117,6 +117,11 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <Link to="/pricing">
+              <Button size="sm" variant="ghost" className="gap-1.5 text-primary hover:text-primary hover:bg-primary/10 text-xs">
+                <CreditCard className="w-3.5 h-3.5" /> Pricing
+              </Button>
+            </Link>
             {user ? (
               <>
                 <Link to="/admin">
