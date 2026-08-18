@@ -4,6 +4,7 @@ import { Sparkles, Smartphone, Heart, Type, BookOpen, Gem, Grid3X3, Shield, LogO
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
 
@@ -81,20 +82,10 @@ const SERVICES = [
 ];
 
 export default function Home() {
-  const navigate = useNavigate();
-  const [user, setUser] = useState<any>(null);
-
-  useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-    supabase.auth.getSession().then(({ data: { session } }) => setUser(session?.user ?? null));
-    return () => subscription.unsubscribe();
-  }, []);
+  const { user } = useAuth();
 
   async function handleLogout() {
     await supabase.auth.signOut();
-    setUser(null);
   }
 
   return (
