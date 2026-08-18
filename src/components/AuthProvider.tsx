@@ -60,8 +60,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   async function fetchSubscriptionAndRole(userId: string) {
     try {
+      // Cast to any to bypass temporary type issues before auto-generation
       const [subResult, roleResult] = await Promise.all([
-        supabase.from("subscriptions").select("*").eq("user_id", userId).maybeSingle(),
+        (supabase.from("subscriptions" as any).select("*").eq("user_id", userId) as any).maybeSingle(),
         supabase.from("user_roles").select("role").eq("user_id", userId)
       ]);
 
