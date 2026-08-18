@@ -73,8 +73,12 @@ export default function Login() {
       >
         <div className="text-center mb-8">
           <img src={ankLogo} alt="Ank Darppan" className="w-16 h-16 mx-auto rounded-full border-2 border-primary/30 mb-4" />
-          <h1 className="font-cinzel text-2xl font-bold text-gradient-gold">{isSignup ? "Create Account" : "Admin Login"}</h1>
-          <p className="text-muted-foreground font-cormorant text-lg mt-1">Ank Darppan Dashboard</p>
+          <h1 className="font-cinzel text-2xl font-bold text-gradient-gold">
+            {isSignup ? "Create Account" : isPricingRedirect ? "Member Login" : "Admin Login"}
+          </h1>
+          <p className="text-muted-foreground font-cormorant text-lg mt-1">
+            {isPricingRedirect ? "Sign in to choose your plan" : "Ank Darppan Dashboard"}
+          </p>
         </div>
 
         <div className="glass-gold rounded-2xl p-8">
