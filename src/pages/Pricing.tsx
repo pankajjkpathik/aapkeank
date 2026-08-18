@@ -217,6 +217,65 @@ export default function Pricing() {
 
         </div>
 
+        {/* Plan Comparison Table */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-24"
+        >
+          <div className="text-center mb-12">
+            <h2 className="font-cinzel text-3xl font-bold text-primary mb-4">Compare Features</h2>
+            <p className="text-muted-foreground font-cormorant text-lg italic">
+              A detailed breakdown of our membership benefits
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-border/30 glass">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-muted/30">
+                  <th className="p-6 font-cinzel text-xs tracking-[0.2em] text-muted-foreground uppercase border-b border-border/30">Feature</th>
+                  <th className="p-6 font-cinzel text-xs tracking-[0.2em] text-muted-foreground uppercase border-b border-border/30 text-center">Monthly</th>
+                  <th className="p-6 font-cinzel text-xs tracking-[0.2em] text-primary uppercase border-b border-border/30 text-center bg-primary/5 font-bold">Yearly</th>
+                  <th className="p-6 font-cinzel text-xs tracking-[0.2em] text-muted-foreground uppercase border-b border-border/30 text-center">Lifetime</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON_FEATURES.map((feature, idx) => (
+                  <tr key={feature.name} className={cn("transition-colors hover:bg-muted/20", idx % 2 === 0 ? "bg-transparent" : "bg-muted/10")}>
+                    <td className="p-5 font-cormorant text-base border-b border-border/10">
+                      {feature.name}
+                    </td>
+                    <td className="p-5 border-b border-border/10 text-center">
+                      {feature.monthly ? (
+                        <Check className="w-5 h-5 text-green-500 mx-auto" />
+                      ) : (
+                        <span className="text-muted-foreground/30">—</span>
+                      )}
+                    </td>
+                    <td className="p-5 border-b border-border/10 text-center bg-primary/5">
+                      {feature.yearly ? (
+                        <Check className="w-5 h-5 text-primary mx-auto" />
+                      ) : (
+                        <span className="text-muted-foreground/30">—</span>
+                      )}
+                    </td>
+                    <td className="p-5 border-b border-border/10 text-center">
+                      {feature.lifetime ? (
+                        <Check className="w-5 h-5 text-primary mx-auto" />
+                      ) : (
+                        <span className="text-muted-foreground/30">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
+
         {/* Benefits Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
