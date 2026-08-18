@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, LogOut, BarChart3, FileText, Users, ArrowLeft, Loader2, Trash2 } from "lucide-react";
+import { Shield, LogOut, BarChart3, FileText, Users, ArrowLeft, Loader2, Trash2, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface ReportRecord {
   id: string;
@@ -14,6 +15,14 @@ interface ReportRecord {
   dob: string;
   created_at: string;
   data: any;
+}
+
+interface SubscriptionRecord {
+  id: string;
+  user_id: string;
+  plan_type: string;
+  status: string;
+  profiles: { email: string };
 }
 
 const REPORT_TYPE_LABELS: Record<string, string> = {
@@ -30,6 +39,7 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<any>(null);
   const [reports, setReports] = useState<ReportRecord[]>([]);
+  const [subscriptions, setSubscriptions] = useState<SubscriptionRecord[]>([]);
   const [stats, setStats] = useState({ total: 0, byType: {} as Record<string, number> });
 
   useEffect(() => {
@@ -42,7 +52,7 @@ export default function Admin() {
       if (!isAdmin) { navigate("/login"); return; }
 
       setUser(session.user);
-      await loadReports();
+      await Promise.all([loadReports(), loadSubscriptions()]);
       setLoading(false);
     }
     checkAuth();
@@ -55,6 +65,16 @@ export default function Admin() {
     const byType: Record<string, number> = {};
     reps.forEach(r => { byType[r.report_type] = (byType[r.report_type] || 0) + 1; });
     setStats({ total: reps.length, byType });
+  }
+
+  async function loadSubscriptions() {
+    const { data } = await supabase.from("subscriptions").select("*, profiles:user_id(email)");
+    setSubscriptions((data || []) as any);
+  }
+
+  async function updateSubscriptionStatus(id: string, status: string) {
+    await supabase.from("subscriptions").update({ status }).eq("id", id);
+    await loadSubscriptions();
   }
 
   async function deleteReport(id: string) {
@@ -76,10 +96,6 @@ export default function Admin() {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px]" />
-      </div>
-
       <header className="border-b border-border/30 glass sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -98,91 +114,88 @@ export default function Admin() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8 relative z-10">
-        {/* STATS CARDS */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="glass-gold rounded-xl p-5 text-center">
-            <BarChart3 className="w-6 h-6 text-primary mx-auto mb-2" />
-            <p className="text-2xl font-bold text-foreground">{stats.total}</p>
-            <p className="text-muted-foreground text-xs">Total Reports</p>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="glass-gold rounded-xl p-5 text-center">
-            <FileText className="w-6 h-6 text-primary mx-auto mb-2" />
-            <p className="text-2xl font-bold text-foreground">{Object.keys(stats.byType).length}</p>
-            <p className="text-muted-foreground text-xs">Report Types</p>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="glass-gold rounded-xl p-5 text-center">
-            <Users className="w-6 h-6 text-primary mx-auto mb-2" />
-            <p className="text-2xl font-bold text-foreground">{new Set(reports.map(r => r.client_name)).size}</p>
-            <p className="text-muted-foreground text-xs">Unique Clients</p>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
-            className="glass-gold rounded-xl p-5 text-center">
-            <FileText className="w-6 h-6 text-primary mx-auto mb-2" />
-            <p className="text-2xl font-bold text-foreground">
-              {reports.filter(r => {
-                const d = new Date(r.created_at);
-                const now = new Date();
-                return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-              }).length}
-            </p>
-            <p className="text-muted-foreground text-xs">This Month</p>
-          </motion.div>
-        </div>
+        <Tabs defaultValue="reports" className="w-full">
+          <TabsList className="mb-8 w-full justify-start glass-gold">
+            <TabsTrigger value="reports" className="px-6">Reports</TabsTrigger>
+            <TabsTrigger value="subscriptions" className="px-6">Subscriptions</TabsTrigger>
+          </TabsList>
 
-        {/* REPORT TYPE BREAKDOWN */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
-          className="glass-gold rounded-xl p-6 mb-8">
-          <h3 className="font-cinzel font-bold text-foreground mb-4">Reports by Type</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {Object.entries(REPORT_TYPE_LABELS).map(([key, label]) => (
-              <div key={key} className="rounded-lg bg-muted/30 border border-border/30 p-3 text-center">
-                <p className="text-lg font-bold text-primary">{stats.byType[key] || 0}</p>
-                <p className="text-muted-foreground text-[10px] tracking-wider uppercase">{label}</p>
+          <TabsContent value="reports">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+              <div className="glass-gold rounded-xl p-5 text-center">
+                <BarChart3 className="w-6 h-6 text-primary mx-auto mb-2" />
+                <p className="text-2xl font-bold text-foreground">{stats.total}</p>
+                <p className="text-muted-foreground text-xs">Total Reports</p>
               </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* RECENT REPORTS TABLE */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-          className="glass-gold rounded-xl p-6">
-          <h3 className="font-cinzel font-bold text-foreground mb-4">Recent Reports</h3>
-          {reports.length === 0 ? (
-            <p className="text-muted-foreground text-sm text-center py-8">No reports generated yet.</p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border/30">
-                    <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Client</th>
-                    <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Type</th>
-                    <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">DOB</th>
-                    <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Date</th>
-                    <th className="text-right py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {reports.map(r => (
-                    <tr key={r.id} className="border-b border-border/20 hover:bg-muted/20 transition-colors">
-                      <td className="py-2.5 px-3 text-foreground">{r.client_name}</td>
-                      <td className="py-2.5 px-3"><span className="text-primary text-xs font-medium">{REPORT_TYPE_LABELS[r.report_type] || r.report_type}</span></td>
-                      <td className="py-2.5 px-3 text-muted-foreground">{r.dob}</td>
-                      <td className="py-2.5 px-3 text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</td>
-                      <td className="py-2.5 px-3 text-right">
-                        <Button size="sm" variant="ghost" onClick={() => deleteReport(r.id)} className="text-destructive hover:text-destructive/80 h-7 w-7 p-0">
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="glass-gold rounded-xl p-5 text-center">
+                <FileText className="w-6 h-6 text-primary mx-auto mb-2" />
+                <p className="text-2xl font-bold text-foreground">{Object.keys(stats.byType).length}</p>
+                <p className="text-muted-foreground text-xs">Report Types</p>
+              </div>
             </div>
-          )}
-        </motion.div>
+            <div className="glass-gold rounded-xl p-6">
+              <h3 className="font-cinzel font-bold text-foreground mb-4">Recent Reports</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border/30">
+                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Client</th>
+                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Type</th>
+                      <th className="text-right py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {reports.map(r => (
+                      <tr key={r.id} className="border-b border-border/20">
+                        <td className="py-2.5 px-3 text-foreground">{r.client_name}</td>
+                        <td className="py-2.5 px-3"><span className="text-primary text-xs font-medium">{REPORT_TYPE_LABELS[r.report_type] || r.report_type}</span></td>
+                        <td className="py-2.5 px-3 text-right">
+                          <Button size="sm" variant="ghost" onClick={() => deleteReport(r.id)} className="text-destructive h-7 w-7 p-0"><Trash2 className="w-3.5 h-3.5" /></Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="subscriptions">
+            <div className="glass-gold rounded-xl p-6">
+              <h3 className="font-cinzel font-bold text-foreground mb-4">Subscription Requests</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border/30">
+                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Email</th>
+                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Plan</th>
+                      <th className="text-left py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Status</th>
+                      <th className="text-right py-2 px-3 text-muted-foreground text-xs uppercase tracking-wider">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {subscriptions.map(s => (
+                      <tr key={s.id} className="border-b border-border/20">
+                        <td className="py-2.5 px-3 text-foreground">{s.profiles?.email}</td>
+                        <td className="py-2.5 px-3 text-muted-foreground capitalize">{s.plan_type}</td>
+                        <td className="py-2.5 px-3">
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${s.status === 'active' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-500'}`}>
+                            {s.status}
+                          </span>
+                        </td>
+                        <td className="py-2.5 px-3 text-right">
+                          {s.status !== 'active' && (
+                            <Button size="sm" onClick={() => updateSubscriptionStatus(s.id, 'active')} className="h-7 text-xs">Activate</Button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );

@@ -122,9 +122,13 @@ export default function Account() {
                     <h2 className="font-cinzel text-3xl font-bold capitalize">
                       {subscription?.plan_type || "No Active Plan"}
                     </h2>
-                    {subscription?.status === 'active' && (
+                    {subscription?.status === 'active' ? (
                       <span className="bg-emerald-500/10 text-emerald-500 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/20 uppercase tracking-widest">
                         Active
+                      </span>
+                    ) : (
+                      <span className="bg-amber-500/10 text-amber-500 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-500/20 uppercase tracking-widest">
+                        Pending Approval
                       </span>
                     )}
                   </div>

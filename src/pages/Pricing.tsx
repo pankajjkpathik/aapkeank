@@ -2,8 +2,11 @@ import { motion } from "framer-motion";
 import { Check, Sparkles, Star, Zap, Infinity, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ankLogo from "@/assets/ank-darppan-logo.png";
+import { useAuth } from "@/components/AuthProvider";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const PLANS = [
   {
@@ -60,7 +63,45 @@ const PLANS = [
 ];
 
 export default function Pricing() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleSelectPlan = async (plan: typeof PLANS[0]) => {
+    if (!user) {
+      navigate("/login?redirect=pricing");
+      return;
+    }
+
+    try {
+      // Create a pending subscription request
+      const { error } = await supabase.from("subscriptions" as any).upsert({
+        user_id: user.id,
+        plan_type: plan.name.toLowerCase(),
+        status: 'pending',
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+
+      if (error) throw error;
+
+      toast({
+        title: "Request Received",
+        description: "Your subscription request is pending. Please complete payment via WhatsApp.",
+      });
+
+      // Redirect to WhatsApp for manual activation
+      window.open(`https://wa.me/919999999999?text=I've requested the ${plan.name} plan for Ank Darppan (Email: ${user.email})`, '_blank');
+    } catch (err: any) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: err.message,
+      });
+    }
+  };
+
   return (
+
     <div className="min-h-screen bg-background relative selection:bg-primary/20">
       {/* Ambient background glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -148,10 +189,7 @@ export default function Pricing() {
                       "w-full py-6 font-cinzel tracking-widest uppercase transition-all duration-300",
                       plan.popular ? "bg-gradient-to-r from-primary to-gold-dim hover:brightness-110" : "hover:bg-primary/10"
                     )}
-                    onClick={() => {
-                      // Redirecting to contact for manual activation as per India region context
-                      window.open(`https://wa.me/919999999999?text=I'm interested in the ${plan.name} plan for Ank Darppan`, '_blank');
-                    }}
+                    onClick={() => handleSelectPlan(plan)}
                   >
                     Select Plan
                   </Button>
@@ -159,6 +197,7 @@ export default function Pricing() {
               </Card>
             </motion.div>
           ))}
+
         </div>
 
         {/* Benefits Grid */}
