@@ -48,6 +48,11 @@ export default function Login() {
 
     // If redirected from pricing, check for customer role or just allow login to continue to pricing/checkout
     if (isPricingRedirect) {
+      const { data: sub } = await supabase.from("subscriptions" as any).select("status").eq("user_id", authData.user.id).maybeSingle();
+      if (sub && (sub as any).status === 'active') {
+        navigate("/");
+        return;
+      }
       navigate("/pricing");
       return;
     }
