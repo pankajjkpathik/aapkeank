@@ -199,9 +199,9 @@ export default function Home() {
               initial={{ y: 20, opacity: 0 }} 
               animate={{ y: 0, opacity: 1 }} 
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="glass px-8 py-10 rounded-3xl backdrop-blur-xl border border-primary/20 shadow-2xl max-w-2xl"
+              className="glass px-10 py-12 rounded-3xl backdrop-blur-xl border border-primary/20 shadow-2xl max-w-2xl flex flex-col items-center justify-center"
             >
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full border border-primary/40 bg-background/30 flex items-center justify-center shadow-[0_0_20px_rgba(184,134,11,0.2)]">
+              <div className="w-16 h-16 mb-6 rounded-full border border-primary/40 bg-background/30 flex items-center justify-center shadow-[0_0_20px_rgba(184,134,11,0.2)]">
                 <Sparkles className="w-8 h-8 text-primary animate-pulse-glow" />
               </div>
               <p className="text-primary font-cinzel text-[10px] sm:text-xs tracking-[0.6em] mb-3 uppercase font-bold">Vedic Numerology Experts</p>
