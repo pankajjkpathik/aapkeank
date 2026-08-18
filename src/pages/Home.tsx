@@ -238,8 +238,9 @@ export default function Home() {
               whileHover={{ y: -8, transition: { duration: 0.3 } }}
             >
               <Link to={svc.path} className="block h-full">
-                <div className={`h-full rounded-2xl border border-border/40 bg-card/50 backdrop-blur-sm p-6 
-                  hover:border-primary/40 transition-all duration-300 hover:shadow-xl ${svc.glow} group cursor-pointer`}>
+                <div className={`h-full rounded-2xl border border-primary/10 bg-white/40 backdrop-blur-md p-6 
+                  hover:border-primary/40 transition-all duration-500 hover:shadow-[0_20px_50px_-12px_rgba(184,134,11,0.15)] ${svc.glow} group cursor-pointer overflow-hidden relative`}>
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full -mr-12 -mt-12 group-hover:scale-150 transition-transform duration-700" />
                   <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${svc.gradient} flex items-center justify-center mb-4 
                     group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
                     <svc.icon className="w-7 h-7 text-white" />
