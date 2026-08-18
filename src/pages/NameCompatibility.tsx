@@ -11,7 +11,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Sparkles, Download, ArrowLeft, Loader2, CheckCircle, XCircle, AlertTriangle, Type, Heart, Smartphone, BookOpen, Gem, CalendarIcon } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-vedic-v2.png.asset.json";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import { exportReportPDF } from "@/lib/pdfExport";
 import { saveReport } from "@/lib/saveReport";
@@ -117,7 +117,7 @@ export default function NameCompatibilityPage() {
         {/* HERO */}
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
           className="relative rounded-3xl overflow-hidden mb-8 print:hidden">
-          <img src={heroBg} alt="Name Numerology" className="w-full h-48 sm:h-64 object-cover" />
+          <img src={heroBg.url} alt="Name Numerology" className="w-full h-48 sm:h-64 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>
@@ -197,7 +197,7 @@ export default function NameCompatibilityPage() {
             {/* COVER PAGE */}
             <div data-pdf-section="cover" className="report-page relative mb-6 print:mb-0 rounded-2xl overflow-hidden"
               style={{ pageBreakAfter: "always", minHeight: 420 }}>
-              <img src={heroBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={heroBg.url} alt="" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
               <div className="relative z-10 flex flex-col items-center justify-center text-center p-8 min-h-[420px]">
                 <img src={ankLogo} alt="Ank Darppan" className="w-20 h-20 rounded-full border-2 border-primary/50 mb-4 bg-black/50" />

@@ -19,7 +19,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Sparkles, Download, Smartphone, ArrowLeft, Loader2, AlertTriangle, CheckCircle, XCircle, Type, Heart, BookOpen, Gem, CalendarIcon } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-vedic-v2.png.asset.json";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
 import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
@@ -122,7 +122,7 @@ export default function MobileCompatibility() {
         {/* HERO */}
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
           className="relative rounded-3xl overflow-hidden mb-8 print:hidden">
-          <img src={heroBg} alt="Mobile Numerology" className="w-full h-48 sm:h-64 object-cover" />
+          <img src={heroBg.url} alt="Mobile Numerology" className="w-full h-48 sm:h-64 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}>

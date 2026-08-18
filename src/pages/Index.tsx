@@ -28,7 +28,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { Sparkles, Download, Star, Sun, Moon, Loader2, Type, BookOpen, Gem, CalendarIcon, Smartphone, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-vedic-v2.png.asset.json";
 import ankLogo from "@/assets/ank-darppan-logo.png";
 import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
 import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
@@ -186,7 +186,7 @@ export default function Home() {
           transition={{ duration: 0.8 }}
           className="relative rounded-3xl overflow-hidden mb-8 print:hidden"
         >
-          <img src={heroBg} alt="Vedic Numerology" className="w-full h-64 sm:h-80 object-cover" width={1920} height={1080} />
+          <img src={heroBg.url} alt="Vedic Numerology" className="w-full h-64 sm:h-80 object-cover" width={1920} height={1080} />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <motion.div
