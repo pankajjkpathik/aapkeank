@@ -76,7 +76,7 @@ export function Bar({ pct, colorClass }: { pct: number; colorClass: string }) {
           transition={{ duration: 1, ease: "easeOut" }}
         />
       </div>
-      <span className="font-bold w-10 text-right text-primary font-cinzel print:text-gray-800">{pct}%</span>
+      <span className="font-black w-10 text-right text-amber-700 font-cinzel print:text-gray-900">{pct}%</span>
     </div>
   );
 }
