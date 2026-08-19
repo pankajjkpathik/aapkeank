@@ -109,15 +109,15 @@ export default function Home() {
       <header className="border-b border-border/30 glass sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={logoPremium.url} alt="Ank Darppan" className="w-12 h-12 object-contain" />
+            <img src={logoPremium.url} alt="Ank Darppan" className="w-12 h-12 object-contain brightness-0" />
             <div>
-              <span className="font-cinzel font-bold text-primary tracking-wider text-sm block leading-tight">Ank Darppan</span>
-              <span className="text-muted-foreground text-[10px] tracking-[0.3em] font-cinzel">AAPKE ANK</span>
+              <span className="font-cinzel font-black text-[#1A1A1A] tracking-wider text-sm block leading-tight">Ank Darppan</span>
+              <span className="text-muted-foreground text-[10px] tracking-[0.3em] font-cinzel font-bold">AAPKE ANK</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Link to="/pricing">
-              <Button size="sm" variant="ghost" className="gap-1.5 text-primary hover:text-primary hover:bg-primary/10 text-xs">
+              <Button size="sm" variant="ghost" className="gap-1.5 text-[#1A1A1A] hover:text-primary hover:bg-primary/10 text-xs font-bold">
                 <CreditCard className="w-3.5 h-3.5" /> Pricing
               </Button>
             </Link>
@@ -283,9 +283,9 @@ export default function Home() {
 
         {/* FOOTER */}
         <div className="border-t border-border/30 pt-8 pb-6 text-center">
-          <img src={logoPremium.url} alt="Ank Darppan" className="w-16 h-16 mx-auto object-contain mb-3" />
-          <p className="font-cinzel text-primary text-sm font-bold tracking-wider">Ank Darppan</p>
-          <p className="text-muted-foreground text-xs mt-1 font-cormorant text-base">Aapke Ank • Your Numbers, Your Destiny</p>
+          <img src={logoPremium.url} alt="Ank Darppan" className="w-16 h-16 mx-auto object-contain mb-3 brightness-0" />
+          <p className="font-cinzel text-[#1A1A1A] text-sm font-black tracking-wider uppercase">Ank Darppan</p>
+          <p className="text-muted-foreground text-xs mt-1 font-cormorant text-base font-bold">Aapke Ank • Your Numbers, Your Destiny</p>
           <p className="text-muted-foreground/50 text-[10px] mt-4">© {new Date().getFullYear()} Ank Darppan. All rights reserved.</p>
         </div>
       </main>
