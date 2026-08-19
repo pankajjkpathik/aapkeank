@@ -195,7 +195,7 @@ export default function Home() {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="bg-black/70 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-primary/30 shadow-2xl w-full max-w-[90%] sm:max-w-md"
             >
-              <p className="text-amber-200 font-cinzel text-[10px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] mb-1.5 sm:mb-2 font-bold uppercase">VEDIC NUMEROLOGY</p>
+              <p className="text-amber-200 font-cinzel text-[10px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] mb-1.5 sm:mb-2 font-black uppercase">VEDIC NUMEROLOGY</p>
               <h1 className="font-cinzel text-xl sm:text-3xl md:text-5xl font-bold text-gradient-gold mb-2 sm:mb-3 leading-tight">
                 Lo Shu Grid Report
               </h1>

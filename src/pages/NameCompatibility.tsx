@@ -122,7 +122,7 @@ export default function NameCompatibilityPage() {
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}
               className="bg-black/70 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-primary/30 shadow-2xl w-full max-w-[90%] sm:max-w-md">
-              <p className="text-amber-200 font-cinzel text-[10px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] mb-1.5 sm:mb-2 font-bold uppercase">CHALDEAN NUMEROLOGY</p>
+              <p className="text-amber-200 font-cinzel text-[10px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] mb-1.5 sm:mb-2 font-black uppercase">CHALDEAN NUMEROLOGY</p>
               <h1 className="font-cinzel text-xl sm:text-2xl md:text-4xl font-bold text-gradient-gold mb-1.5 sm:mb-2 leading-tight">Name Compatibility & Correction</h1>
               <p className="text-white/90 text-xs sm:text-sm md:text-lg font-cormorant font-medium leading-snug sm:leading-relaxed">
                 Discover the hidden power of your name and align it with your destiny
