@@ -33,7 +33,7 @@ interface SubscriptionRecord {
   user_id: string;
   plan_type: string;
   status: string;
-  profiles: { email: string };
+  profiles: { email: string; full_name: string | null };
 }
 
 const REPORT_TYPE_LABELS: Record<string, string> = {
