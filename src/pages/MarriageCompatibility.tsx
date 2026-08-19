@@ -136,12 +136,12 @@ export default function MarriageCompatibility() {
           className="relative rounded-3xl overflow-hidden mb-8 print:hidden">
           <img src={heroBg.url} alt="Marriage Compatibility" className="w-full h-48 sm:h-64 object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}
-              className="bg-black/70 backdrop-blur-md p-6 rounded-xl border border-[#B76E79]/40 shadow-2xl">
-              <p className="text-[#FFB7C1] font-cinzel text-xs tracking-[0.4em] mb-2 font-bold uppercase">VEDIC NUMEROLOGY</p>
-              <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-[#FFB7C1] mb-2">Marriage Compatibility</h1>
-              <p className="text-white/90 text-sm max-w-md mx-auto font-cormorant text-lg italic font-medium leading-relaxed">
+              className="bg-black/70 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-[#B76E79]/40 shadow-2xl w-full max-w-[90%] sm:max-w-md">
+              <p className="text-[#FFB7C1] font-cinzel text-[10px] sm:text-xs tracking-[0.3em] sm:tracking-[0.4em] mb-1.5 sm:mb-2 font-bold uppercase">VEDIC NUMEROLOGY</p>
+              <h1 className="font-cinzel text-xl sm:text-2xl md:text-4xl font-bold text-[#FFB7C1] mb-1.5 sm:mb-2 leading-tight">Marriage Compatibility</h1>
+              <p className="text-white/90 text-xs sm:text-sm md:text-lg font-cormorant italic font-medium leading-snug sm:leading-relaxed">
                 Discover the divine synergy between two souls
               </p>
             </motion.div>
