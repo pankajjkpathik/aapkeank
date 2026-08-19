@@ -79,7 +79,7 @@ export default function Admin() {
   }
 
   async function loadSubscriptions() {
-    const { data } = await supabase.from("subscriptions").select("*, profiles:user_id(email)");
+    const { data } = await supabase.from("subscriptions").select("*, profiles:user_id(email, full_name)");
     setSubscriptions((data || []) as any);
   }
 
@@ -195,8 +195,9 @@ export default function Admin() {
                       <tr key={s.id} className="border-b border-border/10 hover:bg-primary/5 transition-colors group">
                         <td className="py-4 px-4">
                           <div className="flex flex-col">
-                            <span className="text-foreground font-medium">{s.profiles?.email}</span>
-                            <span className="text-[10px] text-muted-foreground">ID: {s.user_id.slice(0, 8)}...</span>
+                            <span className="text-foreground font-medium">{s.profiles?.full_name || 'No Name'}</span>
+                            <span className="text-xs text-muted-foreground">{s.profiles?.email}</span>
+                            <span className="text-[10px] text-muted-foreground opacity-50">ID: {s.user_id.slice(0, 8)}...</span>
                           </div>
                         </td>
                         <td className="py-4 px-4">
