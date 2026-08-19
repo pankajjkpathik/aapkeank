@@ -121,7 +121,7 @@ export default function NameCompatibilityPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}
-              className="bg-background/40 backdrop-blur-sm p-6 rounded-xl border border-primary/10">
+              className="bg-black/60 backdrop-blur-md p-6 rounded-xl border border-primary/20 shadow-2xl">
               <p className="text-primary font-cinzel text-xs tracking-[0.4em] mb-2 font-bold">CHALDEAN NUMEROLOGY</p>
               <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-gradient-gold mb-2">Name Compatibility & Correction</h1>
               <p className="text-foreground text-sm max-w-md mx-auto font-cormorant text-lg font-medium">
