@@ -115,12 +115,12 @@ export default function Pricing() {
       if (formData.name) {
         await supabase
           .from("profiles")
-          .update({ full_name: formData.name } as any)
+          .update({ full_name: formData.name })
           .eq("id", user.id);
       }
 
       // Create a pending subscription request
-      const { error } = await supabase.from("subscriptions" as any).upsert({
+      const { error } = await supabase.from("subscriptions").upsert({
         user_id: user.id,
         plan_type: selectedPlan.name.toLowerCase(),
         status: 'pending',
