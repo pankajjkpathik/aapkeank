@@ -13,7 +13,7 @@ import premiumLogo from "@/assets/ank-darppan-logo-premium.png.asset.json";
 import hanumanIdol from "@/assets/hanuman-ji-idol.png.asset.json";
 
 export function Section({ no, title, colorClass, children, clientName, isMarriage }: SectionProps) {
-  const primaryColor = isMarriage ? "text-[hsl(var(--rose-gold))]" : "text-primary";
+  const primaryColor = isMarriage ? "text-[hsl(var(--rose-gold))]" : "text-amber-700";
   const primaryBg = isMarriage ? "bg-[hsl(var(--rose-gold))]" : "bg-primary";
   const primaryBorder = isMarriage ? "border-[hsl(var(--rose-gold))/20]" : "border-primary/20";
   const gradientFrom = isMarriage ? "from-[hsl(var(--rose-gold))/10]" : "from-primary/10";
@@ -56,7 +56,7 @@ export function Section({ no, title, colorClass, children, clientName, isMarriag
       <div className="flex items-center justify-between px-6 py-4 border-t border-border/30 bg-muted/20 print:absolute print:bottom-8 print:left-8 print:right-8 print:bg-transparent">
         <div className="flex items-center gap-2">
           <img src={premiumLogo.url} alt="Logo" className="w-6 h-6 rounded-full" />
-          <span className={`font-cinzel text-[10px] ${primaryColor} font-bold tracking-widest uppercase`}>Ank Darppan</span>
+          <span className={`font-cinzel text-[10px] ${primaryColor} font-black tracking-widest uppercase`}>Ank Darppan</span>
         </div>
         <span className="font-cinzel text-[10px] text-muted-foreground font-semibold tracking-[0.3em] uppercase">Aapke Ank</span>
         <span className={`font-cinzel text-[10px] ${isMarriage ? 'text-[hsl(var(--rose-gold))/60]' : 'text-primary/60'} tracking-widest uppercase`}>Page {no + 1}</span>
@@ -85,7 +85,7 @@ export function InfoRow({ label, val }: { label: string; val: string | number })
   return (
     <div className="flex items-start border-b border-border/30 py-2 last:border-0 text-sm print:border-gray-200">
       <span className="text-muted-foreground flex-1 print:text-gray-600">{label}</span>
-      <span className="font-semibold text-primary font-cinzel print:text-gray-900">{val}</span>
+      <span className="font-black text-amber-700 font-cinzel print:text-gray-900">{val}</span>
     </div>
   );
 }
