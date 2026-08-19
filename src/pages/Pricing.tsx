@@ -115,7 +115,7 @@ export default function Pricing() {
       if (formData.name) {
         await supabase
           .from("profiles")
-          .update({ full_name: formData.name } as any)
+          .update({ full_name: formData.name })
           .eq("id", user.id);
       }
 
