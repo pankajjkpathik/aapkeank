@@ -127,10 +127,10 @@ export default function LalKitabPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.3, duration: 0.6 }}
-              className="bg-black/60 backdrop-blur-md p-6 rounded-xl border border-primary/20 shadow-2xl">
-              <p className="text-primary font-cinzel text-xs tracking-[0.4em] mb-2 font-bold">VEDIC ASTROLOGY</p>
+              className="bg-black/70 backdrop-blur-md p-6 rounded-xl border border-primary/30 shadow-2xl">
+              <p className="text-amber-200 font-cinzel text-xs tracking-[0.4em] mb-2 font-bold uppercase">VEDIC ASTROLOGY</p>
               <h1 className="font-cinzel text-2xl sm:text-4xl font-bold text-gradient-gold mb-2">Lal Kitab Predictions & Remedies</h1>
-              <p className="text-foreground text-sm max-w-md mx-auto font-cormorant text-lg font-medium">
+              <p className="text-white/90 text-sm max-w-md mx-auto font-cormorant text-lg font-medium leading-relaxed">
                 Unlock powerful remedies from the ancient Red Book of astrology
               </p>
             </motion.div>
